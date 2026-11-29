@@ -3,14 +3,16 @@
 AI HOT 日报 HTML 仪表盘生成器（自包含、可被定时任务调用）。
 
 流程：
-  1. 拉 https://aihot.virxact.com/api/public/daily （必须带浏览器 UA，否则 nginx UA 黑名单 403）
-  2. 若当日无数据（空 sections / 404），回退到 /api/public/dailies?take=1 取最近一期日期，再拉 /daily/{date}
+  1. 拉 https://aihot.news/api/v1/dailies/latest
+     （必须带浏览器 UA；**且必须带 Accept-Encoding: gzip**，否则上游返回 406 compression-required）
+  2. 若当日无数据（空 sections），回退到 /api/v1/dailies?limit=5 取最近一期日期，再拉 /api/v1/dailies/{date}
   3. 按五版块固定顺序分组 + 全局连续编号，生成单文件 HTML（纯内联 CSS/JS，无外部资源）
-  4. 输出到 /Users/jcxs2014/Sites/Workbuddy/aihot/：aihot_daily_latest.html（稳定书签）+ aihot_daily_YYYY-MM-DD.html（dated 归档）
+  4. 输出到仓库根 aihot/：aihot_daily_latest.html（稳定书签）+ aihot_daily_YYYY-MM-DD.html（dated 归档）
   5. stdout 打印简报：日期 / 总条数 / 五版块条数 / 输出路径
 
 被定时任务调用时无需任何参数；也可手动 `python3 gen_aihot_daily.py` 运行。
 """
+import gzip
 import json
 import html
 import sys
@@ -48,11 +50,26 @@ SECTION_EMOJI = {
 
 
 def fetch(path: str) -> dict:
+    """GET aihot.news JSON. Upstream 只发压缩内容：必须带 Accept-Encoding: gzip，否则 406。"""
     url = path if path.startswith("http") else BASE + path
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+    req = urllib.request.Request(url, headers={
+        "User-Agent": UA,
+        "Accept": "application/json",
+        "Accept-Encoding": "gzip",   # 必填：缺此项上游返回 406 compression-required
+    })
     try:
         with urllib.request.urlopen(req, timeout=30) as resp:
-            return json.loads(resp.read().decode("utf-8"))
+            raw = resp.read()
+            enc = (resp.headers.get("Content-Encoding") or "").lower()
+        if enc == "gzip":
+            raw = gzip.decompress(raw)
+        elif enc == "br":
+            try:
+                import brotli  # 可选依赖，CI 未装时走 gzip
+                raw = brotli.decompress(raw)
+            except Exception:
+                return {"_error": "brotli response but no brotli module", "_path": path}
+        return json.loads(raw.decode("utf-8"))
     except urllib.error.HTTPError as e:
         return {"_http_error": e.code, "_path": path}
     except Exception as e:
