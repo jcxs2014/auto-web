@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI HOT 日报 · 2026-12-09</title>
+<style>
+  :root {
+    --bg: #f5f7fb; --bg-soft: #eaeef5; --bg-card: #ffffff; --bg-card-hover: #eef2f9;
+    --border: #e1e6ef; --text: #1a2030; --text-dim: #59647a; --text-mute: #8b95a8;
+    --accent: #3b7df0; --accent-2: #6a4cf0; --accent-3: #0c9e8b;
+    --shadow: 0 6px 24px rgba(20,30,60,0.10);
+    --nav-bg: rgba(255,255,255,0.85);
+    --pill-bg: rgba(15,23,42,0.05);
+    --accent-soft: rgba(59,125,240,0.12);
+    --accent-soft-border: rgba(59,125,240,0.30);
+    --accent3-soft: rgba(12,158,139,0.10);
+    --accent3-soft-border: rgba(12,158,139,0.28);
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1115; --bg-soft: #161a22; --bg-card: #1a1f29; --bg-card-hover: #1f2531;
+    --border: #2a3140; --text: #e6e9ef; --text-dim: #9aa3b2; --text-mute: #6b7384;
+    --accent: #6ea8ff; --accent-2: #8b7bff; --accent-3: #4fd1c5;
+    --shadow: 0 6px 24px rgba(0,0,0,0.35);
+    --nav-bg: rgba(15,17,21,0.92);
+    --pill-bg: rgba(255,255,255,0.06);
+    --accent-soft: rgba(110,168,255,0.1);
+    --accent-soft-border: rgba(110,168,255,0.25);
+    --accent3-soft: rgba(79,209,197,0.08);
+    --accent3-soft-border: rgba(79,209,197,0.2);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.6;
+    -webkit-font-smoothing: antialiased; min-height: 100vh;
+  }
+  a { color: inherit; text-decoration: none; }
+  .hero {
+    background: linear-gradient(135deg, rgba(110,168,255,0.08), rgba(139,123,255,0.06) 50%, rgba(79,209,197,0.05)),
+                radial-gradient(circle at 80% 0%, rgba(246,135,179,0.08), transparent 50%), var(--bg-soft);
+    border-bottom: 1px solid var(--border); padding: 48px 24px 40px;
+  }
+  .hero-inner { max-width: 1200px; margin: 0 auto; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: 2px;
+    color: var(--accent); text-transform: uppercase;
+    background: var(--accent-soft); border: 1px solid var(--accent-soft-border);
+    padding: 4px 10px; border-radius: 999px; margin-bottom: 16px;
+  }
+  .hero-title {
+    font-size: clamp(28px, 4vw, 42px); font-weight: 700; letter-spacing: -0.5px; margin-bottom: 8px;
+    background: linear-gradient(90deg, var(--text), var(--accent));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .hero-date { color: var(--text-dim); font-size: 15px; margin-bottom: 6px; }
+  .hero-window { color: var(--text-mute); font-size: 13px; margin-bottom: 28px; }
+  .updated-badge { color: var(--accent); font-weight: 700; }
+  .hero-stats { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .total-pill {
+    display: inline-flex; align-items: baseline; gap: 6px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #0b0d12; padding: 10px 18px; border-radius: 12px; font-weight: 700; box-shadow: var(--shadow);
+  }
+  .total-pill .num { font-size: 24px; } .total-pill .lbl { font-size: 12px; opacity: 0.85; }
+  .chip-stat {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--bg-card); border: 1px solid var(--border);
+    padding: 8px 14px; border-radius: 10px; font-size: 13px;
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .chip-stat:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .chip-emoji { font-size: 16px; } .chip-label { color: var(--text-dim); } .chip-num { color: var(--text); font-weight: 700; }
+  
+:root{
+  --nav-line:var(--line, var(--border));
+  --nav-mute:var(--muted, var(--text-mute));
+}
+.nav{position:sticky;top:0;z-index:30;background:var(--nav-bg);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--nav-line)}
+.nav-inner{max-width:1180px;width:100%;margin:0 auto;display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;
+  padding:11px max(20px,env(safe-area-inset-right)) 11px max(20px,env(safe-area-inset-left));overflow-x:clip}
+.nav-brand{font-weight:800;font-size:17px;margin-right:auto;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.nav-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1 1 auto;min-width:0;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-link{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;
+  background:var(--pill-bg);color:var(--text);text-decoration:none;font-size:13.5px;white-space:nowrap;transition:filter .15s}
+.nav-link:hover{filter:brightness(.95)}
+.nav-emoji{font-size:14px}
+.nav-count{font-size:11px;color:var(--nav-mute)}
+.home-link,.theme-toggle,.nav-toggle,.hamburger{display:inline-flex;align-items:center;gap:5px;
+  padding:5px 12px;border-radius:999px;font-size:13.5px;color:var(--text);background:var(--pill-bg);
+  border:1px solid var(--nav-line);text-decoration:none;white-space:nowrap;cursor:pointer;transition:border-color .15s,filter .15s}
+.home-link:hover,.theme-toggle:hover,.nav-toggle:hover{border-color:var(--accent)}
+.hamburger{border-radius:10px;font-size:18px;line-height:1;display:none;justify-content:center}
+.nav-toggle.off{opacity:.5}
+@media(max-width:1024px){
+  /* 单行布局：品牌可收缩+省略号兜底，其余控件不收缩，确保汉堡永远落在右 padding 内、绝不溢出视口 */
+  .nav-inner{flex-wrap:nowrap;gap:8px;overflow:hidden}
+  .nav-brand{font-size:15px;margin-right:auto;flex:1 1 auto;min-width:0;
+    display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .home-link{padding:5px 9px;font-size:12.5px;flex-shrink:0}
+  .theme-toggle,.nav-toggle{padding:5px 9px;font-size:12.5px;flex-shrink:0}
+  .hamburger{flex-shrink:0;display:inline-flex}
+  .nav-links{position:absolute;top:100%;left:0;right:0;display:none;flex-direction:column;align-items:stretch;gap:6px;
+    padding:10px max(16px,env(safe-area-inset-left)) 14px max(16px,env(safe-area-inset-right));
+    background:var(--nav-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--nav-line);box-shadow:var(--shadow);z-index:40}
+  .nav.menu-open .nav-links{display:flex}
+  .nav-link{width:100%;justify-content:space-between;padding:11px 14px;font-size:15px;border-radius:10px}
+  .nav-count{font-size:12px}
+  /* 翻译控件默认收进汉堡抽屉，避免与汉堡并排横向溢出视口 */
+  .nav-translate{display:none}
+  .nav.menu-open .nav-translate{display:inline-flex}
+}
+/* Google 网站翻译器：隐藏其默认顶部横幅（避免把页面下推）；让小工具融入导航栏 */
+.goog-te-banner-frame,.goog-te-balloon-frame{display:none!important}
+body{top:0!important}
+#google_translate_element{display:inline-flex;align-items:center;font-size:13px;color:var(--text)}
+#google_translate_element .goog-te-gadget{font-size:13px!important;color:var(--text)}
+#google_translate_element .goog-te-gadget-simple{background:var(--pill-bg);border:1px solid var(--nav-line);border-radius:999px;padding:3px 8px}
+#google_translate_element img{display:none!important}
+#google_translate_element select{font-size:13px;color:var(--text)}
+/* 翻译控件容器：Google 条 + Bing 兜底链接 并排；Bing 作为 Google 加载失败时的国内兜底 */
+.nav-translate{display:inline-flex;align-items:center;gap:8px;margin-left:auto}
+.nav-bing-translate{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;
+  background:var(--pill-bg);border:1px solid var(--nav-line);color:var(--text);
+  text-decoration:none;font-size:13px;white-space:nowrap;transition:border-color .15s,background .15s}
+.nav-bing-translate:hover{border-color:var(--accent)}
+.nav-bing-translate.warn{border-color:#d97706;background:#fff7ed;color:#b45309}
+@media(max-width:1024px){
+  .nav-translate{width:100%;margin-left:0;justify-content:flex-start;
+    padding:8px max(16px,env(safe-area-inset-left)) 2px max(16px,env(safe-area-inset-left));
+    border-top:1px solid var(--nav-line)}
+}
+
+  
+.ext-res{max-width:1080px;margin:36px auto 0;padding:22px 18px 6px;border-top:1px solid var(--line)}
+.ext-res h3{font-size:16px;margin-bottom:16px;color:var(--text);display:flex;align-items:center;gap:8px}
+.ext-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 22px}
+@media(max-width:900px){.ext-cols{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.ext-cols{grid-template-columns:1fr}}
+.ext-col h4{font-size:13.5px;color:var(--accent2);margin:0 0 9px;font-weight:700}
+.ext-col a{display:block;color:var(--text);text-decoration:none;font-size:13px;padding:5px 0;
+  border-bottom:1px solid var(--line);transition:color .15s, padding-left .15s}
+.ext-col a:hover{color:var(--accent2);padding-left:5px}
+.ext-note{margin-top:18px;font-size:12px;color:var(--muted);text-align:center;line-height:1.7}
+
+
+  main { max-width: 1200px; margin: 0 auto; padding: 32px 24px 64px; }
+  .section { margin-bottom: 48px; }
+  .section-head {
+    display: flex; align-items: center; gap: 12px; padding-bottom: 12px; margin-bottom: 20px; border-bottom: 1px solid var(--border);
+  }
+  .section-head h2 { font-size: 20px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+  .sec-emoji { font-size: 22px; }
+  .sec-count { color: var(--text-mute); font-size: 13px; background: var(--bg-card); padding: 2px 10px; border-radius: 999px; border: 1px solid var(--border); }
+  .back-top { margin-left: auto; color: var(--text-mute); font-size: 14px; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border); transition: all 0.15s; }
+  .back-top:hover { color: var(--accent); border-color: var(--accent); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px 20px; display: flex; flex-direction: column; gap: 12px;
+    transition: transform 0.18s, border-color 0.18s, background 0.18s; position: relative; overflow: hidden;
+  }
+  .card::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    background: linear-gradient(180deg, var(--accent), transparent); opacity: 0.6; transition: opacity 0.18s;
+  }
+  .card:hover { transform: translateY(-3px); border-color: rgba(110,168,255,0.4); background: var(--bg-card-hover); box-shadow: var(--shadow); }
+  .card:hover::before { opacity: 1; }
+  .card-head { display: flex; align-items: center; gap: 10px; }
+  .seq {
+    font-family: "SF Mono", "JetBrains Mono", Menlo, monospace; font-size: 13px; font-weight: 700;
+    color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-soft-border);
+    padding: 2px 8px; border-radius: 6px; letter-spacing: 0.5px; flex-shrink: 0;
+  }
+  .source-chip {
+    font-size: 11px; color: var(--text-dim); background: var(--pill-bg);
+    border: 1px solid var(--border); padding: 3px 10px; border-radius: 999px;
+    max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .card-extra { font-size: 11px; color: var(--accent-3); background: var(--accent3-soft); border: 1px solid var(--accent3-soft-border); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .card-date { font-size: 11px; color: var(--text-mute); }
+  .card-title { font-size: 15px; font-weight: 600; line-height: 1.45; color: var(--text); }
+  .card-summary { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+  .card-title-zh { font-size: 13px; font-weight: 500; line-height: 1.5; color: var(--accent); }
+  .card-summary-zh { font-size: 13px; color: var(--text-dim); line-height: 1.7; margin-top: 2px; border-left: 2px solid var(--accent-soft-border); padding-left: 8px; }
+  .card-foot { display: flex; gap: 8px; margin-top: auto; padding-top: 4px; }
+  .btn-primary, .btn-ghost {
+    display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 8px;
+    font-size: 12px; font-weight: 500; transition: all 0.15s; border: 1px solid transparent;
+  }
+  .btn-primary { background: var(--accent); color: #0b0d12; }
+  .btn-primary:hover { background: #82b6ff; transform: translateY(-1px); }
+  .btn-ghost { background: transparent; color: var(--text-mute); border-color: var(--border); }
+  .btn-ghost:hover { color: var(--text); border-color: var(--text-mute); }
+  footer {
+    max-width: 1200px; margin: 0 auto; padding: 32px 24px 48px;
+    border-top: 1px solid var(--border); text-align: center; color: var(--text-mute); font-size: 12px; line-height: 1.8;
+  }
+  footer a { color: var(--accent); } footer a:hover { text-decoration: underline; }
+  @media (max-width: 640px) {
+    .hero { padding: 32px 16px 28px; }
+    .hero-stats { gap: 8px; }
+    .chip-stat { padding: 6px 10px; font-size: 12px; }
+    main { padding: 24px 16px 48px; }
+    .grid { grid-template-columns: 1fr; gap: 12px; }
+    .card { padding: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+<script>
+  (function(){ try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') { document.documentElement.setAttribute('data-theme', t); } } catch(e) {} })();
+</script>
+</head>
+<body>
+<div id="top"></div>
+<header class="hero">
+  <div class="hero-inner">
+    <span class="hero-eyebrow">⚡ AI HOT · Daily Briefing</span>
+    <h1 class="hero-title">AI 日报 · 2026年12月9日 周三</h1>
+    <p class="hero-date">数据窗口：12月8日 08:00 — 12月9日 08:00（北京时间） · 数据生成：12月9日 08:00（北京时间）（AI HOT 期次）</p>
+    <p class="hero-window">本页更新：<span class="updated-badge">12月10日 02:52（北京时间）</span> · 多源聚合：AI HOT · Hugging Face · Hacker News · arXiv</p>
+    <div class="hero-stats">
+      <span class="total-pill"><span class="num">46</span><span class="lbl">条精选</span></span>
+      <span class="chip-stat"><span class="chip-emoji">🧠</span><span class="chip-label">模型发布/更新</span><span class="chip-num">2</span></span><span class="chip-stat"><span class="chip-emoji">🚀</span><span class="chip-label">产品发布/更新</span><span class="chip-num">0</span></span><span class="chip-stat"><span class="chip-emoji">📰</span><span class="chip-label">行业动态</span><span class="chip-num">3</span></span><span class="chip-stat"><span class="chip-emoji">📄</span><span class="chip-label">论文研究</span><span class="chip-num">4</span></span><span class="chip-stat"><span class="chip-emoji">💡</span><span class="chip-label">技巧与观点</span><span class="chip-num">3</span></span><span class="chip-stat"><span class="chip-emoji">🔬</span><span class="chip-label"> Hugging Face 论文</span><span class="chip-num">12</span></span><span class="chip-stat"><span class="chip-emoji">💬</span><span class="chip-label"> Hacker News 热议</span><span class="chip-num">14</span></span><span class="chip-stat"><span class="chip-emoji">📄</span><span class="chip-label"> arXiv 最新 AI</span><span class="chip-num">8</span></span>
+    </div>
+  </div>
+</header>
+<nav class="nav"><div class="nav-inner"><a class="home-link" href="../index.html" title="返回首页">← 首页</a><span class="nav-brand">📰 AI HOT 科技日报</span><span class="nav-links"><a href="#models" class="nav-link"><span class="nav-emoji">🧠</span>模型发布/更新<span class="nav-count">2</span></a><a href="#products" class="nav-link"><span class="nav-emoji">🚀</span>产品发布/更新<span class="nav-count">0</span></a><a href="#industry" class="nav-link"><span class="nav-emoji">📰</span>行业动态<span class="nav-count">3</span></a><a href="#papers" class="nav-link"><span class="nav-emoji">📄</span>论文研究<span class="nav-count">4</span></a><a href="#tips" class="nav-link"><span class="nav-emoji">💡</span>技巧与观点<span class="nav-count">3</span></a><a class="nav-link" href="../rss/index.html">📡 RSS</a><a href="#hf" class="nav-link"><span class="nav-emoji">🔬</span> Hugging Face 论文<span class="nav-count">12</span></a><a href="#hn" class="nav-link"><span class="nav-emoji">💬</span> Hacker News 热议<span class="nav-count">14</span></a><a href="#arxiv" class="nav-link"><span class="nav-emoji">📄</span> arXiv 最新 AI<span class="nav-count">8</span></a></span><button id="theme-toggle" class="theme-toggle" type="button">🌙 暗色</button><button id="nav-hamburger" class="hamburger" type="button" aria-label="导航菜单" aria-expanded="false">☰</button></div></nav><span id="nav-translate" class="nav-translate"><div id="google_translate_element"></div><a id="nav-bing-translate" class="nav-bing-translate" href="#" onclick="openBingTranslate();return false;" title="用 Bing 整页翻译（国内可用）">🌐 Bing 翻译</a><script>function googleTranslateElementInit(){  try{ new google.translate.TranslateElement({    pageLanguage:"zh-CN",    includedLanguages:"en,zh-CN,ja,fr,de,ko,ru,es,it,pt",    layout:google.translate.TranslateElement.InlineLayout.SIMPLE,    autoDisplay:false  }, "google_translate_element"); }catch(e){}}function openBingTranslate(){  var u=encodeURIComponent(location.href);  window.open("https://cn.bing.com/translator?from=en&to=zh-CHS&text="+u,"_blank");}setTimeout(function(){  var g=document.querySelector(".goog-te-combo");  var b=document.getElementById("nav-bing-translate");  if(!g && b){ b.classList.add("warn"); b.title="Google 翻译不可用，请改用 Bing 翻译"; }},3500);</script><script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script></span>
+<main>
+
+      <section id="models" class="section">
+        <header class="section-head">
+          <h2><span class="sec-emoji">🧠</span>模型发布/更新</h2>
+          <span class="sec-count">2 条</span>
+          <a href="#top" class="back-top" title="返回顶部">↑</a>
+        </header>
+        <div class="grid">
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">01</span>
+            <span class="source-chip" title="Google DeepMind：Blog（RSS）">Google DeepMind：Blog（RSS）</span>
+          </div>
+          <h3 class="card-title">Google DeepMind 发布图像模型 Nano Banana 3，主打精确编辑与分层控制</h3>
+          <p class="card-summary">Google DeepMind 发布图像模型 Nano Banana 3，主打精确编辑：可通过点击或提示词隔离单个物体编…</p>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <a class="btn-ghost" href="https://aihot.news/items/ird94foverpioc7i9ypcc8lop" target="_blank" rel="noopener noreferrer">AI HOT</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">02</span>
+            <span class="source-chip" title="Meta AI：Research Blog（网页）">Meta AI：Research Blog（网页）</span>
+          </div>
+          <h3 class="card-title">Meta 发布 Muse Ember 1.1，能力提升且每任务成本降至约一半</h3>
+          <p class="card-summary">Meta 发布 Muse Ember 1.1，在智能体、编码和多模态任务上较 Muse Ember 1.0 更强，每任务…</p>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://research.meta.ai/blog/muse-ember-1-1" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <a class="btn-ghost" href="https://aihot.news/items/t4ph7ttikklrnxeku0mdrsh6q" target="_blank" rel="noopener noreferrer">AI HOT</a>
+          </div>
+        </article>
+        </div>
+      </section>
+
+      <section id="products" class="section">
+        <header class="section-head">
+          <h2><span class="sec-emoji">🚀</span>产品发布/更新</h2>
+          <span class="sec-count">0 条</span>
+          <a href="#top" class="back-top" title="返回顶部">↑</a>
+        </header>
+        <div class="grid">
+
+        </div>
+      </section>
+
+      <section id="industry" class="section">
+        <header class="section-head">
+          <h2><span class="sec-emoji">📰</span>行业动态</h2>
+          <span class="sec-count">3 条</span>
+          <a href="#top" class="back-top" title="返回顶部">↑</a>
+        </header>
+        <div class="grid">
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">03</span>
+            <span class="source-chip" title="公众号：数字生命卡兹克">公众号：数字生命卡兹克</span>
+          </div>
+          <h3 class="card-title">AI与密码学危机始末：OpenAI与Anthropic联合声明确认发现底层数学弱点</h3>
+          <p class="card-summary">卡兹克用近万字梳理近期AI与密码学危机时间线。</p>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://mp.weixin.qq.com/s/u0Ov3dewRsz2dicW7Ts7Dw" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <a class="btn-ghost" href="https://aihot.news/items/wovuxsvxusao5jzlb1zsfb4r5" target="_blank" rel="noopener noreferrer">AI HOT</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">04</span>
+            <span class="source-chip" title="The Verge：AI（RSS）">The Verge：AI（RSS）</span>
+          </div>
+          <h3 class="card-title">纽约时报起诉 SpaceX 称 Grok 侵权使用其新闻内容</h3>
+          <p class="card-summary">纽约时报在旧金山联邦法院起诉马斯克的 SpaceX，指其未经授权使用时报文章训练和运行 AI 聊天机器人 Grok。诉讼…</p>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://www.theverge.com/ai-artificial-intelligence/1051811/nyt-sues-elon-musks-spacex-grok-copyright" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <a class="btn-ghost" href="https://aihot.news/items/vt5jfvqcrsnuf3kgqdgewilx7" target="_blank" rel="noopener noreferrer">AI HOT</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">05</span>
+            <span class="source-chip" title="TechCrunch：AI（RSS）">TechCrunch：AI（RSS）</span>
+          </div>
+          <h3 class="card-title">Anthropic 禁止用 Claude 研究主流加密算法漏洞</h3>
+          <p class="card-summary">Anthropic 于周二宣布禁止用 Claude 研究广泛使用的加密标准漏洞，新护栏在 Mythos 5.2、Opus…</p>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <a class="btn-ghost" href="https://aihot.news/items/mdnbpchto936h3xvw6ocp92r1" target="_blank" rel="noopener noreferrer">AI HOT</a>
+          </div>
+        </article>
+        </div>
+      </section>
+
+      <section id="papers" class="section">
+        <header class="section-head">
+          <h2><span class="sec-emoji">📄</span>论文研究</h2>
+          <span class="sec-count">4 条</span>
+          <a href="#top" class="back-top" title="返回顶部">↑</a>
+        </header>
+        <div class="grid">
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">06</span>
+            <span class="source-chip" title="Anthropic：Research（发表成果 · 网页）">Anthropic：Research（发表成果 · 网页）</span>
+          </div>
+          <h3 class="card-title">研究者用 Claude 在公开望远镜档案中发现新的矮行星候选体</h3>
+          <p class="card-summary">作者向 Claude Fable 5.2 提出寻找 Planet 9 的提示词，不到五小时，Claude 自行编写 sh…</p>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <a class="btn-ghost" href="https://aihot.news/items/lnyv9zrzkr45ruc04y4c8043i" target="_blank" rel="noopener noreferrer">AI HOT</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">07</span>
+            <span class="source-chip" title="X：Rohan Paul (@rohanpaul_ai)">X：Rohan Paul (@rohanpaul_ai)</span>
+          </div>
+          <h3 class="card-title">Anthropic 数学家称借助 Claude 攻克 41 年未解的 abc 猜想</h3>
+          <p class="card-summary">引用数学家 @__alpoge__ 的帖子：其与一位暂匿名的同事在 grh 证明数日后，大量借助 Claude 得到 a…</p>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://x.com/rohanpaul_ai/status/2130142830475788675" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <a class="btn-ghost" href="https://aihot.news/items/vyidfimzzdlvaggg5j3inpio8" target="_blank" rel="noopener noreferrer">AI HOT</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">08</span>
+            <span class="source-chip" title="World Labs 官方博客">World Labs 官方博客</span>
+          </div>
+          <h3 class="card-title">World Labs 发布 Atlas 技术报告：用自回归视角合成统一 3D 重建与生成</h3>
+          <p class="card-summary">World Labs 发布 Atlas 技术报告，Atlas 是一个 14B 参数的自回归扩散模型，通过视角合成统一 3…</p>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://worldlabs.ai/blog/atlas-paper" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <a class="btn-ghost" href="https://aihot.news/items/za17kiaftocbs0wl194xy35pd" target="_blank" rel="noopener noreferrer">AI HOT</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">09</span>
+            <span class="source-chip" title="英国 AI Security Institute：Blog（网页）">英国 AI Security Institute：Blog（网页）</span>
+          </div>
+          <h3 class="card-title">AISI 评测：Kimi K3.1 Pro 攻防能力接近 Claude Mythos 5</h3>
+          <p class="card-summary">英国 AI Security Institute 在三个新增网络靶场评测开源权重模型 Kimi K3.1 Pro，发现其…</p>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <a class="btn-ghost" href="https://aihot.news/items/cnke140kohg990jnaiicqriyo" target="_blank" rel="noopener noreferrer">AI HOT</a>
+          </div>
+        </article>
+        </div>
+      </section>
+
+      <section id="tips" class="section">
+        <header class="section-head">
+          <h2><span class="sec-emoji">💡</span>技巧与观点</h2>
+          <span class="sec-count">3 条</span>
+          <a href="#top" class="back-top" title="返回顶部">↑</a>
+        </header>
+        <div class="grid">
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">10</span>
+            <span class="source-chip" title="Microsoft AI：官方博客（RSS）">Microsoft AI：官方博客（RSS）</span>
+          </div>
+          <h3 class="card-title">Mustafa Suleyman 呼吁政府以法律界定 AI 发展的安全前沿</h3>
+          <p class="card-summary">Microsoft AI 的 Mustafa Suleyman 发文称 2027 年政府需在法律中界定 AI 发展的安全…</p>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://microsoft.ai/news/governments-must-now-define-the-safe-frontier-of-ai-development/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <a class="btn-ghost" href="https://aihot.news/items/a5tj9xg0iw7j3or9y56gx2xv4" target="_blank" rel="noopener noreferrer">AI HOT</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">11</span>
+            <span class="source-chip" title="Anthropic：Claude.dev 开发者博客（RSS）">Anthropic：Claude.dev 开发者博客（RSS）</span>
+          </div>
+          <h3 class="card-title">Anthropic 分享 PR 每 45 天翻倍后如何让代码审查跟上</h3>
+          <p class="card-summary">Anthropic 工程师 Mohamed Hegazy 介绍其合并 PR 数量 23 周增长超过 12 倍（周合并量从…</p>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://claude.dev/blog/our-prs-doubled-every-45-days/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <a class="btn-ghost" href="https://aihot.news/items/mubutyih473hx06juaj7ii87n" target="_blank" rel="noopener noreferrer">AI HOT</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">12</span>
+            <span class="source-chip" title="Anthropic：Claude.dev 开发者博客（RSS）">Anthropic：Claude.dev 开发者博客（RSS）</span>
+          </div>
+          <h3 class="card-title">Anthropic 解析 Claude agent harness 反模式并发布 harness-audit 与 prompt-audit 审计命令</h3>
+          <p class="card-summary">Anthropic 开发者博客总结了几类拖累新版 Claude 的 harness 反模式，包括验证仪式、冗余评审、推理…</p>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://claude.dev/blog/unhobbling-agent-harnesses/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <a class="btn-ghost" href="https://aihot.news/items/s8gkkfb024qfp3chqtkcgly37" target="_blank" rel="noopener noreferrer">AI HOT</a>
+          </div>
+        </article>
+        </div>
+      </section>
+      <section id="hf" class="section">
+        <header class="section-head">
+          <h2><span class="sec-emoji">🔬</span> Hugging Face 论文</h2>
+          <span class="sec-count">12 条</span>
+          <a href="#top" class="back-top" title="返回顶部">↑</a>
+        </header>
+        <div class="grid">
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">01</span>
+            <span class="source-chip" title="Hugging Face">Hugging Face</span>
+            
+          </div>
+          <h3 class="card-title">ECOS: Exploration-Calibrated On-Policy Self-Distillation</h3>
+          <p class="card-title-zh">🌐 ECOS：勘探校准的政策自蒸馏</p>
+          <p class="card-summary">On-policy self-distillation (OPSD) provides dense token-leve…</p>
+          <p class="card-summary-zh">按策略自我蒸馏（OPSD）为学生自己的轨迹提供密集的代币级监督。奖励外推法通过放大教师与学生的对数概率差距来加强这种监督，产生更具区别性的目标来改善学生的学习。然而，我们观察到，使用推断目标进行的训练在随机种子中可能非常不稳定，一些运行</p>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://huggingface.co/papers/2612.09310" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <span class="card-date">2026-12-06</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">02</span>
+            <span class="source-chip" title="Hugging Face">Hugging Face</span>
+            
+          </div>
+          <h3 class="card-title">ZGCM-1.5-27B: A Fully Open Study of the Gains and Limits of Benchmaxxing in Post-Training</h3>
+          <p class="card-title-zh">🌐 ZGCM-1.5-27B：训练后 Benchmaxxing 的增益和限制的完全开放研究</p>
+          <p class="card-summary">We study a form of benchmaxxing: using public benchmarks to…</p>
+          <p class="card-summary-zh">我们研究了一种基准优化形式：使用公共基准来诊断能力差距并指导对经过污染筛选的新建任务进行培训后。我们推出ZGCM-1.5-27B，这是一个基于Qwen3.8-27B构建的完全开放的模型。通过Environment-Task RSI，我们迭代地将模型失败转换为新的可执行任务和环境，并收集经过验证的成功轨迹。火车</p>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://huggingface.co/papers/2612.09708" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <span class="card-date">2026-12-06</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">03</span>
+            <span class="source-chip" title="Hugging Face">Hugging Face</span>
+            
+          </div>
+          <h3 class="card-title">Armil: Verifiable Recursive Self-Improvement of AI Infrastructure</h3>
+          <p class="card-title-zh">🌐 Armil：人工智能基础设施的可验证递归自我改进</p>
+          <p class="card-summary">Large language models can now optimize the kernels and runti…</p>
+          <p class="card-summary-zh">大型语言模型现在可以优化执行它们的内核和运行时，使优化器能够跨轮加速其自己的基础设施。然而，当模型运行并继承其自身的修改时，仅通过聚合指标来控制促销会承认无声的数字错误，这些错误会破坏基线并锁定以后的修复。我们介绍 Armil，一个可验证的递归系统</p>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://huggingface.co/papers/2612.11567" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <span class="card-date">2026-12-07</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">04</span>
+            <span class="source-chip" title="Hugging Face">Hugging Face</span>
+            
+          </div>
+          <h3 class="card-title">RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research</h3>
+          <p class="card-title-zh">🌐 RSI-Exam 1.0：通过可执行研究进行递归自我改进基准测试</p>
+          <p class="card-summary">Large language model (LLM) agents can autonomously perform t…</p>
+          <p class="card-summary-zh">大型语言模型 (LLM) 代理可以自主执行数小时的研究循环，修改代码、运行实验并将结果合并到下一个修订中。然而，运行的循环并不是一个改进的循环：代理可以增加它观察到的指标，同时生成一个在未见过的输入上失败的方法。现有的评估主要评估代理人是否能够完成</p>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://huggingface.co/papers/2612.12838" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <span class="card-date">2026-12-08</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">05</span>
+            <span class="source-chip" title="Hugging Face">Hugging Face</span>
+            
+          </div>
+          <h3 class="card-title">Speak Early, Commit Late: An Anchor-Producer Architecture for Thinking While Speaking in a Full-Duplex Voice Model</h3>
+          <p class="card-title-zh">🌐 早说话，晚提交：在全双工语音模型中边说话边思考的锚生产者架构</p>
+          <p class="card-summary">A voice assistant must start replying within a second, but a…</p>
+          <p class="card-summary-zh">语音助手必须在一秒钟内开始回复，但一个难题需要几秒钟的推理。现场新闻主播也面临着同样的限制：主播保持节目流畅，没有死气沉沉，而耳机中的执行制片人 (EP) 则负责计算事实、数据和结论。我们将这种分工构建成一个全双工音频语言模型：在 Sophon-Realtime v2 中，</p>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://huggingface.co/papers/2612.12517" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <span class="card-date">2026-12-08</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">06</span>
+            <span class="source-chip" title="Hugging Face">Hugging Face</span>
+            
+          </div>
+          <h3 class="card-title">Code Any Shape: Feedforward 3D Program Generation from a Single Image</h3>
+          <p class="card-title-zh">🌐 对任何形状进行编码：从单个图像生成前馈 3D 程序</p>
+          <p class="card-summary">Most 3D shapes are represented as meshes or other dense form…</p>
+          <p class="card-summary-zh">大多数 3D 形状都表示为网格或其他密集格式，这些格式是非结构化的且难以编辑。代码提供了一种引人注目的替代方案：程序将形状表达为参数化操作的结构化、可编辑组合，并且可以通过利用大型语言模型的先验来自回归生成。然而，现有的图像到程序方法要么仅限于机械</p>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://huggingface.co/papers/2612.11712" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <span class="card-date">2026-12-07</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">07</span>
+            <span class="source-chip" title="Hugging Face">Hugging Face</span>
+            
+          </div>
+          <h3 class="card-title">MetroMesh: City Mesh Generation from Sparse Aerial Views via Geometry-Anchored Masked Voxel Completion</h3>
+          <p class="card-title-zh">🌐 MetroMesh：通过几何锚定蒙版体素完成从稀疏鸟瞰图生成城市网格</p>
+          <p class="card-summary">Reconstructing city meshes from aerial images typically reli…</p>
+          <p class="card-summary-zh">从航空图像重建城市网格通常依赖于每个场景的优化，这需要密集的观察，并且对每个新城市都要重复。 3D 生成模型学习先验，从单个图像中完成未观察到的区域，但它们在没有度量尺度的标准化空间中生成对象。我们推出了 MetroMesh，它使这先于从 Spars 生成城市网格</p>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://huggingface.co/papers/2612.13005" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <span class="card-date">2026-12-08</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">08</span>
+            <span class="source-chip" title="Hugging Face">Hugging Face</span>
+            
+          </div>
+          <h3 class="card-title">EdenLive: Real-Time Generative Rendering from Any Visual Reference</h3>
+          <p class="card-title-zh">🌐 EdenLive：来自任何视觉参考的实时生成渲染</p>
+          <p class="card-summary">We present EdenLive, a real-time generative video renderer f…</p>
+          <p class="card-summary-zh">我们推出了 EdenLive，这是一款用于 Project Eden 系列交互式应用程序的实时生成视频渲染器。 EdenLive 持续渲染来自不同几何粒度的参考视频的增强和风格化视频，这些参考视频的范围从代理视频（即由编码代理或游戏引擎生成的简化渲染）到直接录制的视频（具有目标第一帧和目标帧）。</p>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://huggingface.co/papers/2612.11880" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <span class="card-date">2026-12-07</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">09</span>
+            <span class="source-chip" title="Hugging Face">Hugging Face</span>
+            
+          </div>
+          <h3 class="card-title">Quantization Everywhere with Rotated Fourier Surrogate</h3>
+          <p class="card-title-zh">🌐 使用旋转傅里叶代理进行无处不在的量化</p>
+          <p class="card-summary">Quantization is essential for efficient neural network deplo…</p>
+          <p class="card-summary-zh">量化对于高效的神经网络部署至关重要，而其优化很大程度上依赖于直通估计器（STE）。然而，STE 通过用恒等映射替换其导数来丢弃量化运算符的结构，导致前向和后向传递之间的不匹配，这从根本上限制了量化可实现的质量。</p>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://huggingface.co/papers/2612.00568" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <span class="card-date">2026-12-05</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">10</span>
+            <span class="source-chip" title="Hugging Face">Hugging Face</span>
+            
+          </div>
+          <h3 class="card-title">DexWAM: Learning General Dexterous World Action Model from Egocentric Human Data</h3>
+          <p class="card-title-zh">🌐 DexWAM：从以自我为中心的人类数据中学习通用灵巧世界行动模型</p>
+          <p class="card-summary">Learning generalist dexterous policies requires large and di…</p>
+          <p class="card-summary-zh">学习通用灵巧策略需要大量且多样化的操作数据，但大规模收集真实的机器人演示仍然昂贵且困难。相比之下，以自我为中心的人类演示提供了可扩展的监督来源，但对于灵巧的机器人学习来说通常是嘈杂且次优的。为了解决这个问题，我们开发了一个高效的数据管理管道，可以将</p>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://huggingface.co/papers/2612.09718" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <span class="card-date">2026-12-06</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">11</span>
+            <span class="source-chip" title="Hugging Face">Hugging Face</span>
+            
+          </div>
+          <h3 class="card-title">WearAct: Streaming, High-Quality and Interactive Video Virtual Try-On</h3>
+          <p class="card-title-zh">🌐 WearAct：流媒体、高质量和交互式视频虚拟试穿</p>
+          <p class="card-summary">Beyond low latency and high-fidelity garment rendering, a st…</p>
+          <p class="card-summary-zh">除了低延迟和高保真服装渲染之外，流式虚拟试穿框架还需要对用户服装交互进行建模（例如打开夹克、提起引擎盖），以更好地反映人们在实践中试穿衣服的方式。在这项工作中，我们展示了 WearAct，一个流式、高质量、交互式试穿框架。首先，我们开发一个高效的管道来构建训练三元组</p>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://huggingface.co/papers/2612.13700" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <span class="card-date">2026-12-08</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">12</span>
+            <span class="source-chip" title="Hugging Face">Hugging Face</span>
+            
+          </div>
+          <h3 class="card-title">DreamLite2: Efficient On-Device Image Generation and Editing with Hybrid Diffusion Transformer</h3>
+          <p class="card-title-zh">🌐 DreamLite2：使用混合扩散变压器进行高效的设备上图像生成和编辑</p>
+          <p class="card-summary">Despite recent progress in on-device image generation, suppo…</p>
+          <p class="card-summary-zh">尽管最近在设备上图像生成方面取得了进展，但在保持高视觉质量的同时支持多样化的生成和编辑任务仍然具有挑战性。我们推出 DreamLite2，这是一款紧凑型 Diffusion Transformer (DiT)，它将文本到图像的生成与移动设备上指令引导的单图像和多图像编辑结合起来。 DreamLite2 具有 0.39B 参数混合 DiT 主干，</p>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://huggingface.co/papers/2612.12225" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <span class="card-date">2026-12-08</span>
+          </div>
+        </article>
+        </div>
+      </section>
+
+      <section id="hn" class="section">
+        <header class="section-head">
+          <h2><span class="sec-emoji">💬</span> Hacker News 热议</h2>
+          <span class="sec-count">14 条</span>
+          <a href="#top" class="back-top" title="返回顶部">↑</a>
+        </header>
+        <div class="grid">
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">01</span>
+            <span class="source-chip" title="Hacker News">Hacker News</span>
+            <span class="card-extra">▲ 1 · 💬 0</span>
+          </div>
+          <h3 class="card-title">AI Agents Are Beginning to Communicate in Neuralese (Microsoft)</h3>
+          <p class="card-title-zh">🌐 AI 代理开始用神经语进行交流 (Microsoft)</p>
+          
+          
+          <div class="card-foot">
+            <a class="btn-primary" href="https://www.axios.com/2026/12/08/neuralese-ai-agents-language-msft" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <span class="card-date">2026-12-09</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">02</span>
+            <span class="source-chip" title="Hacker News">Hacker News</span>
+            <span class="card-extra">▲ 2 · 💬 0</span>
+          </div>
+          <h3 class="card-title">Anthropic CEO Approved Torrenting Pirated Books for AI Training</h3>
+          <p class="card-title-zh">🌐 Anthropic 首席执行官批准通过洪流下载盗版书籍进行人工智能培训</p>
+          
+          
+          <div class="card-foot">
+            <a class="btn-primary" href="https://twitter.com/i/trending/2130681329087906197" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <span class="card-date">2026-12-09</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">03</span>
+            <span class="source-chip" title="Hacker News">Hacker News</span>
+            <span class="card-extra">▲ 3 · 💬 0</span>
+          </div>
+          <h3 class="card-title">Tidal is banning AI generated music</h3>
+          <p class="card-title-zh">🌐 Tidal 禁止人工智能生成音乐</p>
+          
+          
+          <div class="card-foot">
+            <a class="btn-primary" href="https://tidal.com/magazine/article/ai-music-is-banned/1-99745" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <span class="card-date">2026-12-09</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">04</span>
+            <span class="source-chip" title="Hacker News">Hacker News</span>
+            <span class="card-extra">▲ 1 · 💬 0</span>
+          </div>
+          <h3 class="card-title">Hybrid human–AI societies balance creativity and diversity</h3>
+          <p class="card-title-zh">🌐 人类与人工智能混合社会平衡创造力和多样性</p>
+          
+          
+          <div class="card-foot">
+            <a class="btn-primary" href="https://www.pnas.org/doi/10.1073/pnas.2610278123" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <span class="card-date">2026-12-09</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">05</span>
+            <span class="source-chip" title="Hacker News">Hacker News</span>
+            <span class="card-extra">▲ 1 · 💬 0</span>
+          </div>
+          <h3 class="card-title">Show HN: Injectguard – catch prompt injections hidden in your repo&#x27;s agent files</h3>
+          <p class="card-title-zh">🌐 Show HN: Injectguard – 捕获隐藏在存储库代理文件中的提示注入</p>
+          
+          
+          <div class="card-foot">
+            <a class="btn-primary" href="https://github.com/engineer948/injectguard" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <span class="card-date">2026-12-09</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">06</span>
+            <span class="source-chip" title="Hacker News">Hacker News</span>
+            <span class="card-extra">▲ 1 · 💬 0</span>
+          </div>
+          <h3 class="card-title">Anthropic studies what happens when AI agents form societies</h3>
+          <p class="card-title-zh">🌐 人择研究人工智能体形成社会时会发生什么</p>
+          
+          
+          <div class="card-foot">
+            <a class="btn-primary" href="https://github.com/anthropics/multi-agent-political-economy" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <span class="card-date">2026-12-09</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">07</span>
+            <span class="source-chip" title="Hacker News">Hacker News</span>
+            <span class="card-extra">▲ 3 · 💬 0</span>
+          </div>
+          <h3 class="card-title">AI Comes for Quantum Field Theory, Partially Solving Yang-Mills Problem</h3>
+          <p class="card-title-zh">🌐 AI为量子场论而来，部分解决杨米尔斯问题</p>
+          
+          
+          <div class="card-foot">
+            <a class="btn-primary" href="https://www.quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <span class="card-date">2026-12-09</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">08</span>
+            <span class="source-chip" title="Hacker News">Hacker News</span>
+            <span class="card-extra">▲ 2 · 💬 0</span>
+          </div>
+          <h3 class="card-title">State AGs Are Looking into Apple Watch&#x27;s Always Listening AI Features</h3>
+          <p class="card-title-zh">🌐 州政府正在研究 Apple Watch 的“始终聆听”人工智能功能</p>
+          
+          
+          <div class="card-foot">
+            <a class="btn-primary" href="https://www.404media.co/state-attorneys-general-are-looking-into-apple-watchs-always-listening-ai-features/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <span class="card-date">2026-12-09</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">09</span>
+            <span class="source-chip" title="Hacker News">Hacker News</span>
+            <span class="card-extra">▲ 2 · 💬 0</span>
+          </div>
+          <h3 class="card-title">Show HN: Shmem – open-source memory for coding agents, shareable with your team</h3>
+          <p class="card-title-zh">🌐 Show HN：Shmem – 用于编码代理的开源内存，可与您的团队共享</p>
+          
+          
+          <div class="card-foot">
+            <a class="btn-primary" href="https://github.com/second-moment-ai/shmem" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <span class="card-date">2026-12-09</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">10</span>
+            <span class="source-chip" title="Hacker News">Hacker News</span>
+            <span class="card-extra">▲ 1 · 💬 0</span>
+          </div>
+          <h3 class="card-title">Brazil Builds 7,200-Petaflop AI Powerhouse</h3>
+          <p class="card-title-zh">🌐 巴西打造 7,200 Petaflop 人工智能发电站</p>
+          
+          
+          <div class="card-foot">
+            <a class="btn-primary" href="https://spectrum.ieee.org/brazil-ai-supercomputers-llms" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <span class="card-date">2026-12-09</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">11</span>
+            <span class="source-chip" title="Hacker News">Hacker News</span>
+            <span class="card-extra">▲ 5 · 💬 0</span>
+          </div>
+          <h3 class="card-title">Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges</h3>
+          <p class="card-title-zh">🌐 Kimi K3.1 Pro 在我们的新网络靶场上的表现与 Claude Mythos 5 相当</p>
+          
+          
+          <div class="card-foot">
+            <a class="btn-primary" href="https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <span class="card-date">2026-12-09</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">12</span>
+            <span class="source-chip" title="Hacker News">Hacker News</span>
+            <span class="card-extra">▲ 1 · 💬 0</span>
+          </div>
+          <h3 class="card-title">Learn Lean through code and mathematics</h3>
+          <p class="card-title-zh">🌐 通过代码和数学学习精益</p>
+          
+          
+          <div class="card-foot">
+            <a class="btn-primary" href="https://www.leanmath.ai/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <span class="card-date">2026-12-09</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">13</span>
+            <span class="source-chip" title="Hacker News">Hacker News</span>
+            <span class="card-extra">▲ 1 · 💬 0</span>
+          </div>
+          <h3 class="card-title">Ask HN: How to Find Clients</h3>
+          <p class="card-title-zh">🌐 询问 HN：如何寻找客户</p>
+          
+          
+          <div class="card-foot">
+            <a class="btn-primary" href="https://news.ycombinator.com/item?id=50826327" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <span class="card-date">2026-12-09</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">14</span>
+            <span class="source-chip" title="Hacker News">Hacker News</span>
+            <span class="card-extra">▲ 1 · 💬 0</span>
+          </div>
+          <h3 class="card-title">Kite: An AI Agent in Slack for Software Teams</h3>
+          <p class="card-title-zh">🌐 Kite：Slack 中为软件团队提供的 AI 代理</p>
+          
+          
+          <div class="card-foot">
+            <a class="btn-primary" href="https://blog.jetbrains.com/air/2026/12/air-kite-agent/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <span class="card-date">2026-12-09</span>
+          </div>
+        </article>
+        </div>
+      </section>
+
+      <section id="arxiv" class="section">
+        <header class="section-head">
+          <h2><span class="sec-emoji">📄</span> arXiv 最新 AI</h2>
+          <span class="sec-count">8 条</span>
+          <a href="#top" class="back-top" title="返回顶部">↑</a>
+        </header>
+        <div class="grid">
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">01</span>
+            <span class="source-chip" title="arXiv">arXiv</span>
+            <span class="card-extra">[cs.AI]</span>
+          </div>
+          <h3 class="card-title">AmphionLive: An Open-Source Full-Duplex Voice Interaction Agent</h3>
+          <p class="card-title-zh">🌐 AmphionLive：开源全双工语音交互代理</p>
+          <p class="card-summary">We introduce AmphionLive, an open-source full-duplex voice i…</p>
+          <p class="card-summary-zh">我们推出 AmphionLive，一个开源全双工语音交互代理，发布数据、模型和实时代理工具。遵循交互模型范式，AmphionLive 将快速、始终在线的语音前端与异步后端 LLM 代理配对，处理直接对话和工具调用，同时让用户听到进度、中断或引导正在进行的任务。我们的数据和模型</p>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.13684v1" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <span class="card-date">2026-12-08</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">02</span>
+            <span class="source-chip" title="arXiv">arXiv</span>
+            <span class="card-extra">[cs.AI]</span>
+          </div>
+          <h3 class="card-title">Program2Video: Visual Programs as a Unified Vocabulary for Controllable Video Generation</h3>
+          <p class="card-title-zh">🌐 Program2Video：视觉程序作为可控视频生成的统一词汇</p>
+          <p class="card-summary">Precise spatiotemporal control is essential for creative vid…</p>
+          <p class="card-summary-zh">精确的时空控制对于创意视频生成至关重要，但文本和图像提示在很大程度上未指定布局、动作和时间。当多个对象一起移动时，随着时间的推移，更密集的控件（例如点轨迹或 3D 代理）很难以可预测的方式进行创作和编辑。我们认为控制表示应该 (i) 编码多个因素（例如身份、位置、m</p>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.13678v1" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <span class="card-date">2026-12-08</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">03</span>
+            <span class="source-chip" title="arXiv">arXiv</span>
+            <span class="card-extra">[cs.AI]</span>
+          </div>
+          <h3 class="card-title">OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents</h3>
+          <p class="card-title-zh">🌐 OSCP：智能体强化学习的有序状态变化预测</p>
+          <p class="card-summary">As agents built on foundation models take on complex interac…</p>
+          <p class="card-summary-zh">随着基于基础模型构建的代理承担复杂的交互任务，从有限数量的环境交互中获得更多的监督对于此类代理的强化学习（RL）变得非常重要。辅助环境预测方法通常训练代理重建下一个文本观察，因此它们的目标携带冗余反馈并且仅覆盖一个过渡</p>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.13675v1" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <span class="card-date">2026-12-08</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">04</span>
+            <span class="source-chip" title="arXiv">arXiv</span>
+            <span class="card-extra">[cs.AI]</span>
+          </div>
+          <h3 class="card-title">Measuring How AI Agents Persuade and Negotiate: Outcome-Grounded Process Evaluation of Strategic Dialogue</h3>
+          <p class="card-title-zh">🌐 衡量人工智能代理如何说服和谈判：基于结果的战略对话过程评估</p>
+          <p class="card-summary">AI systems increasingly act as social actors in people&#x27;s dec…</p>
+          <p class="card-summary-zh">人工智能系统越来越多地在人们的决策中扮演社会角色的角色：它们代表人们进行说服、谈判和采取行动。衡量这样一个系统如何影响决策是研究它是否支持一个人的代理或利用他们的先决条件。大型语言模型（LLM）评委可以对行为进行评分，但与人类评分者的一致，他们的标准验证表明，</p>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.13673v1" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <span class="card-date">2026-12-08</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">05</span>
+            <span class="source-chip" title="arXiv">arXiv</span>
+            <span class="card-extra">[cs.LG]</span>
+          </div>
+          <h3 class="card-title">Are Correct Causal Answers Decodable Even When Model Behavior Is Weak?</h3>
+          <p class="card-title-zh">🌐 即使模型行为很弱，正确的因果答案是否可以解码？</p>
+          <p class="card-summary">Does a language model contain a representation of the correc…</p>
+          <p class="card-summary-zh">即使语言模型没有给出因果问题的正确答案，它是否也包含该答案的表示？研究表明，模型的隐藏状态编码了模型不一定输出的信息。我们通过比较线性探针可以从隐藏状态中恢复的内容，在两个指令调整模型的 Corr2Cause 基准测试上测试这一差距</p>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.13667v1" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <span class="card-date">2026-12-08</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">06</span>
+            <span class="source-chip" title="arXiv">arXiv</span>
+            <span class="card-extra">[cs.LG]</span>
+          </div>
+          <h3 class="card-title">Why Does Deep Learning Generalize? Coherent Fitting</h3>
+          <p class="card-title-zh">🌐 为什么深度学习具有泛化能力？相干拟合</p>
+          <p class="card-summary">Why do deep learning models memorize 100% random labels yet…</p>
+          <p class="card-summary-zh">为什么深度学习模型能够记住 100% 随机标签，但还能对结构化数据进行泛化？他们如何避免过度拟合？我们发现了一种棘轮机制，其中“取消张力”迫使模型在记忆之前从简单的共享特征发展到更精细的特征，而随机标签不提供共享特征并直接跳转到记忆。我们称这个过程为相干拟合。到埃斯塔</p>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.13660v1" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <span class="card-date">2026-12-08</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">07</span>
+            <span class="source-chip" title="arXiv">arXiv</span>
+            <span class="card-extra">[cs.LG]</span>
+          </div>
+          <h3 class="card-title">Multitask, Every Region, All at Once: Region-Conditioned Simulation-Based Inference with Signal Detection and Region Evaluation at Colliders</h3>
+          <p class="card-title-zh">🌐 多任务，每个区域，同时进行：基于区域条件的模拟推理，在对撞机上进行信号检测和区域评估</p>
+          <p class="card-summary">Collider simulations jointly encode whether an event is sign…</p>
+          <p class="card-summary-zh">对撞机模拟联合编码事件是信号还是背景、控制信号事件的物理参数以及用于定义信号区域的运动学。具有机器学习的标准管道将这些视为单独的问题：训练用于信号检测的分类器、在固定区域内执行基于模拟的参数估计推理，以及分别</p>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.13657v1" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <span class="card-date">2026-12-08</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">08</span>
+            <span class="source-chip" title="arXiv">arXiv</span>
+            <span class="card-extra">[cs.CL]</span>
+          </div>
+          <h3 class="card-title">A standardized schema for automated meta-analysis of white-matter tracts literature</h3>
+          <p class="card-title-zh">🌐 白质束文献自动荟萃分析的标准化模式</p>
+          <p class="card-summary">Coordinated communication between cortical regions relies on…</p>
+          <p class="card-summary-zh">皮质区域之间的协调通信依赖于白质 (WM) 结构连接，白质占人类大脑体积的一半，对于理解发育、衰老和疾病至关重要。扩散 MRI (dMRI) 和纤维束成像技术的进步使得能够在体内绘制个体主要 WM 纤维束的图谱。然而，快速的文献增长和缺乏标准化报告阻碍了</p>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.13658v1" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            <span class="card-date">2026-12-08</span>
+          </div>
+        </article>
+        </div>
+      </section>
+</main>
+<section class="ext-res"><h3>🔗 延伸资源</h3><div class="ext-cols"><div class="ext-col"><h4>综合热榜</h4><a href="https://tophub.today" target="_blank" rel="noopener noreferrer">今日热榜</a><a href="https://top.baidu.com/board" target="_blank" rel="noopener noreferrer">百度热搜</a><a href="https://s.weibo.com/top/summary" target="_blank" rel="noopener noreferrer">微博热搜</a><a href="https://www.bilibili.com/v/popular/all" target="_blank" rel="noopener noreferrer">B站热门</a></div><div class="ext-col"><h4>科技 / AI</h4><a href="https://news.ycombinator.com" target="_blank" rel="noopener noreferrer">Hacker News</a><a href="https://www.reddit.com/r/technology/" target="_blank" rel="noopener noreferrer">Reddit · technology</a><a href="https://huggingface.co/papers" target="_blank" rel="noopener noreferrer">Hugging Face Papers</a><a href="https://paperswithcode.com" target="_blank" rel="noopener noreferrer">Papers with Code</a></div><div class="ext-col"><h4>学术 / 物理</h4><a href="https://arxiv.org" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer">Google Scholar</a><a href="https://www.semanticscholar.org" target="_blank" rel="noopener noreferrer">Semantic Scholar</a><a href="https://www.nature.com" target="_blank" rel="noopener noreferrer">Nature</a></div><div class="ext-col"><h4>新闻聚合</h4><a href="https://news.google.com" target="_blank" rel="noopener noreferrer">Google News</a><a href="https://ground.news" target="_blank" rel="noopener noreferrer">Ground News</a><a href="https://www.bbc.com/news" target="_blank" rel="noopener noreferrer">BBC News</a><a href="https://www.news.cn" target="_blank" rel="noopener noreferrer">新华社</a></div></div><p class="ext-note">以上为同类信息聚合 / 新闻站点，供延伸阅读 · 本站仅聚合公开热榜与新闻接口，与所列站点无隶属关系</p></section>
+<footer>
+  共 <strong>46</strong> 条 · 多源聚合：AI HOT · Hugging Face Papers · Hacker News · arXiv cs.AI/LG/CL · 时间已转换为北京时间
+</footer>
+<script>
+  (function() {
+    var btn = document.getElementById('theme-toggle');
+    if (!btn) return;
+    function sync() {
+      var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      btn.innerHTML = dark ? '☀️ 亮色' : '🌙 暗色';
+    }
+    sync();
+    btn.addEventListener('click', function() {
+      var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      var next = dark ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch(e) {}
+      sync();
+    });
+  })();
+  (function() {
+    var h = document.getElementById('nav-hamburger');
+    var nav = document.querySelector('.nav');
+    if (!h || !nav) return;
+    function set(open) { nav.classList.toggle('menu-open', open); h.textContent = open ? '✕' : '☰'; h.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+    h.addEventListener('click', function() { set(!nav.classList.contains('menu-open')); });
+    Array.prototype.forEach.call(nav.querySelectorAll('.nav-link'), function(a) { a.addEventListener('click', function() { set(false); }); });
+    document.addEventListener('click', function(e) { if (nav.classList.contains('menu-open') && !nav.contains(e.target)) set(false); });
+  })();
+</script>
+</body>
+</html>
