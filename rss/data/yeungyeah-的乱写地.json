@@ -3,16 +3,5 @@
   "url": "https://scottyeung.top/atom.xml",
   "category": "中文博客",
   "lang": "zh",
-  "entries": [
-    {
-      "title": "修复 Hugo 博客文章修改日期全被 CI 刷新的问题",
-      "url": "https://scottyeung.top/2026/fix-hugo-lastmod-in-ci/",
-      "summary": "今天看自己博客的时候，突然发现一个奇怪的现象：文章的最后修改日期好像全变成了 2026.10.27。印象里那天并没有做过什么批量修改，懒得自己翻配置，就直接丢给 AI 去查原因、顺便帮忙修一下。 原因和修复 AI 查完配置和部署历史，很快给出了结论。 问题出在 config.toml 里一直沿用的默认配置：lastmod 的取值顺序是 [\"lastmod\", \":git\", \":fileModTime\", \":default\"]，但 enableGitInfo 一直关着（false）。我的文章又都没手写 lastmod，Hugo 跳过 :git 之后，就直接去读文件的系统修改时间 :fileModTime 了。 放到 GitHub Actions 上，每次 push 都会新起一台虚拟机重新检出整个仓库，Git 不保存文件 mtime，所有 .md 的修改时间就全成了当次构建的时间。10 月",
-      "source": "YeungYeah 的乱写地",
-      "extra": "",
-      "date": "2026-12-04 11:50",
-      "ts": 1796385000,
-      "content": "<p>今天看自己博客的时候，突然发现一个奇怪的现象：文章的最后修改日期好像全变成了 </p><pre>2026.10.27</pre>。印象里那天并没有做过什么批量修改，懒得自己翻配置，就直接丢给 AI 去查原因、顺便帮忙修一下。\n    <h2>原因和修复</h2>\n    <p>AI 查完配置和部署历史，很快给出了结论。</p>\n    <p>问题出在 </p><pre>config.toml</pre> 里一直沿用的默认配置：<pre>lastmod</pre> 的取值顺序是 <pre>[\"lastmod\", \":git\", \":fileModTime\", \":default\"]</pre>，但 <pre>enableGitInfo</pre> 一直关着（<pre>false</pre>）。我的文章又都没手写 <pre>lastmod</pre>，Hugo 跳过 <pre>:git</pre> 之后，就直接去读文件的系统修改时间 <pre>:fileModTime</pre> 了。\n    <p>放到 GitHub Actions 上，每次 push 都会新起一台虚拟机重新检出整个仓库，Git 不保存文件 </p><pre>mtime</pre>，所有 <pre>.md</pre> 的修改时间就全成了当次构建的时间。10 月 27 日那天我只改了两行 Waline 主题代码、发了一次部署，结果顺带着把全站所有文章的修改时间都刷成了 10 月 27 日。\n    <p>修复本身倒很简单，直接让 AI 改了两处就提交部署了：</p>\n    <ol>\n      <li>在 <pre>config.toml</pre> 里开启 <pre>enableGitInfo = true</pre>，并把 <pre>lastmod</pre> 里的 <pre>:fileModTime</pre> 去掉，直接按源码仓库的 Git 提交记录算修改时间；</li>\n      <li>在 <pre>.github/workflows/actions.yaml</pre> 的构建前加上 <pre>git config core.quotepath false</pre>，避免 Git 转义中文路径导致早年那批中文文件名的文章读不到 Git 历史。</li>\n    </ol>\n    <p>跑完 CI 之后，文章的修改日期也就自动从 Git 历史里恢复回来了。</p>\n    <h2>一点小感慨</h2>\n    <p>有意思的是，最开始我还非常笃定，觉得以前线上肯定不是这样的，一直都是没改文章就不变、改了哪篇才变哪篇。结果 AI 直接拉了线上部署仓库的历史出来对照，才发现其实从 2021 年 7 月切到 GitHub Actions 部署的第一天起，就一直是全站跟着构建时间刷新了——只有切 CI 之前的本地部署，以及平时本地预览的时候才是准的。</p>\n    <p>一个挂在首页明面上的小问题，就这么悄无声息地存在了五年。说起来也不知道为什么之前一直没注意到，大概平时发完新文章也只是随便扫一眼，从来没有真正认真去看过吧。很多东西都是这样，一直以为它是对的，直到某一天突然多看了一眼，才发现早就一直是错的。</p>"
-    }
-  ]
+  "entries": []
 }
