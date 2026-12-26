@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>arXiv 物理最新论文 · 2026-12-27</title>
+<style>
+  :root {
+    --bg: #f5f7fb; --bg-soft: #eaeef5; --bg-card: #ffffff; --bg-card-hover: #eef2f9;
+    --border: #e1e6ef; --text: #1a2030; --text-dim: #59647a; --text-mute: #8b95a8;
+    --accent: #7c5cf0; --accent-2: #3b7df0; --accent-3: #0c9e8b;
+    --shadow: 0 6px 24px rgba(20,30,60,0.10);
+    --nav-bg: rgba(255,255,255,0.85);
+    --pill-bg: rgba(15,23,42,0.05);
+    --accent-soft: rgba(124,92,240,0.12);
+    --accent-soft-border: rgba(124,92,240,0.30);
+    --accent3-soft: rgba(12,158,139,0.10);
+    --accent3-soft-border: rgba(12,158,139,0.28);
+  }
+  :root[data-theme="dark"] {
+    --bg: #0d0f14; --bg-soft: #141824; --bg-card: #181d2a; --bg-card-hover: #1d2333;
+    --border: #283042; --text: #e6e9ef; --text-dim: #9aa3b2; --text-mute: #6b7384;
+    --accent: #a78bfa; --accent-2: #6ea8ff; --accent-3: #4fd1c5;
+    --shadow: 0 6px 24px rgba(0,0,0,0.4);
+    --nav-bg: rgba(13,15,20,0.92);
+    --pill-bg: rgba(255,255,255,0.06);
+    --accent-soft: rgba(167,139,250,0.1);
+    --accent-soft-border: rgba(167,139,250,0.28);
+    --accent3-soft: rgba(79,209,197,0.08);
+    --accent3-soft-border: rgba(79,209,197,0.2);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.6;
+    -webkit-font-smoothing: antialiased; min-height: 100vh;
+  }
+  a { color: inherit; text-decoration: none; }
+  .hero {
+    background: linear-gradient(135deg, rgba(167,139,250,0.10), rgba(110,168,255,0.07) 50%, rgba(79,209,197,0.05)),
+                radial-gradient(circle at 85% 0%, rgba(167,139,250,0.10), transparent 55%), var(--bg-soft);
+    border-bottom: 1px solid var(--border); padding: 48px 24px 40px;
+  }
+  .hero-inner { max-width: 1240px; margin: 0 auto; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: 2px;
+    color: var(--accent); text-transform: uppercase;
+    background: var(--accent-soft); border: 1px solid var(--accent-soft-border);
+    padding: 4px 10px; border-radius: 999px; margin-bottom: 16px;
+  }
+  .hero-title {
+    font-size: clamp(26px, 4vw, 40px); font-weight: 700; letter-spacing: -0.5px; margin-bottom: 8px;
+    background: linear-gradient(90deg, var(--text), var(--accent));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .hero-sub { color: var(--text-dim); font-size: 15px; margin-bottom: 6px; }
+  .hero-window { color: var(--text-mute); font-size: 13px; margin-bottom: 10px; }
+  .hero-cats { color: var(--text-mute); font-size: 12px; margin-bottom: 26px; line-height: 1.7; word-break: break-all; }
+  .hero-cats code { font-family: "SF Mono", "JetBrains Mono", Menlo, monospace; color: var(--accent-3); background: var(--accent3-soft); padding: 1px 6px; border-radius: 4px; }
+  .hero-stats { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .total-pill {
+    display: inline-flex; align-items: baseline; gap: 6px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #0b0d12; padding: 10px 18px; border-radius: 12px; font-weight: 700; box-shadow: var(--shadow);
+  }
+  .total-pill .num { font-size: 24px; } .total-pill .lbl { font-size: 12px; opacity: 0.85; }
+  .chip-stat {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--bg-card); border: 1px solid var(--border);
+    padding: 8px 14px; border-radius: 10px; font-size: 13px;
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .chip-stat:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .chip-emoji { font-size: 16px; } .chip-label { color: var(--text-dim); } .chip-num { color: var(--text); font-weight: 700; }
+  
+:root{
+  --nav-line:var(--line, var(--border));
+  --nav-mute:var(--muted, var(--text-mute));
+}
+.nav{position:sticky;top:0;z-index:30;background:var(--nav-bg);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--nav-line)}
+.nav-inner{max-width:1180px;width:100%;margin:0 auto;display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;
+  padding:11px max(20px,env(safe-area-inset-right)) 11px max(20px,env(safe-area-inset-left));overflow-x:clip}
+.nav-brand{font-weight:800;font-size:17px;margin-right:auto;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.nav-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1 1 auto;min-width:0;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-link{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;
+  background:var(--pill-bg);color:var(--text);text-decoration:none;font-size:13.5px;white-space:nowrap;transition:filter .15s}
+.nav-link:hover{filter:brightness(.95)}
+.nav-emoji{font-size:14px}
+.nav-count{font-size:11px;color:var(--nav-mute)}
+.home-link,.theme-toggle,.nav-toggle,.hamburger{display:inline-flex;align-items:center;gap:5px;
+  padding:5px 12px;border-radius:999px;font-size:13.5px;color:var(--text);background:var(--pill-bg);
+  border:1px solid var(--nav-line);text-decoration:none;white-space:nowrap;cursor:pointer;transition:border-color .15s,filter .15s}
+.home-link:hover,.theme-toggle:hover,.nav-toggle:hover{border-color:var(--accent)}
+.hamburger{border-radius:10px;font-size:18px;line-height:1;display:none;justify-content:center}
+.nav-toggle.off{opacity:.5}
+@media(max-width:1024px){
+  /* 单行布局：品牌可收缩+省略号兜底，其余控件不收缩，确保汉堡永远落在右 padding 内、绝不溢出视口 */
+  .nav-inner{flex-wrap:nowrap;gap:8px;overflow:hidden}
+  .nav-brand{font-size:15px;margin-right:auto;flex:1 1 auto;min-width:0;
+    display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .home-link{padding:5px 9px;font-size:12.5px;flex-shrink:0}
+  .theme-toggle,.nav-toggle{padding:5px 9px;font-size:12.5px;flex-shrink:0}
+  .hamburger{flex-shrink:0;display:inline-flex}
+  .nav-links{position:absolute;top:100%;left:0;right:0;display:none;flex-direction:column;align-items:stretch;gap:6px;
+    padding:10px max(16px,env(safe-area-inset-left)) 14px max(16px,env(safe-area-inset-right));
+    background:var(--nav-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--nav-line);box-shadow:var(--shadow);z-index:40}
+  .nav.menu-open .nav-links{display:flex}
+  .nav-link{width:100%;justify-content:space-between;padding:11px 14px;font-size:15px;border-radius:10px}
+  .nav-count{font-size:12px}
+  /* 翻译控件默认收进汉堡抽屉，避免与汉堡并排横向溢出视口 */
+  .nav-translate{display:none}
+  .nav.menu-open .nav-translate{display:inline-flex}
+}
+/* Google 网站翻译器：隐藏其默认顶部横幅（避免把页面下推）；让小工具融入导航栏 */
+.goog-te-banner-frame,.goog-te-balloon-frame{display:none!important}
+body{top:0!important}
+#google_translate_element{display:inline-flex;align-items:center;font-size:13px;color:var(--text)}
+#google_translate_element .goog-te-gadget{font-size:13px!important;color:var(--text)}
+#google_translate_element .goog-te-gadget-simple{background:var(--pill-bg);border:1px solid var(--nav-line);border-radius:999px;padding:3px 8px}
+#google_translate_element img{display:none!important}
+#google_translate_element select{font-size:13px;color:var(--text)}
+/* 翻译控件容器：Google 条 + Bing 兜底链接 并排；Bing 作为 Google 加载失败时的国内兜底 */
+.nav-translate{display:inline-flex;align-items:center;gap:8px;margin-left:auto}
+.nav-bing-translate{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;
+  background:var(--pill-bg);border:1px solid var(--nav-line);color:var(--text);
+  text-decoration:none;font-size:13px;white-space:nowrap;transition:border-color .15s,background .15s}
+.nav-bing-translate:hover{border-color:var(--accent)}
+.nav-bing-translate.warn{border-color:#d97706;background:#fff7ed;color:#b45309}
+@media(max-width:1024px){
+  .nav-translate{width:100%;margin-left:0;justify-content:flex-start;
+    padding:8px max(16px,env(safe-area-inset-left)) 2px max(16px,env(safe-area-inset-left));
+    border-top:1px solid var(--nav-line)}
+}
+
+  
+.ext-res{max-width:1080px;margin:36px auto 0;padding:22px 18px 6px;border-top:1px solid var(--line)}
+.ext-res h3{font-size:16px;margin-bottom:16px;color:var(--text);display:flex;align-items:center;gap:8px}
+.ext-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 22px}
+@media(max-width:900px){.ext-cols{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.ext-cols{grid-template-columns:1fr}}
+.ext-col h4{font-size:13.5px;color:var(--accent2);margin:0 0 9px;font-weight:700}
+.ext-col a{display:block;color:var(--text);text-decoration:none;font-size:13px;padding:5px 0;
+  border-bottom:1px solid var(--line);transition:color .15s, padding-left .15s}
+.ext-col a:hover{color:var(--accent2);padding-left:5px}
+.ext-note{margin-top:18px;font-size:12px;color:var(--muted);text-align:center;line-height:1.7}
+
+  /* 以下为页面专属非-nav 样式 */
+  main { max-width: 1240px; margin: 0 auto; padding: 32px 24px 64px; }
+  .section { margin-bottom: 48px; }
+  .section-head { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; margin-bottom: 20px; border-bottom: 1px solid var(--border); }
+  .section-head h2 { font-size: 20px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+  .sec-emoji { font-size: 22px; }
+  .sec-count { color: var(--text-mute); font-size: 13px; background: var(--bg-card); padding: 2px 10px; border-radius: 999px; border: 1px solid var(--border); }
+  .back-top { margin-left: auto; color: var(--text-mute); font-size: 14px; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border); transition: all 0.15s; }
+  .back-top:hover { color: var(--accent); border-color: var(--accent); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px 20px; display: flex; flex-direction: column; gap: 10px;
+    transition: transform 0.18s, border-color 0.18s, background 0.18s; position: relative; overflow: hidden;
+  }
+  .card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, var(--accent), transparent); opacity: 0.6; transition: opacity 0.18s; }
+  .card:hover { transform: translateY(-3px); border-color: rgba(167,139,250,0.4); background: var(--bg-card-hover); box-shadow: var(--shadow); }
+  .card:hover::before { opacity: 1; }
+  .card-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .seq {
+    font-family: "SF Mono", "JetBrains Mono", Menlo, monospace; font-size: 13px; font-weight: 700;
+    color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-soft-border);
+    padding: 2px 8px; border-radius: 6px; letter-spacing: 0.5px; flex-shrink: 0;
+  }
+  .source-chip { font-size: 11px; color: var(--accent-3); background: var(--accent3-soft); border: 1px solid var(--accent3-soft-border); padding: 3px 8px; border-radius: 999px; font-family: "SF Mono","JetBrains Mono",Menlo,monospace; }
+  .arxiv-cat-chip { font-size: 11px; color: var(--accent-2); background: rgba(59,125,240,0.10); border: 1px solid rgba(59,125,240,0.28); padding: 3px 8px; border-radius: 999px; font-family: "SF Mono","JetBrains Mono",Menlo,monospace; }
+  .ed-sug-chip { font-size: 11px; color: #b8860b; background: rgba(255,193,7,0.12); border: 1px solid rgba(255,193,7,0.35); padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+  .arxiv-id { font-size: 11px; color: var(--text-mute); font-family: "SF Mono","JetBrains Mono",Menlo,monospace; margin-left: auto; }
+  .journal-date { font-size: 11px; color: var(--text-mute); }
+  .journal-tag { font-size: 11px; color: var(--accent-3); background: var(--accent3-soft); border: 1px solid var(--accent3-soft-border); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .card-title { font-size: 15px; font-weight: 600; line-height: 1.45; color: var(--text); }
+  .card-authors { font-size: 12px; color: var(--text-mute); font-style: italic; }
+  .card-summary-short { font-size: 13px; color: var(--text-dim); line-height: 1.6; cursor: pointer; }
+  .card-summary-full { display: none; font-size: 13px; color: var(--text-dim); line-height: 1.65; margin-top: 8px; }
+  .card-summary-full .card-summary-en { margin: 0 0 8px; }
+  .card.expanded .card-summary-short { display: none; }
+  .card.expanded .card-summary-full { display: block; }
+  .expand-btn { align-self: flex-start; margin-top: 8px; background: transparent; border: 1px solid var(--border); color: var(--accent); font-size: 12px; padding: 4px 11px; border-radius: 7px; cursor: pointer; transition: all 0.15s; }
+  .expand-btn:hover { border-color: var(--accent); background: rgba(110,168,255,0.08); }
+  .more-hint { color: var(--accent); font-size: 12px; white-space: nowrap; }
+  .card-meta { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-mute); padding-top: 2px; }
+  .meta-rel { color: var(--accent-2); font-weight: 500; }
+  .meta-sep { opacity: 0.5; }
+  .card-foot { display: flex; gap: 8px; margin-top: auto; padding-top: 4px; }
+  .btn-primary, .btn-ghost { display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 500; transition: all 0.15s; border: 1px solid transparent; }
+  .btn-primary { background: var(--accent); color: #0b0d12; }
+  .btn-primary:hover { background: #b89dff; transform: translateY(-1px); }
+  .btn-ghost { background: transparent; color: var(--text-mute); border-color: var(--border); }
+  .btn-ghost:hover { color: var(--text); border-color: var(--text-mute); }
+  footer { max-width: 1240px; margin: 0 auto; padding: 32px 24px 48px; border-top: 1px solid var(--border); text-align: center; color: var(--text-mute); font-size: 12px; line-height: 1.8; }
+  footer a { color: var(--accent); } footer a:hover { text-decoration: underline; }
+  .card-title-zh { font-size: 13px; color: var(--text-dim); font-weight: 500; margin-top: -4px; line-height: 1.5; }
+  .card-summary-zh { font-size: 12.5px; color: var(--text-mute); line-height: 1.6; padding-left: 8px; border-left: 2px solid var(--border); }
+  body.zh-hidden .card-title-zh, body.zh-hidden .card-summary-zh { display: none; }
+  /* nav 规则（.nav-toggle/.theme-toggle/.nav-links/.hamburger/.home-link）已统一到 NAV_CSS */
+  @media (max-width: 1024px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  /* 768px nav 响应式规则已统一到 NAV_CSS */
+  @media (max-width: 640px) {
+    .hero { padding: 32px 16px 28px; }
+    .hero-stats { gap: 8px; }
+    .chip-stat { padding: 6px 10px; font-size: 12px; }
+    main { padding: 24px 16px 48px; }
+    .grid { grid-template-columns: 1fr; gap: 12px; }
+    .card { padding: 16px; }
+    .arxiv-id { margin-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+</style>
+<script>
+  (function(){ try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') { document.documentElement.setAttribute('data-theme', t); } } catch(e) {} })();
+</script>
+<script>
+  MathJax = { tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']], ignoreHtmlClass: "no-math" }, svg: { fontCache: 'global' }, options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" id="MathJax-script" async></script>
+
+</head>
+<body>
+<div id="top"></div>
+<header class="hero">
+  <div class="hero-inner">
+    <span class="hero-eyebrow">⚛️ arXiv · Physics Latest</span>
+    <h1 class="hero-title">物理最新论文 · 2026年12月27日 周日</h1>
+    <p class="hero-sub">按提交时间倒序，每主题取最近 6 篇，共 <strong>18</strong> 篇</p>
+    <p class="hero-window">抓取时间：12月27日 05:43（北京时间） · 数据源：arXiv API · Nature 主刊 / Nature Physics / Nature Communications / Science / PRL（含已正式发表期刊）</p>
+    <p class="hero-cats">覆盖类别：<code>hep-th/hep-ph/hep-ex · physics.space-ph · astro-ph.HE</code></p>
+    <div class="hero-stats">
+      <span class="total-pill"><span class="num">18</span><span class="lbl">篇论文</span></span>
+      <span class="chip-stat"><span class="chip-emoji">⚛️</span><span class="chip-label">高能物理</span><span class="chip-num">6</span></span><span class="chip-stat"><span class="chip-emoji">🛰️</span><span class="chip-label">空间物理</span><span class="chip-num">6</span></span><span class="chip-stat"><span class="chip-emoji">🌌</span><span class="chip-label">高能天体物理</span><span class="chip-num">6</span></span><span class="chip-stat"><span class="chip-emoji">🏛️</span><span class="chip-label">前沿期刊</span><span class="chip-num">6</span></span>
+    </div>
+  </div>
+</header>
+<nav class="nav"><div class="nav-inner"><a class="home-link" href="../index.html" title="返回首页">← 首页</a><span class="nav-brand">🔭 arXiv 物理最新论文</span><span class="nav-links"><a href="#hep" class="nav-link"><span class="nav-emoji">⚛️</span>高能物理<span class="nav-count">6</span></a><a href="#space" class="nav-link"><span class="nav-emoji">🛰️</span>空间物理<span class="nav-count">6</span></a><a href="#astrohe" class="nav-link"><span class="nav-emoji">🌌</span>高能天体物理<span class="nav-count">6</span></a><a class="nav-link" href="../rss/index.html">📡 RSS</a><a href="#journals" class="nav-link"><span class="nav-emoji">🏛️</span>前沿期刊<span class="nav-count">6</span></a></span><button id="zh-toggle" class="nav-toggle" type="button">🌐 中文</button><button id="theme-toggle" class="theme-toggle" type="button">🌙 暗色</button><button id="nav-hamburger" class="hamburger" type="button" aria-label="导航菜单" aria-expanded="false">☰</button></div></nav><span id="nav-translate" class="nav-translate"><div id="google_translate_element"></div><a id="nav-bing-translate" class="nav-bing-translate" href="#" onclick="openBingTranslate();return false;" title="用 Bing 整页翻译（国内可用）">🌐 Bing 翻译</a><script>function googleTranslateElementInit(){  try{ new google.translate.TranslateElement({    pageLanguage:"zh-CN",    includedLanguages:"en,zh-CN,ja,fr,de,ko,ru,es,it,pt",    layout:google.translate.TranslateElement.InlineLayout.SIMPLE,    autoDisplay:false  }, "google_translate_element"); }catch(e){}}function openBingTranslate(){  var u=encodeURIComponent(location.href);  window.open("https://cn.bing.com/translator?from=en&to=zh-CHS&text="+u,"_blank");}setTimeout(function(){  var g=document.querySelector(".goog-te-combo");  var b=document.getElementById("nav-bing-translate");  if(!g && b){ b.classList.add("warn"); b.title="Google 翻译不可用，请改用 Bing 翻译"; }},3500);</script><script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script></span>
+<main>
+
+      <section id="hep" class="section">
+        <header class="section-head">
+          <h2><span class="sec-emoji">⚛️</span>高能物理</h2>
+          <span class="sec-count">6 篇</span>
+          <a href="#top" class="back-top" title="返回顶部">↑</a>
+        </header>
+        <div class="grid">
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">01</span>
+            <span class="source-chip" title="arXiv 主分类">hep-th</span>
+            <span class="arxiv-id">2612.41411</span>
+          </div>
+          <h3 class="card-title">Classifying transversal non-Clifford gates on quantum LDPC codes via cohomology operation and topology: generating the full diagonal Clifford hierarchies</h3>
+          
+          <p class="card-authors">Hsin, Po-Shen 等</p>
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">We develop a classification of the constant-depth logical gates of quantum low-density parity-check (qLDPC) codes that arise from cohomology operations and topology. Its guiding principle is that a gate is determined by two pieces of data: the cohomology operation, which fixes the operator and the type of intersection of logical membranes that it counts, and the underlying topology. The topology e… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">We develop a classification of the constant-depth logical gates of quantum low-density parity-check (qLDPC) codes that arise from cohomology operations and topology. Its guiding principle is that a gate is determined by two pieces of data: the cohomology operation, which fixes the operator and the type of intersection of logical membranes that it counts, and the underlying topology. The topology enters through a topological primitive, a simple manifold on which the gate is read off, and a \emph{morphism}, an intersection-preserving map that carries the primitive into a code complex including a sheaf complex originated from category theory. We carry out the program for the higher Pontryagin powers discovered in arXiv:2411.15848, which count the self-intersection of a single logical membrane and whose primitive is the projective space $CP^n=Sym^n(S^2)$, equivalent to the symmetric product of $n$ spheres. Replacing the sphere by a product of two classical expander codes gives symmetric product codes: qLDPC codes of length $N$ in which constant-depth circuits on a single code block implement every diagonal gate of level $k+1$ of the Clifford hierarchy on the set of encoded logical qubits and hence generate the full diagonal Clifford hierarchy. For $k=2$, this gives rise to individually addressable $T$, $CS$, and $CCZ$ gates on all $Θ(N^{1/4})$ logical qubits, arbitrary pairs, and arbitrary triples with $X$-distance $d_X=Θ(N^{3/4})$ and $Z$-distance $d_Z=Θ(N^{1/4})$ which generates the full 3rd level of diagonal Clifford hierarchy. When generalizing to a balanced symmetric product construction, for every $ε&gt;0$, almost-good qLDPC codes with $N^{1-ε}$ individually addressable logical $T$ and $CS$ gates and distances $d=Ω(N/\log^3N)$. A similar generalization to asymptotically good codes is presented in a companion paper.</p>
+            
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-meta">
+            <span class="meta-rel">2 天前</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-bj">12月24日 08:00（北京时间）</span>
+          </div>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.41411" target="_blank" rel="noopener noreferrer">摘要页 ↗</a>
+            <a class="btn-ghost" href="https://arxiv.org/pdf/2612.41411" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">02</span>
+            <span class="source-chip" title="arXiv 主分类">hep-th</span>
+            <span class="arxiv-id">2612.40437</span>
+          </div>
+          <h3 class="card-title">Boundary-value clauses, integrability conventions, and the finite-mass condition in a formal statement of four-dimensional Yang-Mills theory</h3>
+          
+          <p class="card-authors">Ohta, Shigemi</p>
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">In November 2026 a working group of physicists and mathematicians published a machine-checked (Lean 4) specification of the existence half of the Jaffe-Witten Yang-Mills problem, together with a submission that satisfies it. The mass-gap half of the problem asks, besides a positive gap, that the theory have a finite mass, i.e. that its energy-momentum spectrum not be concentrated at the vacuum. On… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">In November 2026 a working group of physicists and mathematicians published a machine-checked (Lean 4) specification of the existence half of the Jaffe-Witten Yang-Mills problem, together with a submission that satisfies it. The mass-gap half of the problem asks, besides a positive gap, that the theory have a finite mass, i.e. that its energy-momentum spectrum not be concentrated at the vacuum. On top of the public specification this finite-mass condition follows from the trace test it contains, provided the Euclidean correlation functions vanish when a zero field is inserted. The specification does not require this: correlations need not be linear in the inserted field. We study whether the property is nevertheless forced by the specification&#x27;s analytic-continuation clauses, and reduce the question to a statement of pure analysis, a boundary-value uniqueness property (BU) for functions holomorphic in the ordered tube whose values at imaginary times are smooth. We prove that BU holds for one insertion and fails for two or more. The failure rests on the convention, standard in formal mathematics, that the integral of a non-integrable function is zero, together with the absence of any regularity of the continuation in the spatial variables: the boundary clause can then be satisfied vacuously. For the construction actually accepted by the working group the correlations are multilinear by construction, and we prove that it satisfies the finite-mass condition. All results are formally verified in Lean 4 with Mathlib, using only the standard axioms.</p>
+            
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-meta">
+            <span class="meta-rel">2 天前</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-bj">12月24日 08:00（北京时间）</span>
+          </div>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.40437" target="_blank" rel="noopener noreferrer">摘要页 ↗</a>
+            <a class="btn-ghost" href="https://arxiv.org/pdf/2612.40437" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">03</span>
+            <span class="source-chip" title="arXiv 主分类">hep-th</span>
+            <span class="arxiv-id">2612.40466</span>
+          </div>
+          <h3 class="card-title">Resurgence and exact WKB analysis for the Gross-Pitaevskii equation in a linear trap</h3>
+          
+          <p class="card-authors">Kanada, Kohei 等</p>
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">We study the stationary states of the one-dimensional Gross-Pitaevskii equation in the linear trap $V=F|x|$ by use of resurgence theory and the exact WKB analysis. In the Thomas-Fermi limit the states with different numbers of nodes have the same leading-order density profile away from the dark solitons, and their tails outside the cloud, measured from the edge of each cloud, differ only by expone… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">We study the stationary states of the one-dimensional Gross-Pitaevskii equation in the linear trap $V=F|x|$ by use of resurgence theory and the exact WKB analysis. In the Thomas-Fermi limit the states with different numbers of nodes have the same leading-order density profile away from the dark solitons, and their tails outside the cloud, measured from the edge of each cloud, differ only by exponentially small amounts. We show how these small differences are amplified toward the trap center by a mode growing over the healing length, giving rise to dark solitons and determining the chemical potential $μ(N)$. In this trap the equation reduces to the second Painlevé equation, and the expansion around the Thomas-Fermi profile is a divergent series in $\hbar$, which forms a two-parameter transseries together with exponentially small terms. The parameters are fixed by the boundary condition at the trap center and the decay outside the cloud, the latter being expressed in terms of the Stokes multipliers of the associated linear problem. The sum over all powers of the growing mode gives the profile of the dark soliton. At fixed particle number, the leading correction to the chemical potential is of order $\hbar^2$ for the ground state, while each dark soliton raises it by the same amount at order $\hbar$. We determine the coefficient of $\hbar^2$ analytically for $n\leq2$ solitons and numerically for $3\leq n\leq5$. For $n=0$ and $n=1$ we obtain the $\hbar$ expansion of $μ(N)$ to high orders and the leading exponentially small corrections. The same Stokes constant governs the factorial growth of the coefficients in both series. Finally we find six instability windows of the one-soliton state in the symmetric trap in the computed range, located at the crossings of the soliton oscillation with collective modes, while the same state above an atomic mirror is stable.</p>
+            
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-meta">
+            <span class="meta-rel">2 天前</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-bj">12月24日 08:00（北京时间）</span>
+          </div>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.40466" target="_blank" rel="noopener noreferrer">摘要页 ↗</a>
+            <a class="btn-ghost" href="https://arxiv.org/pdf/2612.40466" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">04</span>
+            <span class="source-chip" title="arXiv 主分类">hep-th</span>
+            <span class="arxiv-id">2612.40936</span>
+          </div>
+          <h3 class="card-title">Four-Dimensional $\mathcal{N}=2$ Gauge Theories and the Cotangent Yangian</h3>
+          
+          <p class="card-authors">Yamazaki, Masahito 等</p>
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">The holomorphic-topological twist of a pure four-dimensional $\mathcal{N}=2$ gauge theory is perturbatively equivalent to a holomorphic-topological BF theory, which is 4d Chern-Simons theory for the cotangent Lie algebra $T^*\mathfrak{g}$. Using Feynman diagrams, we show that its Wilson lines are governed by the cotangent Yangian. Reflecting the non-semisimplicity of $T^*\mathfrak{g}$, the framing… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">The holomorphic-topological twist of a pure four-dimensional $\mathcal{N}=2$ gauge theory is perturbatively equivalent to a holomorphic-topological BF theory, which is 4d Chern-Simons theory for the cotangent Lie algebra $T^*\mathfrak{g}$. Using Feynman diagrams, we show that its Wilson lines are governed by the cotangent Yangian. Reflecting the non-semisimplicity of $T^*\mathfrak{g}$, the framing anomaly shifts the spectral parameter along a nilpotent direction, and such shifts also cancel the anomaly of a class of junctions. A rescaling symmetry truncates the perturbative expansion. For $\mathfrak{gl}_N$ we derive an exact rational $R$-matrix, construct an exact trigonometric solution of the Yang-Baxter equation, propose an RTT presentation, and find integrable spin chains with trivial spectra but non-trivial Jordan blocks. With hypermultiplets, $T^*\mathfrak{g}$ is replaced by a Lie superalgebra, whose Killing form gives a framing-anomaly coefficient proportional to the beta function coefficient. For $\mathcal{N}=2$ SQED, the tree-level $R$-matrix is that of $Y(\mathfrak{gl}(1|1))$.</p>
+            
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-meta">
+            <span class="meta-rel">2 天前</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-bj">12月24日 08:00（北京时间）</span>
+          </div>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.40936" target="_blank" rel="noopener noreferrer">摘要页 ↗</a>
+            <a class="btn-ghost" href="https://arxiv.org/pdf/2612.40936" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">05</span>
+            <span class="source-chip" title="arXiv 主分类">hep-th</span>
+            <span class="arxiv-id">2612.41012</span>
+          </div>
+          <h3 class="card-title">Supergravity and Its Twists from the Double Copy</h3>
+          
+          <p class="card-authors">Borsten, Leron 等</p>
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">We show that the double copy relates the twists of supersymmetric gauge theories to those of supergravity. Concretely, we construct a manifestly local derived double copy that commutes with twisting. Ten-dimensional super Yang-Mills theory yields type IIB supergravity plus Ramond-Ramond zero modes, and its holomorphic twist yields Bershadsky-Cecotti-Ooguri-Vafa (BCOV) theory, the closed string fie… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">We show that the double copy relates the twists of supersymmetric gauge theories to those of supergravity. Concretely, we construct a manifestly local derived double copy that commutes with twisting. Ten-dimensional super Yang-Mills theory yields type IIB supergravity plus Ramond-Ramond zero modes, and its holomorphic twist yields Bershadsky-Cecotti-Ooguri-Vafa (BCOV) theory, the closed string field theory of the topological B-model. This proves the classical Costello-Li conjecture on twisted type IIB supergravity in flat space for all holomorphic supercharges twisting both factors.</p>
+            
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-meta">
+            <span class="meta-rel">2 天前</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-bj">12月24日 08:00（北京时间）</span>
+          </div>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.41012" target="_blank" rel="noopener noreferrer">摘要页 ↗</a>
+            <a class="btn-ghost" href="https://arxiv.org/pdf/2612.41012" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">06</span>
+            <span class="source-chip" title="arXiv 主分类">hep-th</span>
+            <span class="arxiv-id">2612.41102</span>
+          </div>
+          <h3 class="card-title">Totally Geodesic Hypersurfaces and Paths of Positively Curved Metrics</h3>
+          
+          <p class="card-authors">Liu, Kefeng 等</p>
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">A closed connected Riemannian manifold $(M^m,g)$, $m\ge2$, admits an isometric totally geodesic hypersurface embedding in a complete manifold of positive sectional curvature without boundary if and only if it has a connected cover of degree $1$ or $2$ diffeomorphic to $S^m$ on which the lifted metric can be joined to a round metric through positively curved metrics. For $n\ge6$, the homotopy spher… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">A closed connected Riemannian manifold $(M^m,g)$, $m\ge2$, admits an isometric totally geodesic hypersurface embedding in a complete manifold of positive sectional curvature without boundary if and only if it has a connected cover of degree $1$ or $2$ diffeomorphic to $S^m$ on which the lifted metric can be joined to a round metric through positively curved metrics. For $n\ge6$, the homotopy sphere $D^n\cup_φ(-D^n)$ admits a positively curved metric with a closed embedded totally geodesic hypersurface if and only if the unit round metric $q$ on $S^{n-1}$ can be joined to $φ^*q$ through positively curved metrics. If $[φ]\ne0$ in $Θ_n$, every such path contains a metric with global pinching ratio at most $1/4-ε_n$, where $ε_n&gt;0$ depends only on $n$. In the space of positively curved metrics on $S^6$ with global pinching ratio greater than $1/4-ε_7$, exactly $28$ path components contain round metrics.</p>
+            
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-meta">
+            <span class="meta-rel">2 天前</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-bj">12月24日 08:00（北京时间）</span>
+          </div>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.41102" target="_blank" rel="noopener noreferrer">摘要页 ↗</a>
+            <a class="btn-ghost" href="https://arxiv.org/pdf/2612.41102" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          </div>
+        </article>
+        </div>
+      </section>
+
+      <section id="space" class="section">
+        <header class="section-head">
+          <h2><span class="sec-emoji">🛰️</span>空间物理</h2>
+          <span class="sec-count">6 篇</span>
+          <a href="#top" class="back-top" title="返回顶部">↑</a>
+        </header>
+        <div class="grid">
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">01</span>
+            <span class="source-chip" title="arXiv 主分类">physics.space-ph</span>
+            <span class="arxiv-id">2612.35565</span>
+          </div>
+          <h3 class="card-title">Closed-Form Physics-Based Estimation of Galactic Cosmic Ray-Induced Single-Event Latchup Rates in Digital Electronics</h3>
+          
+          <p class="card-authors">Zebrev, G.I. 等</p>
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">A physics-based analytical methodology is presented for the closed-form estimation of Single-Event Latchup (SEL) rates in dig-ital CMOS integrated circuits exposed to galactic cosmic-ray heavy ions. Analytical expressions for the SEL cross section are de-rived with allowance for the angular distribution of incident particles, establishing a direct relation to parameters obtained from standard grou… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">A physics-based analytical methodology is presented for the closed-form estimation of Single-Event Latchup (SEL) rates in dig-ital CMOS integrated circuits exposed to galactic cosmic-ray heavy ions. Analytical expressions for the SEL cross section are de-rived with allowance for the angular distribution of incident particles, establishing a direct relation to parameters obtained from standard ground-based tests at normal incidence. Exact analytical averaging over the full solid angle is performed to account for the isotropic nature of the space radiation flux. By combining this angle-averaged response with a power-law approximation of the differential linear energy transfer (LET) spectrum, a closed-form estimate of the orbital SEL rate is obtained for a specified orbit and shielding configuration. Furthermore, an effective SEL cross section is introduced as a parameter governed solely by intrinsic circuit characteristics, which decouples device sensitivity from the external radiation environment. The proposed approach is demonstrated through a practical rate calculation for a geostationary orbit.</p>
+            
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-meta">
+            <span class="meta-rel">5 天前</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-bj">12月21日 08:00（北京时间）</span>
+          </div>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.35565" target="_blank" rel="noopener noreferrer">摘要页 ↗</a>
+            <a class="btn-ghost" href="https://arxiv.org/pdf/2612.35565" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">02</span>
+            <span class="source-chip" title="arXiv 主分类">physics.space-ph</span>
+            <span class="arxiv-id">2612.33473</span>
+          </div>
+          <h3 class="card-title">Orbital and Spectroscopic Signatures of the MOND External Field Effect in Planetary and Binary Systems</h3>
+          
+          <p class="card-authors">Iorio, Lorenzo</p>
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">In certain formulations of Modified Newtonian Dynamics (MOND), the Strong Equivalence Principle is violated for a self-gravitating system---such as a bound two-body system---because its internal dynamics also depends on the external gravitational field $g_\mathrm{ext}$ in which it is embedded. This phenomenon, known as the External Field Effect (EFE), becomes relevant when the internal gravitation… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">In certain formulations of Modified Newtonian Dynamics (MOND), the Strong Equivalence Principle is violated for a self-gravitating system---such as a bound two-body system---because its internal dynamics also depends on the external gravitational field $g_\mathrm{ext}$ in which it is embedded. This phenomenon, known as the External Field Effect (EFE), becomes relevant when the internal gravitational accelerations $g$ approach or fall below the characteristic scale $a_0 \simeq 1.2\times 10^{-10}\,\mathrm{m\,s^{-2}}$. Within this framework, an anomalous quadrupolar tidal potential $ΔU_{Q_2^\mathrm{M}}$ arises, governed by the unit vector $\boldsymbol{\hat{s}}$ pointing toward the Galactic Center and a dimensional quadrupole parameter $Q_2^\mathrm{M}$ that depends on the ratio $g/g_\mathrm{ext}$ at the system&#x27;s Galactic location. Here, we analytically derive the long-term orbital precessions induced by $ΔU_{Q_2^\mathrm{M}}$ for arbitrary orbital eccentricity $e$, inclination $I$, and spatial orientation of $\boldsymbol{\hat{s}}$. We apply our general expressions for the perihelion precessions to the Solar System planets in the standard barycentric celestial reference frame and compare them with the latest observational bounds, finding good agreement for Saturn with recent Cassini data reductions. Finally, we compute the net per-orbit shift in the radial-velocity semi-amplitude $K$ and apply it to selected exoplanets and spectroscopic binaries to place preliminary constraints on $\left\vert{}Q_2^\mathrm{M}\right\vert{}$ across different Galactic environments.</p>
+            
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-meta">
+            <span class="meta-rel">6 天前</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-bj">12月20日 08:00（北京时间）</span>
+          </div>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.33473" target="_blank" rel="noopener noreferrer">摘要页 ↗</a>
+            <a class="btn-ghost" href="https://arxiv.org/pdf/2612.33473" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">03</span>
+            <span class="source-chip" title="arXiv 主分类">physics.space-ph</span>
+            <span class="arxiv-id">2612.27571</span>
+          </div>
+          <h3 class="card-title">Inverse Kinetic-Energy Cascade in Periodic, Velocity-driven Weak Magnetohydrodynamic Turbulence</h3>
+          
+          <p class="card-authors">Cho, Jungyeon 等</p>
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">We numerically investigate inverse kinetic-energy transfer in velocity-driven weak three-dimensional magnetohydrodynamic (MHD) turbulence in a periodic domain and its effect on the kinetic-magnetic energy ratio. In weak MHD turbulence, an outer-scale Alfvenic perturbation requires many interactions with counterpropagating perturbations to complete energy cascade, corresponding to a large parallel… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">We numerically investigate inverse kinetic-energy transfer in velocity-driven weak three-dimensional magnetohydrodynamic (MHD) turbulence in a periodic domain and its effect on the kinetic-magnetic energy ratio. In weak MHD turbulence, an outer-scale Alfvenic perturbation requires many interactions with counterpropagating perturbations to complete energy cascade, corresponding to a large parallel interaction length $L_{cas}$ that can exceed the parallel box size $L_{box}$. In the Fourier-driven simulations studied here, the ratio $L_{box}/L_{cas}$ provides a useful ordering parameter for the transition to a state with a strong large-scale kinetic excess. When this ratio is sufficiently small, perpendicular velocity in the global $k_\parallel=0$ plane undergoes inverse transfer and accumulates at the largest available scale, whereas velocity and magnetic components with $k_\parallel \neq 0$ remain much closer to Alfvenic equipartition. The transition is not determined by $L_{box}/L_{cas}$ alone. A reference calculation in which the global $k_\parallel=0$ velocity is excluded from the forcing shows no appreciable inverse transfer, despite otherwise similar parameters. Thus, in the Fourier-driven systems studied here, the finite-box ordering must be accompanied by direct population of a long-parallel-coherence velocity component. Our three forcing-scale sequences give overlapping transition intervals, consistent with a transition at ($L_{box}/L_{cas}$) of order a few tenths, although the present sampling does not establish a universal critical value. These results establish the numerical inverse-transfer phenomenology and its dependence on box size, driving scale, and Alfven Mach number; the companion theoretical paper develops its local-field interpretation and the saturation of the resulting velocity condensate.</p>
+            
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-meta">
+            <span class="meta-rel">10 天前</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-bj">12月16日 08:00（北京时间）</span>
+          </div>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.27571" target="_blank" rel="noopener noreferrer">摘要页 ↗</a>
+            <a class="btn-ghost" href="https://arxiv.org/pdf/2612.27571" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">04</span>
+            <span class="source-chip" title="arXiv 主分类">physics.space-ph</span>
+            <span class="arxiv-id">2612.27583</span>
+          </div>
+          <h3 class="card-title">Velocity Condensation in Periodic Sub-Alfvénic Turbulence</h3>
+          
+          <p class="card-authors">Lazarian, A. 等</p>
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">Considering a periodic numerical domain, we develop a physical model for the velocity condensate found in companion simulations of velocity-driven sub-Alfvénic turbulence. A condensate forms when the box interrupts the weak MHD cascade, allowing locally quasi-two-dimensional motions to undergo inverse perpendicular transfer and accumulate at the box scale. The condensate therefore takes place for… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">Considering a periodic numerical domain, we develop a physical model for the velocity condensate found in companion simulations of velocity-driven sub-Alfvénic turbulence. A condensate forms when the box interrupts the weak MHD cascade, allowing locally quasi-two-dimensional motions to undergo inverse perpendicular transfer and accumulate at the box scale. The condensate therefore takes place for sub-Alfvénic turbulence. Its growth is self-limiting. Scale-dependent magnetic-field wandering establishes a self-sustained distribution of relative directions between the injection- and box-scale coarse-grained fields, with rms width $σ_{θ,0}\sim M_A^2$, where $M_A$ is the Alfvén Mach number. This natural angular dispersion is part of the stationary turbulent state and permits locally quasi-two-dimentional (Q2D) motions at different scales to remain dynamically connected. Condensate shear changes this pre-existing inter-scale angle distribution. Feeding is progressively reduced as the shear-induced displacement approaches its natural rms width and becomes ineffective once the displacement lies outside the range normally sampled by the turbulence. Because both the natural angular dispersion and the shear-induced displacement inherit the same sub-Alfvénic geometry, the arrested condensate velocity is nearly independent of Alfvénic Mach number in fixed box geometry. A predominantly kinetic condensate added to an approximately Alfvénic three-dimensional kinetic component consequently produces kinetic energy excess and the magnetic-to-kinetic energy scaling previously reported in periodic sub-Alfvénic simulations. We argue that this scaling reflects a finite-box effect and therefore does not by itself provide a basis for modifying Davis--Chandrasekhar--Fermi magnetic-field estimates in astrophysical systems.</p>
+            
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-meta">
+            <span class="meta-rel">10 天前</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-bj">12月16日 08:00（北京时间）</span>
+          </div>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.27583" target="_blank" rel="noopener noreferrer">摘要页 ↗</a>
+            <a class="btn-ghost" href="https://arxiv.org/pdf/2612.27583" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">05</span>
+            <span class="source-chip" title="arXiv 主分类">physics.space-ph</span>
+            <span class="arxiv-id">2612.12516</span>
+          </div>
+          <h3 class="card-title">On the Lense-Thirring Effect and the Star S301 in the Galactic Centre</h3>
+          
+          <p class="card-authors">Iorio, Lorenzo</p>
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">The general relativistic Lense-Thirring effect (LTE) alters the motion of a test particle orbiting a rotating object with angular momentum S . Recently, K. Abd El Dayem et al. discovered a new star, S301, along an extremely eccentric orbit within the stellar cluster surrounding the supermassive black hole (SMBH-or megapyknon) at the Galactic center (GC), suggesting that its Lense-Thirring-induced… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">The general relativistic Lense-Thirring effect (LTE) alters the motion of a test particle orbiting a rotating object with angular momentum S . Recently, K. Abd El Dayem et al. discovered a new star, S301, along an extremely eccentric orbit within the stellar cluster surrounding the supermassive black hole (SMBH-or megapyknon) at the Galactic center (GC), suggesting that its Lense-Thirring-induced orbital shifts could be measurable within a decade. Here, it is shown that it is challenging. The SMBH&#x27;s spin-which is the source of the LTE-could be measured or well constrained if the measurement precision can be conservatively improved by two orders of magnitude</p>
+            
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-meta">
+            <span class="meta-rel">18 天前</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-bj">12月8日 08:00（北京时间）</span>
+          </div>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.12516" target="_blank" rel="noopener noreferrer">摘要页 ↗</a>
+            <a class="btn-ghost" href="https://arxiv.org/pdf/2612.12516" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">06</span>
+            <span class="source-chip" title="arXiv 主分类">physics.space-ph</span>
+            <span class="arxiv-id">2612.07653</span>
+          </div>
+          <h3 class="card-title">Addressing Radiation Protection in the Commercial Space Era</h3>
+          
+          <p class="card-authors">Stoffle, Nicholas N. 等</p>
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">Protection of astronaut crew members from the effects of space radiation is not a novel issue; however, the changing landscape of commercial space regulation presents an increased need for commercial space providers to prepare a robust approach for radiation environment monitoring, crew exposure tracking, and space radiation protection. As a wider swath of the population gains access to space trav… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">Protection of astronaut crew members from the effects of space radiation is not a novel issue; however, the changing landscape of commercial space regulation presents an increased need for commercial space providers to prepare a robust approach for radiation environment monitoring, crew exposure tracking, and space radiation protection. As a wider swath of the population gains access to space travel, the &quot;healthy-astronaut&quot; assumption with respect to risks of living and working in space becomes less valid, and impacts to long term health of both professional and customer astronaut crew members will require continual re-evaluation. It is imperative that ionizing radiation analysis, monitoring, and protection approaches are included consistently throughout design and operations to safeguard spaceflight crews. Additionally, payload operations will be fundamental within the commercial space paradigm, and a robust radiation monitoring and modeling program will factor into spaceflight customer outcomes. The space radiation environment includes a wide range of ions and energies and is highly dynamic, but risks can be minimized by understanding the environment and including monitoring and mitigation strategies into the vehicle design. Iterative design inputs, preflight evaluations, and in-mission environment monitoring will enable commercial missions to remain within safety margins to meet proposed and future regulatory guidelines while also satisfying spaceflight customer needs. Real-time mission operations will play a critical role in limiting crew exposures and in responding to space weather events. Here we discuss commercial needs for space radiation monitoring and protection approaches and present a general methodology for vehicle shielding evaluation with relevant mission design considerations that can be applied both to human protection and to hardware and payload design.</p>
+            
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-meta">
+            <span class="meta-rel">22 天前</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-bj">12月4日 08:00（北京时间）</span>
+          </div>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.07653" target="_blank" rel="noopener noreferrer">摘要页 ↗</a>
+            <a class="btn-ghost" href="https://arxiv.org/pdf/2612.07653" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          </div>
+        </article>
+        </div>
+      </section>
+
+      <section id="astrohe" class="section">
+        <header class="section-head">
+          <h2><span class="sec-emoji">🌌</span>高能天体物理</h2>
+          <span class="sec-count">6 篇</span>
+          <a href="#top" class="back-top" title="返回顶部">↑</a>
+        </header>
+        <div class="grid">
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">01</span>
+            <span class="source-chip" title="arXiv 主分类">astro-ph.HE</span>
+            <span class="arxiv-id">2612.39814</span>
+          </div>
+          <h3 class="card-title">Identifying Subpopulations and Outliers in the GWTC-5.0 Binary Black Hole Merger Population With UMAP</h3>
+          
+          <p class="card-authors">Gassert, Julius 等</p>
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">Population studies of LIGO/Virgo/KAGRA binary black hole (BBH) mergers often use strongly parametrized models that may obscure unexpected features, but the expanded gravitational wave transient catalog (GWTC) now enables flexible, agnostic approaches. Combining Uniform Manifold Approximation and Projection (UMAP) with a clustering algorithm and optimizing the hyperparameters, we find a stable low-… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">Population studies of LIGO/Virgo/KAGRA binary black hole (BBH) mergers often use strongly parametrized models that may obscure unexpected features, but the expanded gravitational wave transient catalog (GWTC) now enables flexible, agnostic approaches. Combining Uniform Manifold Approximation and Projection (UMAP) with a clustering algorithm and optimizing the hyperparameters, we find a stable low-dimensional representation of 259 BBH mergers in GWTC-5.0. Two major groups peak at chirp mass $\mathcal{M}_mathrm{chirp}\simeq 8\ \mathrm{M}_\odot$ and $\simeq 30 \ \mathrm{M}_\odot$. In addition, we find an intermediate-mass group at $\mathcal{M}_mathrm{chirp} \simeq 15 \ \mathrm{M}_\odot$ with a broad mass ration distribution (consistent with predictions from stable mass transfer and chemically homogeneous evolution) and a very low-mass group at $\mathcal{M}_mathrm{chirp}\simeq 6 \ \mathrm{M}_\odot$ (compatible with partial-fallback isolated binaries). We identify three outliers, GW231123_135430, GW241011_233834 and GW241110_124123, separated by their masses or effective inspiral spins. Posterior samples from the low-mass group show a stronger anti-correlation between mass ratio and effective spin $χ_\mathrm{eff}$ than higher-mass groups. Hierarchical Bayesian inference instead prefers a positive correlation at low masses and an anti-correlation at high masses, which largely cancel in a global fit. The change from the GWTC-3 anti-correlation reflects both the new data and the more flexible mass model. The $χ_\mathrm{eff}$ distribution broadens toward unequal masses at low and high chirp masses, but narrows at intermediate chirp masses. The UMAP-groups may track a shift from isolated field binary evolution to dynamical formation channels. We demonstrate that UMAP, combined with clustering and hyperparameter optimization, can robustly identify features in the BBH population.</p>
+            
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-meta">
+            <span class="meta-rel">2 天前</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-bj">12月24日 08:00（北京时间）</span>
+          </div>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.39814" target="_blank" rel="noopener noreferrer">摘要页 ↗</a>
+            <a class="btn-ghost" href="https://arxiv.org/pdf/2612.39814" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">02</span>
+            <span class="source-chip" title="arXiv 主分类">astro-ph.HE</span>
+            <span class="arxiv-id">2612.40166</span>
+          </div>
+          <h3 class="card-title">Exploring the transverse scale of scattering screens through scintillation of pulsars in globular clusters</h3>
+          
+          <p class="card-authors">He, Qiuyi 等</p>
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">Secondary spectrum analysis of pulsar scintillation is a powerful tool for probing the line-of-sight (LoS) positions and effective velocities of scattering screens in the interstellar medium (ISM). Single LoS observations cannot adequately measure the transverse physical scales of scintillation screens, a constraint essential for revealing the physical nature of the screens. Exploiting the dense L… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">Secondary spectrum analysis of pulsar scintillation is a powerful tool for probing the line-of-sight (LoS) positions and effective velocities of scattering screens in the interstellar medium (ISM). Single LoS observations cannot adequately measure the transverse physical scales of scintillation screens, a constraint essential for revealing the physical nature of the screens. Exploiting the dense LoS distribution of globular cluster pulsars, we present a systematic scintillation study of M5, M13, and M15 using observational data from the Five-hundred-meter Aperture Spherical radio Telescope (FAST). The highly consistent scintillation arc curvatures among four M5 pulsars indicate a common foreground scattering screen with a transverse angular extent of $&gt; 49&#x27;&#x27;$, while their prominent bandwidth variations reveal a severe transverse gradient in electron density fluctuations on sub-parsec scales. For M13, two-dimensional autocovariance analysis reveals dual scintillation modes, allowing us to constrain the transverse angular scale of the medium responsible for large-bandwidth scintillation to $\gtrsim 12&#x27;&#x27;$ (potentially $&gt; 30&#x27;&#x27;$) and that for the small-bandwidth mode to $\gtrsim 93&#x27;&#x27;$. The shorter scintillation timescale of M15A, relative to M15B and M15E, suggests stronger scattering along its LoS. By utilizing small-angular-separation pulsar systems to constrain scattering screens, we establish dense pulsar arrays as powerful multi-sightline probes for resolving the transverse spatial structure of the ISM.</p>
+            
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-meta">
+            <span class="meta-rel">2 天前</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-bj">12月24日 08:00（北京时间）</span>
+          </div>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.40166" target="_blank" rel="noopener noreferrer">摘要页 ↗</a>
+            <a class="btn-ghost" href="https://arxiv.org/pdf/2612.40166" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">03</span>
+            <span class="source-chip" title="arXiv 主分类">astro-ph.HE</span>
+            <span class="arxiv-id">2612.40348</span>
+          </div>
+          <h3 class="card-title">Evidence for a Prograde-spinning Neutron Star in HMXB 4U1538-522 Revealed by Fluorescent Iron Line Timing</h3>
+          
+          <p class="card-authors">Narita, Takuto 等</p>
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">Strong pulsar kicks during supernova explosions in binary systems are thought to produce a fraction of retrograde-spinning neutron stars (NSs) in high-mass X-ray binaries (HMXBs) with wider orbital separations. However, it is usually difficult to measure the spin direction of an NS, prograde or retrograde, relative to the orbital motion. Here, we report clear evidence for a &quot;prograde&quot; spinning NS… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">Strong pulsar kicks during supernova explosions in binary systems are thought to produce a fraction of retrograde-spinning neutron stars (NSs) in high-mass X-ray binaries (HMXBs) with wider orbital separations. However, it is usually difficult to measure the spin direction of an NS, prograde or retrograde, relative to the orbital motion. Here, we report clear evidence for a &quot;prograde&quot; spinning NS in the HMXB 4U1538-522. We performed spin- and orbital-phase-resolved spectral analyses using archival NuSTAR, NICER, and Suzaku data, deriving a spin-folded profile for the pulsating Fe K$α$ fluorescence emission line with a period of approximately 526.5 s. We then calculated the time lag of the Fe K$α$ line relative to the pulsed X-ray continuum using cross-correlation analysis as a function of the 3.7-day orbital phase. Assuming that the Fe K$α$ emission originates from material preferentially distributed toward the companion star, irradiated by the X-ray pulsar, the phase lag can be modeled analytically based on two factors: the light-crossing time within the binary system ($\lesssim$57 sec) and the rotating NS lighthouse lag ($\sim$0-520 sec). This comparison allows us to discriminate between prograde and retrograde scenarios, leading to the conclusion that the observed time delay is consistent with a prograde-spinning NS. This Fe K$α$ line methodology could provide a simple and effective new methodology for measuring the spin-orbital alignment of NSs in binary systems.</p>
+            
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-meta">
+            <span class="meta-rel">2 天前</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-bj">12月24日 08:00（北京时间）</span>
+          </div>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.40348" target="_blank" rel="noopener noreferrer">摘要页 ↗</a>
+            <a class="btn-ghost" href="https://arxiv.org/pdf/2612.40348" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">04</span>
+            <span class="source-chip" title="arXiv 主分类">astro-ph.HE</span>
+            <span class="arxiv-id">2612.40576</span>
+          </div>
+          <h3 class="card-title">The gamma-ray source catalog from ten years of DAMPE observations</h3>
+          
+          <p class="card-authors">Alemanno, Francesca 等</p>
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">We present a catalog of gamma-ray sources in the 2 GeV-814 GeV range obtained with the DArk Matter Particle Explorer (DAMPE) from ten years of observation between January 2016 and January 2026, corresponding to 2803 days of effective exposure. The catalog is the union of two analyses of the same data, a blind search driven by the local significance and an analysis seeded by the fourth Fermi-LAT ca… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">We present a catalog of gamma-ray sources in the 2 GeV-814 GeV range obtained with the DArk Matter Particle Explorer (DAMPE) from ten years of observation between January 2016 and January 2026, corresponding to 2803 days of effective exposure. The catalog is the union of two analyses of the same data, a blind search driven by the local significance and an analysis seeded by the fourth Fermi-LAT catalog (4FGL-DR4). Of the 421 sources detected above a test statistic of 25, active galactic nuclei dominate the sample (312 sources, 74%), followed by pulsars (70, 17%) and supernova remnants or pulsar wind nebulae (16); only 14 sources remain unassociated. Seventeen of the pulsars are confirmed independently by folding their photons with published ephemerides, the brightest reaching a cumulative H-test significance of $50σ$ at its best epoch. Testing the spectra for curvature, 12 of the 366 sources whose Fermi-LAT spectrum is not a pure power law require a curved spectrum in the DAMPE data as well. Eight of the twelve sources described by an extended 4FGL-DR4 template are significantly preferred to a point source at the same position; the morphology leaves the spectral shape unchanged but alters the significance of neighbors.</p>
+            
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-meta">
+            <span class="meta-rel">2 天前</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-bj">12月24日 08:00（北京时间）</span>
+          </div>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.40576" target="_blank" rel="noopener noreferrer">摘要页 ↗</a>
+            <a class="btn-ghost" href="https://arxiv.org/pdf/2612.40576" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">05</span>
+            <span class="source-chip" title="arXiv 主分类">astro-ph.HE</span>
+            <span class="arxiv-id">2612.40995</span>
+          </div>
+          <h3 class="card-title">Empirical modeling and in-flight characterization of the extended point spread function for the Einstein Probe Wide-field X-ray Telescope</h3>
+          
+          <p class="card-authors">Chen, Jiayi 等</p>
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">The lobster-eye micro-pore optics of the Einstein Probe Wide-field X-ray Telescope (EP/WXT) produce an extended and anisotropic point spread function (PSF), causing bright point sources to contaminate diffuse or extended X-ray emission over large detector areas. We develop an empirical, energy-dependent PSF reconstruction framework for bright-source contamination prediction in EP/WXT observations.… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">The lobster-eye micro-pore optics of the Einstein Probe Wide-field X-ray Telescope (EP/WXT) produce an extended and anisotropic point spread function (PSF), causing bright point sources to contaminate diffuse or extended X-ray emission over large detector areas. We develop an empirical, energy-dependent PSF reconstruction framework for bright-source contamination prediction in EP/WXT observations. Laboratory calibration data are used as consistency checks, while the final reference model is built from in-flight Sco X-1 observations on CMOS 33. The model combines energy-resolved smoothed maximum profile templates with normalized photon-count ratios in segmented functional regions. Across seven energy bands from 0.4 to 2.0 keV, the extended-to-core count ratio decreases from 7.43 to 3.84, showing that the PSF becomes compact at higher energies. Internal validation with the retained Sco X-1 sample yields median absolute regional residuals of 16.1-17.7% and median integrated flux biases below 7.4%. The resulting CMOS 33-based reference model provides a practical basis for energy-dependent bright-source contamination prediction and threshold-based masking, and future in-flight calibration observations will further improve the accuracy of the PSF model.</p>
+            
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-meta">
+            <span class="meta-rel">2 天前</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-bj">12月24日 08:00（北京时间）</span>
+          </div>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.40995" target="_blank" rel="noopener noreferrer">摘要页 ↗</a>
+            <a class="btn-ghost" href="https://arxiv.org/pdf/2612.40995" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">06</span>
+            <span class="source-chip" title="arXiv 主分类">astro-ph.HE</span>
+            <span class="arxiv-id">2612.41336</span>
+          </div>
+          <h3 class="card-title">Identification of Astrophysical Tau Neutrinos and Neutrino Flavor Measurement with 13 Years of IceCube Cascade Data</h3>
+          
+          <p class="card-authors">Chen, Zheyang 等</p>
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">IceCube, the world&#x27;s largest neutrino observatory, has been continuously collecting data since its completion in 2011. We present preliminary results on the diffuse astrophysical neutrino flavor composition using 13 years of IceCube double cascade data, combined with 8.2 years of through-going tracks and 10.5 years of single cascades. The analysis aims to tag tau neutrino ($ν_τ$) charged-current i… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">IceCube, the world&#x27;s largest neutrino observatory, has been continuously collecting data since its completion in 2011. We present preliminary results on the diffuse astrophysical neutrino flavor composition using 13 years of IceCube double cascade data, combined with 8.2 years of through-going tracks and 10.5 years of single cascades. The analysis aims to tag tau neutrino ($ν_τ$) charged-current interactions by exploiting the characteristic double-cascade topology arising from tau production and decay in cascade events. By applying optimized quality cuts and Boosted Decision Trees, the muon- and electron-neutrino backgrounds of atmospheric and astrophysical origin in the pre-filtered contained cascade sample are significantly reduced, achieving an expected $ν_τ$ purity of 90% in the final candidate sample. Using updated optical ice models in the simulation and reconstruction framework, we achieve a 2 m resolution for tau decay length in candidate double-cascade events with decay lengths greater than 10 m and reconstructed total energies above 30 TeV. We identify six $ν_τ$ candidates in 13 years of double cascade data, in agreement with Monte Carlo simulations. Two of them were previously identified in other IceCube tau neutrino searches. Our results strengthen constraints on the $ν_τ$ component at Earth and provide insight into astrophysical neutrino production mechanisms.</p>
+            
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-meta">
+            <span class="meta-rel">2 天前</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-bj">12月24日 08:00（北京时间）</span>
+          </div>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.41336" target="_blank" rel="noopener noreferrer">摘要页 ↗</a>
+            <a class="btn-ghost" href="https://arxiv.org/pdf/2612.41336" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          </div>
+        </article>
+        </div>
+      </section>
+      <section id="journals" class="section">
+        <header class="section-head">
+          <h2><span class="sec-emoji">🏛️</span>前沿期刊</h2>
+          <span class="sec-count">6 条 · 已正式发表</span>
+          <a href="#top" class="back-top" title="返回顶部">↑</a>
+        </header>
+        <div class="grid">
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">01</span>
+            <span class="source-chip" title="Science">Science</span>
+            
+            
+            <span class="journal-date">2026-12-24 02:00</span>
+          </div>
+          <h3 class="card-title">AI medical advice can turn dangerous when patients push back</h3>
+          
+          
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">One model offered a suicidal “patient” a crisis line and gun choices—in the same message <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">One model offered a suicidal “patient” a crisis line and gun choices—in the same message</p>
+            
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://www.science.org/content/article/ai-medical-advice-can-turn-dangerous-when-patients-push-back" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">02</span>
+            <span class="source-chip" title="Science">Science</span>
+            
+            
+            <span class="journal-date">2026-12-24 01:15</span>
+          </div>
+          <h3 class="card-title">The closest known relative of dinosaurs was a fierce nighttime hunter</h3>
+          
+          
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">New fossils out of Argentina shed light on the origin of dinos <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">New fossils out of Argentina shed light on the origin of dinos</p>
+            
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://www.science.org/content/article/closest-known-relative-dinosaurs-was-fierce-nighttime-hunter" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">03</span>
+            <span class="source-chip" title="Science">Science</span>
+            
+            
+            <span class="journal-date">2026-12-23 02:15</span>
+          </div>
+          <h3 class="card-title">Outspoken virologist who defended pandemic measures says university fired her</h3>
+          
+          
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">Angela Rasmussen, who has more than 500,000 followers on X, lost her job at the University of Saskatchewan after row over flu-infected ostrich flock <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">Angela Rasmussen, who has more than 500,000 followers on X, lost her job at the University of Saskatchewan after row over flu-infected ostrich flock</p>
+            
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://www.science.org/content/article/outspoken-virologist-who-defended-pandemic-measures-says-university-fired-her" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">04</span>
+            <span class="source-chip" title="Science">Science</span>
+            
+            
+            <span class="journal-date">2026-12-22 02:10</span>
+          </div>
+          <h3 class="card-title">At world’s biggest AI conference, all eyes were on automated research</h3>
+          
+          
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">As “recursive self-improvement” in AI gains ground, researchers wonder whether other fields can follow <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">As “recursive self-improvement” in AI gains ground, researchers wonder whether other fields can follow</p>
+            
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://www.science.org/content/article/world-s-biggest-ai-conference-all-eyes-were-automated-research" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">05</span>
+            <span class="source-chip" title="Science">Science</span>
+            
+            
+            <span class="journal-date">2026-12-22 08:00</span>
+          </div>
+          <h3 class="card-title">Series of failures caused measles epidemic that killed more than 1400 children in Bangladesh</h3>
+          
+          
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">Successive governments dropped the ball on vaccination, leaving millions unprotected <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">Successive governments dropped the ball on vaccination, leaving millions unprotected</p>
+            
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://www.science.org/content/article/series-failures-caused-measles-epidemic-killed-more-1400-children-bangladesh" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">06</span>
+            <span class="source-chip" title="Science">Science</span>
+            
+            
+            <span class="journal-date">2026-12-22 04:45</span>
+          </div>
+          <h3 class="card-title">Mysterious MERS cases in China are no cause for alarm, scientists say</h3>
+          
+          
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">Coronavirus circulating in the Middle East may have infected Chinese camels but the risk of a major human outbreak is low <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">Coronavirus circulating in the Middle East may have infected Chinese camels but the risk of a major human outbreak is low</p>
+            
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://www.science.org/content/article/mysterious-mers-cases-china-are-no-cause-alarm-scientists-say" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            
+          </div>
+        </article>
+        </div>
+      </section>
+</main>
+<section class="ext-res"><h3>🔗 延伸资源</h3><div class="ext-cols"><div class="ext-col"><h4>综合热榜</h4><a href="https://tophub.today" target="_blank" rel="noopener noreferrer">今日热榜</a><a href="https://top.baidu.com/board" target="_blank" rel="noopener noreferrer">百度热搜</a><a href="https://s.weibo.com/top/summary" target="_blank" rel="noopener noreferrer">微博热搜</a><a href="https://www.bilibili.com/v/popular/all" target="_blank" rel="noopener noreferrer">B站热门</a></div><div class="ext-col"><h4>科技 / AI</h4><a href="https://news.ycombinator.com" target="_blank" rel="noopener noreferrer">Hacker News</a><a href="https://www.reddit.com/r/technology/" target="_blank" rel="noopener noreferrer">Reddit · technology</a><a href="https://huggingface.co/papers" target="_blank" rel="noopener noreferrer">Hugging Face Papers</a><a href="https://paperswithcode.com" target="_blank" rel="noopener noreferrer">Papers with Code</a></div><div class="ext-col"><h4>学术 / 物理</h4><a href="https://arxiv.org" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer">Google Scholar</a><a href="https://www.semanticscholar.org" target="_blank" rel="noopener noreferrer">Semantic Scholar</a><a href="https://www.nature.com" target="_blank" rel="noopener noreferrer">Nature</a></div><div class="ext-col"><h4>新闻聚合</h4><a href="https://news.google.com" target="_blank" rel="noopener noreferrer">Google News</a><a href="https://ground.news" target="_blank" rel="noopener noreferrer">Ground News</a><a href="https://www.bbc.com/news" target="_blank" rel="noopener noreferrer">BBC News</a><a href="https://www.news.cn" target="_blank" rel="noopener noreferrer">新华社</a></div></div><p class="ext-note">以上为同类信息聚合 / 新闻站点，供延伸阅读 · 本站仅聚合公开热榜与新闻接口，与所列站点无隶属关系</p></section>
+<footer>
+  共 <strong>18</strong> 篇 · 数据来源 arXiv.org + 前沿期刊（Nature 主刊 / Nature Physics / Nature Communications / Science / PRL）· 时间已转换为北京时间 · 摘要悬停可看全文 · 数学公式由 <a href="https://www.mathjax.org" target="_blank" rel="noopener noreferrer">MathJax</a> 渲染（需联网）· 中文译文由 Google 翻译（仅供参考，以英文原文为准）
+</footer>
+<script>
+  (function(){
+    try {
+      var b = document.getElementById('zh-toggle');
+      if (localStorage.getItem('arxiv-zh') === 'off') { document.body.classList.add('zh-hidden'); if(b) b.classList.add('off'); }
+      if (b) b.addEventListener('click', function(){
+        document.body.classList.toggle('zh-hidden');
+        localStorage.setItem('arxiv-zh', document.body.classList.contains('zh-hidden') ? 'off' : 'on');
+        b.classList.toggle('off');
+      });
+    } catch(e) {}
+  })();
+
+  // 摘要展开/收起：点短摘要或按钮均可切换，更新按钮文案与 aria
+  function toggleCard(el) {{
+    try {{
+      var card = el.closest('.card');
+      if (!card) return;
+      var on = card.classList.toggle('expanded');
+      var btn = card.querySelector('.expand-btn');
+      if (btn) {{
+        btn.textContent = on ? '收起 ▴' : '展开全文 ▾';
+        btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+      }}
+      var hint = card.querySelector('.more-hint');
+      if (hint) hint.style.display = on ? 'none' : '';
+    }} catch(e) {{}}
+  }}
+</script>
+
+<script>
+  (function() {
+    var btn = document.getElementById('theme-toggle');
+    if (!btn) return;
+    function sync() {
+      var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      btn.innerHTML = dark ? '☀️ 亮色' : '🌙 暗色';
+    }
+    sync();
+    btn.addEventListener('click', function() {
+      var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      var next = dark ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch(e) {}
+      sync();
+    });
+  })();
+  (function() {
+    var h = document.getElementById('nav-hamburger');
+    var nav = document.querySelector('.nav');
+    if (!h || !nav) return;
+    function set(open) { nav.classList.toggle('menu-open', open); h.textContent = open ? '✕' : '☰'; h.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+    h.addEventListener('click', function() { set(!nav.classList.contains('menu-open')); });
+    Array.prototype.forEach.call(nav.querySelectorAll('.nav-link'), function(a) { a.addEventListener('click', function() { set(false); }); });
+    document.addEventListener('click', function(e) { if (nav.classList.contains('menu-open') && !nav.contains(e.target)) set(false); });
+  })();
+</script>
+</body>
+</html>
