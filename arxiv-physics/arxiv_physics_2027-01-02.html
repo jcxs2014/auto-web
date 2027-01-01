@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>arXiv 物理最新论文 · 2027-01-02</title>
+<style>
+  :root {
+    --bg: #f5f7fb; --bg-soft: #eaeef5; --bg-card: #ffffff; --bg-card-hover: #eef2f9;
+    --border: #e1e6ef; --text: #1a2030; --text-dim: #59647a; --text-mute: #8b95a8;
+    --accent: #7c5cf0; --accent-2: #3b7df0; --accent-3: #0c9e8b;
+    --shadow: 0 6px 24px rgba(20,30,60,0.10);
+    --nav-bg: rgba(255,255,255,0.85);
+    --pill-bg: rgba(15,23,42,0.05);
+    --accent-soft: rgba(124,92,240,0.12);
+    --accent-soft-border: rgba(124,92,240,0.30);
+    --accent3-soft: rgba(12,158,139,0.10);
+    --accent3-soft-border: rgba(12,158,139,0.28);
+  }
+  :root[data-theme="dark"] {
+    --bg: #0d0f14; --bg-soft: #141824; --bg-card: #181d2a; --bg-card-hover: #1d2333;
+    --border: #283042; --text: #e6e9ef; --text-dim: #9aa3b2; --text-mute: #6b7384;
+    --accent: #a78bfa; --accent-2: #6ea8ff; --accent-3: #4fd1c5;
+    --shadow: 0 6px 24px rgba(0,0,0,0.4);
+    --nav-bg: rgba(13,15,20,0.92);
+    --pill-bg: rgba(255,255,255,0.06);
+    --accent-soft: rgba(167,139,250,0.1);
+    --accent-soft-border: rgba(167,139,250,0.28);
+    --accent3-soft: rgba(79,209,197,0.08);
+    --accent3-soft-border: rgba(79,209,197,0.2);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.6;
+    -webkit-font-smoothing: antialiased; min-height: 100vh;
+  }
+  a { color: inherit; text-decoration: none; }
+  .hero {
+    background: linear-gradient(135deg, rgba(167,139,250,0.10), rgba(110,168,255,0.07) 50%, rgba(79,209,197,0.05)),
+                radial-gradient(circle at 85% 0%, rgba(167,139,250,0.10), transparent 55%), var(--bg-soft);
+    border-bottom: 1px solid var(--border); padding: 48px 24px 40px;
+  }
+  .hero-inner { max-width: 1240px; margin: 0 auto; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: 2px;
+    color: var(--accent); text-transform: uppercase;
+    background: var(--accent-soft); border: 1px solid var(--accent-soft-border);
+    padding: 4px 10px; border-radius: 999px; margin-bottom: 16px;
+  }
+  .hero-title {
+    font-size: clamp(26px, 4vw, 40px); font-weight: 700; letter-spacing: -0.5px; margin-bottom: 8px;
+    background: linear-gradient(90deg, var(--text), var(--accent));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .hero-sub { color: var(--text-dim); font-size: 15px; margin-bottom: 6px; }
+  .hero-window { color: var(--text-mute); font-size: 13px; margin-bottom: 10px; }
+  .hero-cats { color: var(--text-mute); font-size: 12px; margin-bottom: 26px; line-height: 1.7; word-break: break-all; }
+  .hero-cats code { font-family: "SF Mono", "JetBrains Mono", Menlo, monospace; color: var(--accent-3); background: var(--accent3-soft); padding: 1px 6px; border-radius: 4px; }
+  .hero-stats { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .total-pill {
+    display: inline-flex; align-items: baseline; gap: 6px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #0b0d12; padding: 10px 18px; border-radius: 12px; font-weight: 700; box-shadow: var(--shadow);
+  }
+  .total-pill .num { font-size: 24px; } .total-pill .lbl { font-size: 12px; opacity: 0.85; }
+  .chip-stat {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--bg-card); border: 1px solid var(--border);
+    padding: 8px 14px; border-radius: 10px; font-size: 13px;
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .chip-stat:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .chip-emoji { font-size: 16px; } .chip-label { color: var(--text-dim); } .chip-num { color: var(--text); font-weight: 700; }
+  
+:root{
+  --nav-line:var(--line, var(--border));
+  --nav-mute:var(--muted, var(--text-mute));
+}
+.nav{position:sticky;top:0;z-index:30;background:var(--nav-bg);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--nav-line)}
+.nav-inner{max-width:1180px;width:100%;margin:0 auto;display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;
+  padding:11px max(20px,env(safe-area-inset-right)) 11px max(20px,env(safe-area-inset-left));overflow-x:clip}
+.nav-brand{font-weight:800;font-size:17px;margin-right:auto;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.nav-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1 1 auto;min-width:0;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-link{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;
+  background:var(--pill-bg);color:var(--text);text-decoration:none;font-size:13.5px;white-space:nowrap;transition:filter .15s}
+.nav-link:hover{filter:brightness(.95)}
+.nav-emoji{font-size:14px}
+.nav-count{font-size:11px;color:var(--nav-mute)}
+.home-link,.theme-toggle,.nav-toggle,.hamburger{display:inline-flex;align-items:center;gap:5px;
+  padding:5px 12px;border-radius:999px;font-size:13.5px;color:var(--text);background:var(--pill-bg);
+  border:1px solid var(--nav-line);text-decoration:none;white-space:nowrap;cursor:pointer;transition:border-color .15s,filter .15s}
+.home-link:hover,.theme-toggle:hover,.nav-toggle:hover{border-color:var(--accent)}
+.hamburger{border-radius:10px;font-size:18px;line-height:1;display:none;justify-content:center}
+.nav-toggle.off{opacity:.5}
+@media(max-width:1024px){
+  /* 单行布局：品牌可收缩+省略号兜底，其余控件不收缩，确保汉堡永远落在右 padding 内、绝不溢出视口 */
+  .nav-inner{flex-wrap:nowrap;gap:8px;overflow:hidden}
+  .nav-brand{font-size:15px;margin-right:auto;flex:1 1 auto;min-width:0;
+    display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .home-link{padding:5px 9px;font-size:12.5px;flex-shrink:0}
+  .theme-toggle,.nav-toggle{padding:5px 9px;font-size:12.5px;flex-shrink:0}
+  .hamburger{flex-shrink:0;display:inline-flex}
+  .nav-links{position:absolute;top:100%;left:0;right:0;display:none;flex-direction:column;align-items:stretch;gap:6px;
+    padding:10px max(16px,env(safe-area-inset-left)) 14px max(16px,env(safe-area-inset-right));
+    background:var(--nav-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--nav-line);box-shadow:var(--shadow);z-index:40}
+  .nav.menu-open .nav-links{display:flex}
+  .nav-link{width:100%;justify-content:space-between;padding:11px 14px;font-size:15px;border-radius:10px}
+  .nav-count{font-size:12px}
+  /* 翻译控件默认收进汉堡抽屉，避免与汉堡并排横向溢出视口 */
+  .nav-translate{display:none}
+  .nav.menu-open .nav-translate{display:inline-flex}
+}
+/* Google 网站翻译器：隐藏其默认顶部横幅（避免把页面下推）；让小工具融入导航栏 */
+.goog-te-banner-frame,.goog-te-balloon-frame{display:none!important}
+body{top:0!important}
+#google_translate_element{display:inline-flex;align-items:center;font-size:13px;color:var(--text)}
+#google_translate_element .goog-te-gadget{font-size:13px!important;color:var(--text)}
+#google_translate_element .goog-te-gadget-simple{background:var(--pill-bg);border:1px solid var(--nav-line);border-radius:999px;padding:3px 8px}
+#google_translate_element img{display:none!important}
+#google_translate_element select{font-size:13px;color:var(--text)}
+/* 翻译控件容器：Google 条 + Bing 兜底链接 并排；Bing 作为 Google 加载失败时的国内兜底 */
+.nav-translate{display:inline-flex;align-items:center;gap:8px;margin-left:auto}
+.nav-bing-translate{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;
+  background:var(--pill-bg);border:1px solid var(--nav-line);color:var(--text);
+  text-decoration:none;font-size:13px;white-space:nowrap;transition:border-color .15s,background .15s}
+.nav-bing-translate:hover{border-color:var(--accent)}
+.nav-bing-translate.warn{border-color:#d97706;background:#fff7ed;color:#b45309}
+@media(max-width:1024px){
+  .nav-translate{width:100%;margin-left:0;justify-content:flex-start;
+    padding:8px max(16px,env(safe-area-inset-left)) 2px max(16px,env(safe-area-inset-left));
+    border-top:1px solid var(--nav-line)}
+}
+
+  
+.ext-res{max-width:1080px;margin:36px auto 0;padding:22px 18px 6px;border-top:1px solid var(--line)}
+.ext-res h3{font-size:16px;margin-bottom:16px;color:var(--text);display:flex;align-items:center;gap:8px}
+.ext-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 22px}
+@media(max-width:900px){.ext-cols{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.ext-cols{grid-template-columns:1fr}}
+.ext-col h4{font-size:13.5px;color:var(--accent2);margin:0 0 9px;font-weight:700}
+.ext-col a{display:block;color:var(--text);text-decoration:none;font-size:13px;padding:5px 0;
+  border-bottom:1px solid var(--line);transition:color .15s, padding-left .15s}
+.ext-col a:hover{color:var(--accent2);padding-left:5px}
+.ext-note{margin-top:18px;font-size:12px;color:var(--muted);text-align:center;line-height:1.7}
+
+  /* 以下为页面专属非-nav 样式 */
+  main { max-width: 1240px; margin: 0 auto; padding: 32px 24px 64px; }
+  .section { margin-bottom: 48px; }
+  .section-head { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; margin-bottom: 20px; border-bottom: 1px solid var(--border); }
+  .section-head h2 { font-size: 20px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+  .sec-emoji { font-size: 22px; }
+  .sec-count { color: var(--text-mute); font-size: 13px; background: var(--bg-card); padding: 2px 10px; border-radius: 999px; border: 1px solid var(--border); }
+  .back-top { margin-left: auto; color: var(--text-mute); font-size: 14px; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border); transition: all 0.15s; }
+  .back-top:hover { color: var(--accent); border-color: var(--accent); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px 20px; display: flex; flex-direction: column; gap: 10px;
+    transition: transform 0.18s, border-color 0.18s, background 0.18s; position: relative; overflow: hidden;
+  }
+  .card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, var(--accent), transparent); opacity: 0.6; transition: opacity 0.18s; }
+  .card:hover { transform: translateY(-3px); border-color: rgba(167,139,250,0.4); background: var(--bg-card-hover); box-shadow: var(--shadow); }
+  .card:hover::before { opacity: 1; }
+  .card-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .seq {
+    font-family: "SF Mono", "JetBrains Mono", Menlo, monospace; font-size: 13px; font-weight: 700;
+    color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-soft-border);
+    padding: 2px 8px; border-radius: 6px; letter-spacing: 0.5px; flex-shrink: 0;
+  }
+  .source-chip { font-size: 11px; color: var(--accent-3); background: var(--accent3-soft); border: 1px solid var(--accent3-soft-border); padding: 3px 8px; border-radius: 999px; font-family: "SF Mono","JetBrains Mono",Menlo,monospace; }
+  .arxiv-cat-chip { font-size: 11px; color: var(--accent-2); background: rgba(59,125,240,0.10); border: 1px solid rgba(59,125,240,0.28); padding: 3px 8px; border-radius: 999px; font-family: "SF Mono","JetBrains Mono",Menlo,monospace; }
+  .ed-sug-chip { font-size: 11px; color: #b8860b; background: rgba(255,193,7,0.12); border: 1px solid rgba(255,193,7,0.35); padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+  .arxiv-id { font-size: 11px; color: var(--text-mute); font-family: "SF Mono","JetBrains Mono",Menlo,monospace; margin-left: auto; }
+  .journal-date { font-size: 11px; color: var(--text-mute); }
+  .journal-tag { font-size: 11px; color: var(--accent-3); background: var(--accent3-soft); border: 1px solid var(--accent3-soft-border); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .card-title { font-size: 15px; font-weight: 600; line-height: 1.45; color: var(--text); }
+  .card-authors { font-size: 12px; color: var(--text-mute); font-style: italic; }
+  .card-summary-short { font-size: 13px; color: var(--text-dim); line-height: 1.6; cursor: pointer; }
+  .card-summary-full { display: none; font-size: 13px; color: var(--text-dim); line-height: 1.65; margin-top: 8px; }
+  .card-summary-full .card-summary-en { margin: 0 0 8px; }
+  .card.expanded .card-summary-short { display: none; }
+  .card.expanded .card-summary-full { display: block; }
+  .expand-btn { align-self: flex-start; margin-top: 8px; background: transparent; border: 1px solid var(--border); color: var(--accent); font-size: 12px; padding: 4px 11px; border-radius: 7px; cursor: pointer; transition: all 0.15s; }
+  .expand-btn:hover { border-color: var(--accent); background: rgba(110,168,255,0.08); }
+  .more-hint { color: var(--accent); font-size: 12px; white-space: nowrap; }
+  .card-meta { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-mute); padding-top: 2px; }
+  .meta-rel { color: var(--accent-2); font-weight: 500; }
+  .meta-sep { opacity: 0.5; }
+  .card-foot { display: flex; gap: 8px; margin-top: auto; padding-top: 4px; }
+  .btn-primary, .btn-ghost { display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 500; transition: all 0.15s; border: 1px solid transparent; }
+  .btn-primary { background: var(--accent); color: #0b0d12; }
+  .btn-primary:hover { background: #b89dff; transform: translateY(-1px); }
+  .btn-ghost { background: transparent; color: var(--text-mute); border-color: var(--border); }
+  .btn-ghost:hover { color: var(--text); border-color: var(--text-mute); }
+  footer { max-width: 1240px; margin: 0 auto; padding: 32px 24px 48px; border-top: 1px solid var(--border); text-align: center; color: var(--text-mute); font-size: 12px; line-height: 1.8; }
+  footer a { color: var(--accent); } footer a:hover { text-decoration: underline; }
+  .card-title-zh { font-size: 13px; color: var(--text-dim); font-weight: 500; margin-top: -4px; line-height: 1.5; }
+  .card-summary-zh { font-size: 12.5px; color: var(--text-mute); line-height: 1.6; padding-left: 8px; border-left: 2px solid var(--border); }
+  body.zh-hidden .card-title-zh, body.zh-hidden .card-summary-zh { display: none; }
+  /* nav 规则（.nav-toggle/.theme-toggle/.nav-links/.hamburger/.home-link）已统一到 NAV_CSS */
+  @media (max-width: 1024px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  /* 768px nav 响应式规则已统一到 NAV_CSS */
+  @media (max-width: 640px) {
+    .hero { padding: 32px 16px 28px; }
+    .hero-stats { gap: 8px; }
+    .chip-stat { padding: 6px 10px; font-size: 12px; }
+    main { padding: 24px 16px 48px; }
+    .grid { grid-template-columns: 1fr; gap: 12px; }
+    .card { padding: 16px; }
+    .arxiv-id { margin-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+</style>
+<script>
+  (function(){ try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') { document.documentElement.setAttribute('data-theme', t); } } catch(e) {} })();
+</script>
+<script>
+  MathJax = { tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']], ignoreHtmlClass: "no-math" }, svg: { fontCache: 'global' }, options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" id="MathJax-script" async></script>
+
+</head>
+<body>
+<div id="top"></div>
+<header class="hero">
+  <div class="hero-inner">
+    <span class="hero-eyebrow">⚛️ arXiv · Physics Latest</span>
+    <h1 class="hero-title">物理最新论文 · 2027年1月2日 周六</h1>
+    <p class="hero-sub">按提交时间倒序，每主题取最近 6 篇，共 <strong>18</strong> 篇</p>
+    <p class="hero-window">抓取时间：1月2日 07:31（北京时间） · 数据源：arXiv API · Nature 主刊 / Nature Physics / Nature Communications / Science / PRL（含已正式发表期刊）</p>
+    <p class="hero-cats">覆盖类别：<code>hep-th/hep-ph/hep-ex · physics.space-ph · astro-ph.HE</code></p>
+    <div class="hero-stats">
+      <span class="total-pill"><span class="num">18</span><span class="lbl">篇论文</span></span>
+      <span class="chip-stat"><span class="chip-emoji">⚛️</span><span class="chip-label">高能物理</span><span class="chip-num">6</span></span><span class="chip-stat"><span class="chip-emoji">🛰️</span><span class="chip-label">空间物理</span><span class="chip-num">6</span></span><span class="chip-stat"><span class="chip-emoji">🌌</span><span class="chip-label">高能天体物理</span><span class="chip-num">6</span></span><span class="chip-stat"><span class="chip-emoji">🏛️</span><span class="chip-label">前沿期刊</span><span class="chip-num">21</span></span>
+    </div>
+  </div>
+</header>
+<nav class="nav"><div class="nav-inner"><a class="home-link" href="../index.html" title="返回首页">← 首页</a><span class="nav-brand">🔭 arXiv 物理最新论文</span><span class="nav-links"><a href="#hep" class="nav-link"><span class="nav-emoji">⚛️</span>高能物理<span class="nav-count">6</span></a><a href="#space" class="nav-link"><span class="nav-emoji">🛰️</span>空间物理<span class="nav-count">6</span></a><a href="#astrohe" class="nav-link"><span class="nav-emoji">🌌</span>高能天体物理<span class="nav-count">6</span></a><a class="nav-link" href="../rss/index.html">📡 RSS</a><a href="#journals" class="nav-link"><span class="nav-emoji">🏛️</span>前沿期刊<span class="nav-count">21</span></a></span><button id="zh-toggle" class="nav-toggle" type="button">🌐 中文</button><button id="theme-toggle" class="theme-toggle" type="button">🌙 暗色</button><button id="nav-hamburger" class="hamburger" type="button" aria-label="导航菜单" aria-expanded="false">☰</button></div></nav><span id="nav-translate" class="nav-translate"><div id="google_translate_element"></div><a id="nav-bing-translate" class="nav-bing-translate" href="#" onclick="openBingTranslate();return false;" title="用 Bing 整页翻译（国内可用）">🌐 Bing 翻译</a><script>function googleTranslateElementInit(){  try{ new google.translate.TranslateElement({    pageLanguage:"zh-CN",    includedLanguages:"en,zh-CN,ja,fr,de,ko,ru,es,it,pt",    layout:google.translate.TranslateElement.InlineLayout.SIMPLE,    autoDisplay:false  }, "google_translate_element"); }catch(e){}}function openBingTranslate(){  var u=encodeURIComponent(location.href);  window.open("https://cn.bing.com/translator?from=en&to=zh-CHS&text="+u,"_blank");}setTimeout(function(){  var g=document.querySelector(".goog-te-combo");  var b=document.getElementById("nav-bing-translate");  if(!g && b){ b.classList.add("warn"); b.title="Google 翻译不可用，请改用 Bing 翻译"; }},3500);</script><script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script></span>
+<main>
+
+      <section id="hep" class="section">
+        <header class="section-head">
+          <h2><span class="sec-emoji">⚛️</span>高能物理</h2>
+          <span class="sec-count">6 篇</span>
+          <a href="#top" class="back-top" title="返回顶部">↑</a>
+        </header>
+        <div class="grid">
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">01</span>
+            <span class="source-chip" title="arXiv 主分类">hep-ex</span>
+            <span class="arxiv-id">2612.50180</span>
+          </div>
+          <h3 class="card-title">AQSpike: Efficient FPGA Hardware Generation for Spiking Neural Networks</h3>
+          <p class="card-title-zh no-math">🌐 AQSpike：用于尖峰神经网络的高效 FPGA 硬件生成</p>
+          <p class="card-authors">Sun, Chang 等</p>
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">Spiking neural networks (SNNs) are attractive for efficient and low-latency inference on FPGAs, but their recurrent dynamics pose challenges for both numerical optimization and hardware implementation. Quantization errors can alter neuron-state evolution and spike timing, while temporal mapping requires balancing latency, throughput, and resource utilization. This work presents AQSpike, an open-so… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">Spiking neural networks (SNNs) are attractive for efficient and low-latency inference on FPGAs, but their recurrent dynamics pose challenges for both numerical optimization and hardware implementation. Quantization errors can alter neuron-state evolution and spike timing, while temporal mapping requires balancing latency, throughput, and resource utilization. This work presents AQSpike, an open-source training-to-FPGA framework that connects learned heterogeneous precision to bit-exact, structure-aware RTL generation. AQSpike learns fine-grained fixed-point representations for synaptic weights and neuron states within recurrent state transitions. The compiler supports fully unrolled and time-multiplexed synchronous dataflow, specializing constant arithmetic through distributed arithmetic, sparsity-aware LUT6 packing, and target-aware ternary-adder fusion. Time-multiplexed multiply-accumulate (MAC) implementations further support different throughput requirements. Across five benchmarks, complete-test-set RTL simulation confirms bit-exact agreement with the quantized software models. On MNIST, AudioMNIST, and SHD, DSP-free designs achieve 0.17-2 $μ$s latency, with arithmetic optimizations reducing LUT utilization by approximately 10-20% in the spiking multilayer perceptron ablations, and achieve higher throughput per LUT on all configurations. On ADC2021, AQSpike achieves 62.5 ns latency and 84.7% mean AUC while using over 80% fewer LUTs and FFs than the prior SNN implementation. On the hls4ml 150P jet classification benchmark, with spiking attention, AQSpike achieves state-of-the-art 82.5% accuracy, with implementations spanning initiation intervals from 4 to 6144 cycles using distributed arithmetic and serial MACs.</p>
+            <p class="card-summary-zh no-math">尖峰神经网络 (SNN) 对于 FPGA 上的高效和低延迟推理很有吸引力，但它们的循环动态给数值优化和硬件实现带来了挑战。量化误差可以改变神经元状态演化和尖峰时序，而时间映射需要平衡延迟、吞吐量和资源利用率。这项工作提出了 AQSpike，这是一个开源的 FPGA 训练框架，它将学习的异构精度与位精确、结构感知的 RTL 生成连接起来。 AQSpike 学习循环状态转换中突触权重和神经元状态的细粒度定点表示。该编译器支持完全展开和时分复用的同步数据流，通过分布式算术、稀疏感知 LUT6 打包和目标感知三元加法器融合来专门进行常量算术。时分复用乘法累加 (MAC) 实现进一步支持不同的吞吐量要求。在五个基准测试中，完整的测试集 RTL 仿真证实了与量化软件模型的位精确一致性。在 MNIST、AudioMNIST 和 SHD 上，无 DSP 设计可实现 0.17-2 $μ$s 延迟，通过算术优化，在尖峰多层感知器消融中将 LUT 利用率降低约 10-20%，并在所有配置上实现每个 LUT 更高的吞吐量。在 ADC2021 上，AQSpike 实现了 62.5 ns 延迟和 84.7% 平均 AUC，同时使用的 LUT 和 FF 比之前的 SNN 实现减少了 80% 以上。在 hls4ml 150P 喷射分类基准上，AQSpike 的关注度极高，达到了最先进的 82.5% 准确率，使用分布式算术和串行 MAC 实现了从 4 到 6144 个周期的启动间隔。</p>
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-meta">
+            <span class="meta-rel">昨天</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-bj">12月31日 08:00（北京时间）</span>
+          </div>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.50180" target="_blank" rel="noopener noreferrer">摘要页 ↗</a>
+            <a class="btn-ghost" href="https://arxiv.org/pdf/2612.50180" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">02</span>
+            <span class="source-chip" title="arXiv 主分类">hep-th</span>
+            <span class="arxiv-id">2612.50025</span>
+          </div>
+          <h3 class="card-title">Characterization of additive quantum Rényi divergences</h3>
+          <p class="card-title-zh no-math">🌐 加性量子 Rényi 发散的表征</p>
+          <p class="card-authors">Roy, Pratik</p>
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">For faithful states on finite dimensional systems, we characterize all quantum extensions of the classical Rényi divergence that are additive under tensor products and monotone under quantum channels. We impose no continuity assumption. At every positive finite order $α\neq1$, the extensions form a Bauer simplex, with each extension a unique probability mixture of the extreme extensions. The extre… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">For faithful states on finite dimensional systems, we characterize all quantum extensions of the classical Rényi divergence that are additive under tensor products and monotone under quantum channels. We impose no continuity assumption. At every positive finite order $α\neq1$, the extensions form a Bauer simplex, with each extension a unique probability mixture of the extreme extensions. The extreme points are precisely the simultaneous pointwise limits of a two-circle complex interpolation construction. At order one, every additive quantum relative entropy admits a limiting one-circle representation and can be approached by extreme extensions along any prescribed sequence of other orders tending to one. We prove a representation theorem for multiplicative functions of positive matrices. The same interpolation method also gives a one-circle representation of multivariate matrix means respecting direct sums and tensor products. All divergences are monotone under trace-preserving $2$-positive maps, and at each positive finite order some divergence distinguishes an experiment from its transpose. In dimensions at most $d\geq2$, the extreme extensions at any $2d-2$ distinct positive finite orders suffice to determine a faithful binary quantum experiment up to mutual simulation. This number is optimal even for classical experiments.</p>
+            <p class="card-summary-zh no-math">对于有限维系统上的忠实状态，我们描述了经典 Rényi 散度的所有量子扩展，这些扩展在张量积下是可加的，在量子通道下是单调的。我们不强加连续性假设。在每个正有限阶 $α\neq1$ 上，扩展形成鲍尔单纯形，每个扩展都是极端扩展的唯一概率混合。极值点恰好是两圆复数插值结构的同时逐点极限。在一阶上，每个加性量子相对熵都承认有限的单圆表示，并且可以通过沿着趋向于一的其他阶的任何规定序列进行极端扩展来接近。我们证明了正矩阵乘法函数的表示定理。相同的插值方法还给出了考虑直和和张量积的多元矩阵均值的单圆表示。在保留踪迹的 $2$-正映射下，所有散度都是单调的，并且在每个正有限阶上，一些散度将实验与其转置区分开来。在最多 $d\geq2$ 的维度中，任何 $2d-2$ 不同正有限阶的极端扩展足以确定一个忠实的二元量子实验直至相互模拟。即使对于经典实验来说，这个数字也是最佳的。</p>
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-meta">
+            <span class="meta-rel">昨天</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-bj">12月31日 08:00（北京时间）</span>
+          </div>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.50025" target="_blank" rel="noopener noreferrer">摘要页 ↗</a>
+            <a class="btn-ghost" href="https://arxiv.org/pdf/2612.50025" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">03</span>
+            <span class="source-chip" title="arXiv 主分类">hep-th</span>
+            <span class="arxiv-id">2612.49537</span>
+          </div>
+          <h3 class="card-title">An explicit Fourier-odd Schwartz function on $\R^{2c}$ vanishing on the integral-spin locus</h3>
+          <p class="card-title-zh no-math">🌐 $\R^{2c}$ 上的显式傅里叶奇施瓦茨函数在积分自旋轨迹上消失</p>
+          <p class="card-authors">Amir, Malik 等</p>
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">For every integer $c\geq1$, we construct an explicit nonzero real-valued Schwartz function on $\mathbb{R}^c\times\mathbb{R}^c$ with Fourier eigenvalue $-1$, invariant under $O(c)\times O(c)$ and interchange of the two factors, and vanishing identically on the integral-spin locus $\|x\|^2-\|y\|^2\in2\mathbb{Z}$. This construction disproves a conjecture of Afkhami-Jeddi, Cohn, Hartman and Tajdini co… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">For every integer $c\geq1$, we construct an explicit nonzero real-valued Schwartz function on $\mathbb{R}^c\times\mathbb{R}^c$ with Fourier eigenvalue $-1$, invariant under $O(c)\times O(c)$ and interchange of the two factors, and vanishing identically on the integral-spin locus $\|x\|^2-\|y\|^2\in2\mathbb{Z}$. This construction disproves a conjecture of Afkhami-Jeddi, Cohn, Hartman and Tajdini concerning the spinning modular bootstrap for conformal field theories with $U(1)^c\times U(1)^c$ symmetry. In particular, replacing strict positivity at the origin by nonnegativity admits a single nontrivial auxiliary function satisfying the relaxed sign conditions simultaneously for every positive spectral-gap threshold, while imposing no constraint on the spectrum. The construction reduces to a polynomial fixed-point equation arising from the Fourier transform of complex Gaussians and expressed in terms of generalized Laguerre polynomials, for which a cubic solution exists in every dimension.</p>
+            <p class="card-summary-zh no-math">对于每个整数 $c\geq1$，我们在 $\mathbb{R}^c\times\mathbb{R}^c$ 上构造一个显式非零实值 Schwartz 函数，其傅里叶特征值为 $-1$，在 $O(c)\times O(c)$ 下不变并且两个因子互换，并且在积分自旋轨迹上相同消失$\|x\|^2-\|y\|^2\in2\mathbb{Z}$。这种构造反驳了 Afkhami-Jeddi、Cohn、Hartman 和 Tajdini 关于具有 $U(1)^c\times U(1)^c$ 对称性的共形场论旋转模自举的猜想。特别是，用非负性替换原点处的严格正性允许单个非平凡辅助函数同时满足每个正谱间隙阈值的松弛符号条件，同时不对谱施加任何约束。该构造简化为由复高斯的傅里叶变换产生的多项式定点方程，并用广义拉盖尔多项式表示，每个维度都存在三次解。</p>
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-meta">
+            <span class="meta-rel">昨天</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-bj">12月31日 08:00（北京时间）</span>
+          </div>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.49537" target="_blank" rel="noopener noreferrer">摘要页 ↗</a>
+            <a class="btn-ghost" href="https://arxiv.org/pdf/2612.49537" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">04</span>
+            <span class="source-chip" title="arXiv 主分类">hep-th</span>
+            <span class="arxiv-id">2612.49594</span>
+          </div>
+          <h3 class="card-title">Multiple Sum/Integral Identities from Decoration Bailey Chains</h3>
+          <p class="card-title-zh no-math">🌐 装饰贝利链的多重和/积分恒等式</p>
+          <p class="card-authors">Mullahasanoglu, Mustafa</p>
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">A decoration transformation is a four-parameter beta integral that can be read as a composition law for sum/integral operators. We develop an operator framework in which such composition laws generate Bailey chains of multiple sum/integral identities. The framework is realized at the trigonometric, hyperbolic, ordinary, lens hyperbolic and complex gamma levels, with explicit domains of validity. T… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">A decoration transformation is a four-parameter beta integral that can be read as a composition law for sum/integral operators. We develop an operator framework in which such composition laws generate Bailey chains of multiple sum/integral identities. The framework is realized at the trigonometric, hyperbolic, ordinary, lens hyperbolic and complex gamma levels, with explicit domains of validity. The limits connecting these levels are carried out for the multiple identities themselves. In particular, the trigonometric chains are $q$-deformations of the complex gamma chains.</p>
+            <p class="card-summary-zh no-math">修饰变换是一个四参数 beta 积分，可以理解为和/积分运算符的合成定律。我们开发了一个算子框架，其中这种组合法则生成多个和/积分恒等式的贝利链。该框架在三角、双曲、普通、透镜双曲和复伽马级别上实现，具有明确的有效域。连接这些级别的限制是针对多个身份本身进行的。特别是，三角链是复杂伽马链的$q$变形。</p>
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-meta">
+            <span class="meta-rel">昨天</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-bj">12月31日 08:00（北京时间）</span>
+          </div>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.49594" target="_blank" rel="noopener noreferrer">摘要页 ↗</a>
+            <a class="btn-ghost" href="https://arxiv.org/pdf/2612.49594" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">05</span>
+            <span class="source-chip" title="arXiv 主分类">hep-th</span>
+            <span class="arxiv-id">2612.49856</span>
+          </div>
+          <h3 class="card-title">Lagrangian multiforms for the Landau--Lifschitz and Krichever--Novikov hierarchies</h3>
+          <p class="card-title-zh no-math">🌐 Landau-Lifschitz 和 Krichever-Novikov 层次结构的拉格朗日多重形式</p>
+          <p class="card-authors">Nijhoff, Frank 等</p>
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">We construct a coupled system of PDEs for spin vectors that generates the entire hierarchy of Landau--Lifschitz (LL) equations in terms of Miwa variables labelled by uniformising parameters of an elliptic curve. The system is multidimensionally consistent, and possesses a Lagrangian multiform, {\it i.e.}, a $2$-form valued Lagrangian on the space of (possibly infinitely many) Miwa variables. The m… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">We construct a coupled system of PDEs for spin vectors that generates the entire hierarchy of Landau--Lifschitz (LL) equations in terms of Miwa variables labelled by uniformising parameters of an elliptic curve. The system is multidimensionally consistent, and possesses a Lagrangian multiform, {\it i.e.}, a $2$-form valued Lagrangian on the space of (possibly infinitely many) Miwa variables. The multiform Euler--Lagrange equations arising from a double-zero structure of the exterior derivative of the Lagrangian $2$-form are a manifestation of the multidimensional consistency of the model. An analogous Lagrangian $2$-form is constructed for the Krichever--Novikov (KN) hierarchy, which arises as the spin-zero case of the LL system with general spin length.</p>
+            <p class="card-summary-zh no-math">我们为自旋向量构建了一个偏微分方程耦合系统，该系统根据由椭圆曲线均匀参数标记的 Miwa 变量生成整个层次的 Landau--Lifschitz (LL) 方程。该系统是多维一致的，并且具有拉格朗日多重形式，{\it i.e.}，在（可能无限多个）Miwa 变量空间上的 $2$ 形式的拉格朗日值。由拉格朗日$2$形式的外导数的双零结构产生的多形式欧拉-拉格朗日方程是模型多维一致性的体现。为 Krichever-Novikov (KN) 层次构造了类似的拉格朗日 $2$ 形式，它是作为具有一般自旋长度的 LL 系统的自旋零情况而出现的。</p>
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-meta">
+            <span class="meta-rel">昨天</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-bj">12月31日 08:00（北京时间）</span>
+          </div>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.49856" target="_blank" rel="noopener noreferrer">摘要页 ↗</a>
+            <a class="btn-ghost" href="https://arxiv.org/pdf/2612.49856" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">06</span>
+            <span class="source-chip" title="arXiv 主分类">hep-th</span>
+            <span class="arxiv-id">2612.49761</span>
+          </div>
+          <h3 class="card-title">Ruijsenaars-Schneider model and defects in 5d $\mathcal{N}=1^*$ theory</h3>
+          <p class="card-title-zh no-math">🌐 Ruijsenaars-Schneider 模型和 5d $\mathcal{N}=1^*$ 理论的缺陷</p>
+          <p class="card-authors">Lee, Norton</p>
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">We study codimension-two Grukov-Witten type monodromy defects in 5d $\mathcal{N}=1^*$ supersymmetric gauge theory compactified on a circle. Mathematically, the vacuum expectation value (vev) of the monodromy defect is the generating function of the equivariant Chern polynomial integrals over the moduli space of instantons on the orbifold space… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">We study codimension-two Grukov-Witten type monodromy defects in 5d $\mathcal{N}=1^*$ supersymmetric gauge theory compactified on a circle. Mathematically, the vacuum expectation value (vev) of the monodromy defect is the generating function of the equivariant Chern polynomial integrals over the moduli space of instantons on the orbifold space $\mathbb{C}_1\times \mathbb{C}_2/(\mathbb{Z}/p\mathbb{Z})$, a.k.a affine Laumon space. We show that the vev of the regular monodromy defect in 5d $\mathcal{N}=1^*$ supersymmetric gauge theory is the eigenfunction of the elliptic Ruijsenaars-Schneider model in the Nekrasov-Shatashvili limit.</p>
+            <p class="card-summary-zh no-math">我们研究了在圆上压缩的 5d $\mathcal{N}=1^*$ 超对称规范理论中的余维两个 Grukov-Witten 型单峰缺陷。从数学上讲，单向缺陷的真空期望值 (vev) 是轨道空间 $\mathbb{C}_1\times \mathbb{C}_2/(\mathbb{Z}/p\mathbb{Z})$（又称仿射劳蒙空间）上瞬子模空间上的等变陈多项式积分的生成函数。我们证明了 5d $\mathcal{N}=1^*$ 超对称规范理论中正则单向缺陷的 vev 是椭圆 Ruijsenaars-Schneider 模型在 Nekrasov-Shatashvili 极限下的本征函数。</p>
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-meta">
+            <span class="meta-rel">昨天</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-bj">12月31日 08:00（北京时间）</span>
+          </div>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.49761" target="_blank" rel="noopener noreferrer">摘要页 ↗</a>
+            <a class="btn-ghost" href="https://arxiv.org/pdf/2612.49761" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          </div>
+        </article>
+        </div>
+      </section>
+
+      <section id="space" class="section">
+        <header class="section-head">
+          <h2><span class="sec-emoji">🛰️</span>空间物理</h2>
+          <span class="sec-count">6 篇</span>
+          <a href="#top" class="back-top" title="返回顶部">↑</a>
+        </header>
+        <div class="grid">
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">01</span>
+            <span class="source-chip" title="arXiv 主分类">physics.space-ph</span>
+            <span class="arxiv-id">2612.42057</span>
+          </div>
+          <h3 class="card-title">Residual modulation in AMS cosmic-ray fluxes across the Solar Cycle 24 magnetic-polarity reversal</h3>
+          <p class="card-title-zh no-math">🌐 整个太阳周期 24 磁极性反转 AMS 宇宙射线通量的残余调制</p>
+          <p class="card-authors">Ge, Ting-Ting 等</p>
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">We search for polarity-associated structure in positron and antiproton fluxes after removing their common solar-modulation trends. The analysis uses Alpha Magnetic Spectrometer (AMS) measurements from 2011 to 2022, spanning the Solar Cycle 24 magnetic-polarity reversal, with protons and electrons as same-charge references for positrons and antiprotons. Across the measured rigidity range, the phase… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">We search for polarity-associated structure in positron and antiproton fluxes after removing their common solar-modulation trends. The analysis uses Alpha Magnetic Spectrometer (AMS) measurements from 2011 to 2022, spanning the Solar Cycle 24 magnetic-polarity reversal, with protons and electrons as same-charge references for positrons and antiprotons. Across the measured rigidity range, the phase-averaged residual ratios remain within $2\%$ of unity. The combined high-rigidity residuals have positive central values in both channels, but neither reaches detection significance. The significance of the negative-channel residual at 11.0--41.9 GV ranges from $1.6σ$ to $2.7σ$ for assumed inter-bin correlations $0\leqρ\leq1$. Scaling each bin&#x27;s uncertainty by $\sqrt{χ^2/\mathrm{ndf}}$ of its baseline fit reduces the range to 1.3--2.2$σ$. In three 36-epoch windows after the reversal, the negative-channel residual changes sign. The residuals could reflect incomplete cancellation of solar modulation between the target and reference species. Testing whether incomplete cancellation can account for these residuals requires time-dependent transport model fluxes analyzed with the same residual procedure as the AMS data. We report the residual amplitudes for comparison with transport and source models.</p>
+            <p class="card-summary-zh no-math">在消除正电子和反质子通量的共同太阳调制趋势后，我们寻找极性相关的结构。该分析使用 2011 年至 2022 年阿尔法磁谱仪 (AMS) 的测量数据，跨越太阳周期 24 个磁极反转，以质子和电子作为正电子和反质子的同电荷参考。在测量的刚度范围内，相平均剩余比率保持在统一的 $2\%$ 范围内。组合后的高刚性残差在两个通道中均具有正的中心值，但均未达到检测意义。对于假设的箱间相关性 $0\leqρ\leq1$，负通道残差在 11.0--41.9 GV 的显着性范围为 $1.6σ$ 到 $2.7σ$。通过基线拟合的 $\sqrt{χ^2/\mathrm{ndf}}$ 缩放每个箱的不确定性，将范围缩小到 1.3--2.2$σ$。在反转后的三个 36 纪元窗口中，负通道残差改变符号。残差可以反映目标物种和参考物种之间太阳调制的不完全取消。测试不完全消除是否可以解释这些残差需要使用与 AMS 数据相同的残差程序来分析与时间相关的传输模型通量。我们报告残余振幅，以便与传输模型和源模型进行比较。</p>
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-meta">
+            <span class="meta-rel">7 天前</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-bj">12月25日 08:00（北京时间）</span>
+          </div>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.42057" target="_blank" rel="noopener noreferrer">摘要页 ↗</a>
+            <a class="btn-ghost" href="https://arxiv.org/pdf/2612.42057" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">02</span>
+            <span class="source-chip" title="arXiv 主分类">physics.space-ph</span>
+            <span class="arxiv-id">2612.35565</span>
+          </div>
+          <h3 class="card-title">Closed-Form Physics-Based Estimation of Galactic Cosmic Ray-Induced Single-Event Latchup Rates in Digital Electronics</h3>
+          <p class="card-title-zh no-math">🌐 基于闭式物理的数字电子中银河宇宙射线引起的单粒子闩锁率估计</p>
+          <p class="card-authors">Zebrev, G.I. 等</p>
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">A physics-based analytical methodology is presented for the closed-form estimation of Single-Event Latchup (SEL) rates in dig-ital CMOS integrated circuits exposed to galactic cosmic-ray heavy ions. Analytical expressions for the SEL cross section are de-rived with allowance for the angular distribution of incident particles, establishing a direct relation to parameters obtained from standard grou… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">A physics-based analytical methodology is presented for the closed-form estimation of Single-Event Latchup (SEL) rates in dig-ital CMOS integrated circuits exposed to galactic cosmic-ray heavy ions. Analytical expressions for the SEL cross section are de-rived with allowance for the angular distribution of incident particles, establishing a direct relation to parameters obtained from standard ground-based tests at normal incidence. Exact analytical averaging over the full solid angle is performed to account for the isotropic nature of the space radiation flux. By combining this angle-averaged response with a power-law approximation of the differential linear energy transfer (LET) spectrum, a closed-form estimate of the orbital SEL rate is obtained for a specified orbit and shielding configuration. Furthermore, an effective SEL cross section is introduced as a parameter governed solely by intrinsic circuit characteristics, which decouples device sensitivity from the external radiation environment. The proposed approach is demonstrated through a practical rate calculation for a geostationary orbit.</p>
+            <p class="card-summary-zh no-math">提出了一种基于物理的分析方法，用于对暴露于银河宇宙射线重离子的数字 CMOS 集成电路中的单粒子闩锁 (SEL) 率进行闭式估计。 SEL 横截面的分析表达式是在考虑了入射粒子的角度分布的情况下推导的，建立了与法向入射时标准地面测试获得的参数的直接关系。对整个立体角进行精确的分析平均，以解释空间辐射通量的各向同性性质。通过将此角度平均响应与微分线性能量转移 (LET) 谱的幂律近似相结合，可以获得指定轨道和屏蔽配置的轨道 SEL 速率的闭合形式估计。此外，引入了有效 SEL 横截面作为仅由固有电路特性控制的参数，这将器件灵敏度与外部辐射环境解耦。通过对地球静止轨道的实际速率计算来演示所提出的方法。</p>
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-meta">
+            <span class="meta-rel">11 天前</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-bj">12月21日 08:00（北京时间）</span>
+          </div>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.35565" target="_blank" rel="noopener noreferrer">摘要页 ↗</a>
+            <a class="btn-ghost" href="https://arxiv.org/pdf/2612.35565" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">03</span>
+            <span class="source-chip" title="arXiv 主分类">physics.space-ph</span>
+            <span class="arxiv-id">2612.33473</span>
+          </div>
+          <h3 class="card-title">Orbital and Spectroscopic Signatures of the MOND External Field Effect in Planetary and Binary Systems</h3>
+          <p class="card-title-zh no-math">🌐 行星和双星系统中 MOND 外场效应的轨道和光谱特征</p>
+          <p class="card-authors">Iorio, Lorenzo</p>
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">In certain formulations of Modified Newtonian Dynamics (MOND), the Strong Equivalence Principle is violated for a self-gravitating system---such as a bound two-body system---because its internal dynamics also depends on the external gravitational field $g_\mathrm{ext}$ in which it is embedded. This phenomenon, known as the External Field Effect (EFE), becomes relevant when the internal gravitation… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">In certain formulations of Modified Newtonian Dynamics (MOND), the Strong Equivalence Principle is violated for a self-gravitating system---such as a bound two-body system---because its internal dynamics also depends on the external gravitational field $g_\mathrm{ext}$ in which it is embedded. This phenomenon, known as the External Field Effect (EFE), becomes relevant when the internal gravitational accelerations $g$ approach or fall below the characteristic scale $a_0 \simeq 1.2\times 10^{-10}\,\mathrm{m\,s^{-2}}$. Within this framework, an anomalous quadrupolar tidal potential $ΔU_{Q_2^\mathrm{M}}$ arises, governed by the unit vector $\boldsymbol{\hat{s}}$ pointing toward the Galactic Center and a dimensional quadrupole parameter $Q_2^\mathrm{M}$ that depends on the ratio $g/g_\mathrm{ext}$ at the system&#x27;s Galactic location. Here, we analytically derive the long-term orbital precessions induced by $ΔU_{Q_2^\mathrm{M}}$ for arbitrary orbital eccentricity $e$, inclination $I$, and spatial orientation of $\boldsymbol{\hat{s}}$. We apply our general expressions for the perihelion precessions to the Solar System planets in the standard barycentric celestial reference frame and compare them with the latest observational bounds, finding good agreement for Saturn with recent Cassini data reductions. Finally, we compute the net per-orbit shift in the radial-velocity semi-amplitude $K$ and apply it to selected exoplanets and spectroscopic binaries to place preliminary constraints on $\left\vert{}Q_2^\mathrm{M}\right\vert{}$ across different Galactic environments.</p>
+            <p class="card-summary-zh no-math">在修正牛顿动力学 (MOND) 的某些公式中，自引力系统（例如束缚二体系统）违反了强等效原理，因为其内部动力学还取决于它所嵌入的外部引力场 $g_\mathrm{ext}$。这种现象称为外场效应 (EFE)，当内部重力加速度 $g$ 接近或低于特征尺度 $a_0 \simeq 1.2\times 10^{-10}\,\mathrm{m\,s^{-2}}$ 时，就会变得相关。在此框架内，出现异常四极潮汐势 $ΔU_{Q_2^\mathrm{M}}$，由指向银河中心的单位向量 $\boldsymbol{\hat{s}}$ 和维度四极参数 $Q_2^\mathrm{M}$ 控制，该参数取决于系统银河位置处的比率 $g/g_\mathrm{ext}$。在这里，我们分析推导了任意轨道偏心率 $e$、倾角 $I$ 和 $\boldsymbol{\hat{s}}$ 空间方向下 $ΔU_{Q_2^\mathrm{M}}$ 引起的长期轨道进动。我们将近日点进动的一般表达式应用于标准重心天体参考系中的太阳系行星，并将它们与最新的观测范围进行比较，发现土星与最近的卡西尼号数据缩减非常一致。最后，我们计算径向速度半振幅 $K$ 的每轨道净偏移，并将其应用于选定的系外行星和光谱双星，以对不同银河环境中的 $\left\vert{}Q_2^\mathrm{M}\right\vert{}$ 进行初步约束。</p>
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-meta">
+            <span class="meta-rel">12 天前</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-bj">12月20日 08:00（北京时间）</span>
+          </div>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.33473" target="_blank" rel="noopener noreferrer">摘要页 ↗</a>
+            <a class="btn-ghost" href="https://arxiv.org/pdf/2612.33473" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">04</span>
+            <span class="source-chip" title="arXiv 主分类">physics.space-ph</span>
+            <span class="arxiv-id">2612.27571</span>
+          </div>
+          <h3 class="card-title">Inverse Kinetic-energy Cascade in Periodic, Velocity-driven Weak Magnetohydrodynamic Turbulence</h3>
+          <p class="card-title-zh no-math">🌐 周期性、速度驱动的弱磁流体动力湍流中的逆动能级联</p>
+          <p class="card-authors">Cho, Jungyeon 等</p>
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">We numerically investigate inverse kinetic-energy transfer in velocity-driven weak three-dimensional magnetohydrodynamic (MHD) turbulence in a periodic domain and its effect on the kinetic-magnetic energy ratio. In weak MHD turbulence, an outer-scale Alfvénic perturbation requires many interactions with counterpropagating perturbations to complete energy cascade, corresponding to a large parallel… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">We numerically investigate inverse kinetic-energy transfer in velocity-driven weak three-dimensional magnetohydrodynamic (MHD) turbulence in a periodic domain and its effect on the kinetic-magnetic energy ratio. In weak MHD turbulence, an outer-scale Alfvénic perturbation requires many interactions with counterpropagating perturbations to complete energy cascade, corresponding to a large parallel interaction length L$_{cas}$ that can exceed the parallel box size L$_{box}$. In the Fourier-driven simulations studied here, the ratio L$_{box}$/L$_{cas}$ provides a useful ordering parameter for the transition to a state with a strong large-scale kinetic excess. When this ratio is sufficiently small, perpendicular velocity in the global k$_{∥}$ = 0 plane undergoes inverse transfer and accumulates at the largest available scale, whereas velocity and magnetic components with k$_{∥}$ ≠ 0 remain much closer to Alfvénic equipartition. The transition is not determined by L$_{box}$/L$_{cas}$ alone. A reference calculation in which the global k$_{∥}$ = 0 velocity is excluded from the forcing shows no appreciable inverse transfer, despite otherwise similar parameters. Thus, in the Fourier-driven systems studied here, the finite-box ordering must be accompanied by direct population of a long-parallel-coherence velocity component. Our three forcing-scale sequences give overlapping transition intervals, consistent with a transition at L$_{box}$/L$_{cas}$ of order a few tenths, although the present sampling does not establish a universal critical value. These results establish the numerical inverse-transfer phenomenology and its dependence on box size, driving scale, and Alfvén Mach number; the companion theoretical paper develops its local-field interpretation and the saturation of the resulting velocity condensate.</p>
+            <p class="card-summary-zh no-math">我们数值研究了周期域中速度驱动的弱三维磁流体动力学 (MHD) 湍流中的逆动能传递及其对动磁能比的影响。在弱 MHD 湍流中，外尺度阿尔芬扰动需要与反向传播扰动进行多次相互作用才能完成能量级联，对应于可以超过平行盒尺寸 L$_{box}$ 的大平行相互作用长度 L$_{cas}$。在这里研究的傅立叶驱动模拟中，比率 L$_{box}$/L$_{cas}$ 为过渡到具有强大规模动力学过剩的状态提供了有用的排序参数。当该比率足够小时，全局 k$_{∥}$ = 0 平面中的垂直速度会经历逆传递并在最大可用尺度上累积，而 k$_{∥}$ ≠ 0 的速度和磁分量仍然更接近阿尔芬尼均分。转换不是由 L$_{box}$/L$_{cas}$ 单独决定的。尽管参数相似，但将全局 k$_{∥}$ = 0 速度排除在强迫之外的参考计算表明，没有明显的反向传递。因此，在这里研究的傅里叶驱动系统中，有限框排序必须伴随着长平行相干速度分量的直接填充。我们的三个强迫尺度序列给出了重叠的转变间隔，与十分之几的 L$_{box}$/L$_{cas}$ 处的转变一致，尽管目前的采样没有建立通用的临界值。这些结果建立了数值逆传递现象学及其对盒子尺寸、驱动尺度和阿尔文马赫数的依赖性；配套的理论论文发展了其局部场解释和所产生的速度凝结物的饱和度。</p>
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-meta">
+            <span class="meta-rel">16 天前</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-bj">12月16日 08:00（北京时间）</span>
+          </div>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.27571" target="_blank" rel="noopener noreferrer">摘要页 ↗</a>
+            <a class="btn-ghost" href="https://arxiv.org/pdf/2612.27571" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">05</span>
+            <span class="source-chip" title="arXiv 主分类">physics.space-ph</span>
+            <span class="arxiv-id">2612.27583</span>
+          </div>
+          <h3 class="card-title">Velocity Condensation in Periodic Sub-Alfvénic Turbulence</h3>
+          <p class="card-title-zh no-math">🌐 周期性亚芬尼湍流中的速度凝结</p>
+          <p class="card-authors">Lazarian, A. 等</p>
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">Considering a periodic numerical domain, we develop a physical model for the velocity condensate found in companion simulations of velocity-driven sub-Alfvénic turbulence. A condensate forms when the box interrupts the weak MHD cascade, allowing locally quasi-two-dimensional motions to undergo inverse perpendicular transfer and accumulate at the box scale. The condensate therefore takes place for… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">Considering a periodic numerical domain, we develop a physical model for the velocity condensate found in companion simulations of velocity-driven sub-Alfvénic turbulence. A condensate forms when the box interrupts the weak MHD cascade, allowing locally quasi-two-dimensional motions to undergo inverse perpendicular transfer and accumulate at the box scale. The condensate therefore takes place for sub-Alfvénic turbulence. Its growth is self-limiting. Scale-dependent magnetic-field wandering establishes a self-sustained distribution of relative directions between the injection- and box-scale coarse-grained fields, with rms width $σ_{θ,0}\sim M_A^2$, where $M_A$ is the Alfvén Mach number. This natural angular dispersion is part of the stationary turbulent state and permits locally quasi-two-dimentional (Q2D) motions at different scales to remain dynamically connected. Condensate shear changes this pre-existing inter-scale angle distribution. Feeding is progressively reduced as the shear-induced displacement approaches its natural rms width and becomes ineffective once the displacement lies outside the range normally sampled by the turbulence. Because both the natural angular dispersion and the shear-induced displacement inherit the same sub-Alfvénic geometry, the arrested condensate velocity is nearly independent of Alfvénic Mach number in fixed box geometry. A predominantly kinetic condensate added to an approximately Alfvénic three-dimensional kinetic component consequently produces kinetic energy excess and the magnetic-to-kinetic energy scaling previously reported in periodic sub-Alfvénic simulations. We argue that this scaling reflects a finite-box effect and therefore does not by itself provide a basis for modifying Davis--Chandrasekhar--Fermi magnetic-field estimates in astrophysical systems.</p>
+            <p class="card-summary-zh no-math">考虑到周期性数值域，我们为速度驱动的亚阿尔夫湍流的伴随模拟中发现的速度凝结物开发了一个物理模型。当盒子中断弱 MHD 级联时，会形成凝聚物，从而允许局部准二维运动进行逆垂直传递并在盒子尺度上累积。因此，在亚阿尔芬湍流中会发生凝结水。它的增长是有自我限制的。与尺度相关的磁场漂移在注入尺度和箱尺度粗粒场之间建立了相对方向的自持分布，均方根宽度为 $σ_{θ,0}\sim M_A^2$，其中 $M_A$ 是阿尔夫文马赫数。这种自然角色散是静止湍流状态的一部分，允许不同尺度的局部准二维 (Q2D) 运动保持动态连接。凝结水剪切改变了这种预先存在的尺度间角度分布。当剪切引起的位移接近其自然均方根宽度时，进给逐渐减少，并且一旦位移超出湍流通常采样的范围，进给就变得无效。由于自然角色散和剪切引起的位移都继承了相同的亚阿尔夫尼克几何形状，因此在固定盒几何形状中，捕获的凝结速度几乎与阿尔夫尼克马赫数无关。添加到近似阿尔芬尼克三维动能分量中的主要动能凝结物因此产生过剩动能以及先前在周期性亚阿尔芬尼克模拟中报告的磁能到动能缩放。我们认为，这种缩放反映了有限盒效应，因此本身并不能为修改天体物理系统中的戴维斯-钱德拉塞卡-费米磁场估计提供基础。</p>
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-meta">
+            <span class="meta-rel">16 天前</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-bj">12月16日 08:00（北京时间）</span>
+          </div>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.27583" target="_blank" rel="noopener noreferrer">摘要页 ↗</a>
+            <a class="btn-ghost" href="https://arxiv.org/pdf/2612.27583" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">06</span>
+            <span class="source-chip" title="arXiv 主分类">physics.space-ph</span>
+            <span class="arxiv-id">2612.12516</span>
+          </div>
+          <h3 class="card-title">On the Lense-Thirring Effect and the Star S301 in the Galactic Centre</h3>
+          <p class="card-title-zh no-math">🌐 论透镜蒂林效应和银河系中心的 S301 恒星</p>
+          <p class="card-authors">Iorio, Lorenzo</p>
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">The general relativistic Lense-Thirring effect (LTE) alters the motion of a test particle orbiting a rotating object with angular momentum S . Recently, K. Abd El Dayem et al. discovered a new star, S301, along an extremely eccentric orbit within the stellar cluster surrounding the supermassive black hole (SMBH-or megapyknon) at the Galactic center (GC), suggesting that its Lense-Thirring-induced… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">The general relativistic Lense-Thirring effect (LTE) alters the motion of a test particle orbiting a rotating object with angular momentum S . Recently, K. Abd El Dayem et al. discovered a new star, S301, along an extremely eccentric orbit within the stellar cluster surrounding the supermassive black hole (SMBH-or megapyknon) at the Galactic center (GC), suggesting that its Lense-Thirring-induced orbital shifts could be measurable within a decade. Here, it is shown that it is challenging. The SMBH&#x27;s spin-which is the source of the LTE-could be measured or well constrained if the measurement precision can be conservatively improved by two orders of magnitude</p>
+            <p class="card-summary-zh no-math">广义相对论 Lense-Thirring 效应 (LTE) 以角动量 S 改变绕旋转物体运行的测试粒子的运动。最近，K. Abd El Dayem 等人。发现了一颗新恒星 S301，它位于银河中心（GC）超大质量黑洞（SMBH-或 megapyknon）周围的星团内，沿着一条极其偏心的轨道运行，这表明它的 Lense-Thirring 引起的轨道变化可以在十年内测量到。在这里，这表明它具有挑战性。如果测量精度可以保守地提高两个数量级，SMBH 的自旋（LTE 的来源）就可以被测量或得到很好的约束</p>
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-meta">
+            <span class="meta-rel">24 天前</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-bj">12月8日 08:00（北京时间）</span>
+          </div>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.12516" target="_blank" rel="noopener noreferrer">摘要页 ↗</a>
+            <a class="btn-ghost" href="https://arxiv.org/pdf/2612.12516" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          </div>
+        </article>
+        </div>
+      </section>
+
+      <section id="astrohe" class="section">
+        <header class="section-head">
+          <h2><span class="sec-emoji">🌌</span>高能天体物理</h2>
+          <span class="sec-count">6 篇</span>
+          <a href="#top" class="back-top" title="返回顶部">↑</a>
+        </header>
+        <div class="grid">
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">01</span>
+            <span class="source-chip" title="arXiv 主分类">astro-ph.HE</span>
+            <span class="arxiv-id">2612.49562</span>
+          </div>
+          <h3 class="card-title">Producing Repeating Partial TDEs and Stellar EMRIs in Nuclear Star Clusters: Long-Term Orbital Evolution with Two-body Relaxation and Dynamical Tides</h3>
+          <p class="card-title-zh no-math">🌐 在核星团中产生重复的部分 TDE 和恒星 EMRI：具有二体弛豫和动力潮汐的长期轨道演化</p>
+          <p class="card-authors">Guo, Tu 等</p>
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">A star passing within the tidal radius ($r_t$) of a supermassive black hole (SMBH) can be fully disrupted, producing an electromagnetic flare known as a tidal disruption event (TDE). On a bound orbit with a pericenter distance $r_p\simeq 2r_t$, it may instead survive and produce repeating partial tidal disruption events (rpTDEs) at intervals set by its orbital period. Prior to rpTDEs, the star may… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">A star passing within the tidal radius ($r_t$) of a supermassive black hole (SMBH) can be fully disrupted, producing an electromagnetic flare known as a tidal disruption event (TDE). On a bound orbit with a pericenter distance $r_p\simeq 2r_t$, it may instead survive and produce repeating partial tidal disruption events (rpTDEs) at intervals set by its orbital period. Prior to rpTDEs, the star may experience substantial tidal interaction with the SMBH; how tides influences the rate and observed property of rpTDEs is unclear. We develop an algebraic map to study the long-term evolution of a star on a highly eccentric orbit in a nuclear star cluster, taking into account the effects of two-body relaxation and dynamical tides. Assuming that tidal dissipation leaves the stellar structure unchanged, we find that stars on orbits with initial periods longer than a few hundred years evolve to experience rpTDEs (for SMBH mass of $\sim 10^6 M_\odot$), whereas those with periods shorter than a few tens of years predominantly become stellar extreme mass ratio inspirals (EMRIs), with only a small fraction becoming rpTDEs. In a minimal (but approximate) extension of the model that allows stellar expansion from accumulated tidal heating, systems initially destined to become EMRIs instead reach rpTDEs through mass loss or mass transfer around the pericenter. Our results suggest that stars associated with short-period rpTDEs have experienced significant long-term tidal heating prior to the rpTDE phase, and thus may have structures quite different from those of normal main-sequence stars.</p>
+            <p class="card-summary-zh no-math">在超大质量黑洞 (SMBH) 潮汐半径 ($r_t$) 内经过的恒星可能会被完全破坏，产生称为潮汐破坏事件 (TDE) 的电磁耀斑。在近心距离 $r_p\simeq 2r_t$ 的束缚轨道上，它可能会生存下来，并按照其轨道周期设定的间隔产生重复的部分潮汐破坏事件 (rpTDE)。在 rpTDE 之前，恒星可能会经历与超大质量黑洞的大量潮汐相互作用；潮汐如何影响 rpTDE 的速率和观测到的特性尚不清楚。我们开发了一个代数图来研究核星团中高度偏心轨道上恒星的长期演化，同时考虑到二体弛豫和动力潮汐的影响。假设潮汐耗散使恒星结构保持不变，我们发现初始周期长于几百年的轨道上的恒星演化为经历rpTDE（对于$\sim 10^6 M_\odot$的SMBH质量），而那些周期短于几十年的恒星主要成为恒星极端质量比螺旋（EMRI），只有一小部分成为rpTDE。在模型的最小（但近似）扩展中，允许恒星因累积的潮汐加热而膨胀，最初注定要成为 EMRI 的系统通过近心周围的质量损失或质量转移而达到 rpTDE。我们的结果表明，与短周期 rpTDE 相关的恒星在 rpTDE 阶段之前经历了显着的长期潮汐加热，因此可能具有与正常主序恒星完全不同的结构。</p>
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-meta">
+            <span class="meta-rel">昨天</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-bj">12月31日 08:00（北京时间）</span>
+          </div>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.49562" target="_blank" rel="noopener noreferrer">摘要页 ↗</a>
+            <a class="btn-ghost" href="https://arxiv.org/pdf/2612.49562" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">02</span>
+            <span class="source-chip" title="arXiv 主分类">astro-ph.HE</span>
+            <span class="arxiv-id">2612.49817</span>
+          </div>
+          <h3 class="card-title">Distinguishability of dark matter and modified gravity effect in extreme-mass-ratio inspirals through orbital dephasing evolution</h3>
+          <p class="card-title-zh no-math">🌐 通过轨道相移演化可区分极端质量比螺旋中的暗物质和修正重力效应</p>
+          <p class="card-authors">Huang, Yao-Lin 等</p>
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">In this work, we investigate the distinguishability of dark matter and modified gravity effect in extreme-mass-ratio inspirals (EMRIs) within a unified framework of Kerr-like spacetimes. Specifically, we consider the cored Navarro--Frenk--White (cored-NFW) and Einasto dark matter models, as well as scalar--tensor--vector (STV) and four-dimensional Einstein--Gauss--Bonnet (4D-EGB) gravity. We deriv… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">In this work, we investigate the distinguishability of dark matter and modified gravity effect in extreme-mass-ratio inspirals (EMRIs) within a unified framework of Kerr-like spacetimes. Specifically, we consider the cored Navarro--Frenk--White (cored-NFW) and Einasto dark matter models, as well as scalar--tensor--vector (STV) and four-dimensional Einstein--Gauss--Bonnet (4D-EGB) gravity. We derive analytical expressions for the third-order far-field quadrupole fluxes to drive the adiabatic evolution of inclined spherical orbits and construct the corresponding numerical kludge waveforms in the quadrupole--octupole approximation. We find three distinct patterns of orbital evolution and dephasing relative to Kerr among the four models throughout the parameter ranges considered. The cored-NFW model exhibits positive dephasing, whereas STV and 4D-EGB exhibit negative dephasing. The Einasto model also exhibits negative dephasing, the vast majority of which accumulates during the second half of the inspiral. In our mismatch analysis of twelve-month inspirals, the smallest parameters for which the waveform mismatch relative to Kerr exceeds our adopted threshold are $λ_E=0.30$ for Einasto, $η=10^{-6}$ for cored-NFW with $λ_c=1$, $α_{\mathrm{STV}}=10^{-5}$ for STV, and $\hatα=10^{-6}$ for 4D-EGB. Direct waveform comparisons further show that, for the parameters considered here, every waveform distinguishable from Kerr is also distinguishable from those of the other three models. We also show that systematic deviations in waveform modeling can be comparable to or exceed those induced by dark matter and modified gravity. These results provide a new perspective on distinguishing the imprints of dark matter and modified gravity on EMRIs waveforms.</p>
+            <p class="card-summary-zh no-math">在这项工作中，我们在类克尔时空的统一框架内研究了极端质量比螺旋（EMRI）中暗物质和修正重力效应的可区分性。具体来说，我们考虑核心纳瓦罗-弗伦克-怀特（核心-NFW）和埃纳斯托暗物质模型，以及标量-张量-矢量（STV）和四维爱因斯坦-高斯-博内特（4D-EGB）引力。我们推导了驱动倾斜球轨道绝热演化的三阶远场四极通量的解析表达式，并在四极-八极近似中构造了相应的数值拼凑波形。我们在所考虑的参数范围内的四个模型中发现了相对于克尔的三种不同的轨道演化和相移模式。 cored-NFW 模型表现出正失相，而 STV 和 4D-EGB 表现出负失相。 Einasto 模型还表现出负相移，其中绝大多数在吸气的后半段积累。在我们对 12 个月吸气的失配分析中，相对于 Kerr 的波形失配超过我们采用的阈值的最小参数是 Einasto 的 $λ_E=0.30$，对于 $λ_c=1$ 的核心 NFW 的 $η=10^{-6}$，对于 STV 的 $α_{\mathrm{STV}}=10^{-5}$，对于 $\hatα=10^{-6}$ 4D-EGB。直接波形比较进一步表明，对于此处考虑的参数，可与 Kerr 区分的每个波形也可与其他三个模型的波形区分。我们还表明，波形建模中的系统偏差可以与暗物质和修正重力引起的系统偏差相当或超过。这些结果为区分 EMRI 波形上的暗物质印记和修正重力提供了新的视角。</p>
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-meta">
+            <span class="meta-rel">昨天</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-bj">12月31日 08:00（北京时间）</span>
+          </div>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.49817" target="_blank" rel="noopener noreferrer">摘要页 ↗</a>
+            <a class="btn-ghost" href="https://arxiv.org/pdf/2612.49817" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">03</span>
+            <span class="source-chip" title="arXiv 主分类">astro-ph.HE</span>
+            <span class="arxiv-id">2612.49827</span>
+          </div>
+          <h3 class="card-title">Empirical mass--spin structure of individual merging black holes in GWTC-5.0</h3>
+          <p class="card-title-zh no-math">🌐 GWTC-5.0中个体合并黑洞的经验质量-自旋结构</p>
+          <p class="card-authors">Gong, Yi 等</p>
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">The masses and spins of merging black holes (BHs) encode their formation histories across isolated binary evolution and dynamical assembly. With hundreds of detections available, empirical clustering offers a direct view of the data alongside hierarchical population modeling. We analyze 554 individual BHs above 3 $M_\odot$ across 281 events in the cumulative Gravitational-Wave Transient Catalog (G… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">The masses and spins of merging black holes (BHs) encode their formation histories across isolated binary evolution and dynamical assembly. With hundreds of detections available, empirical clustering offers a direct view of the data alongside hierarchical population modeling. We analyze 554 individual BHs above 3 $M_\odot$ across 281 events in the cumulative Gravitational-Wave Transient Catalog (GWTC-5.0). We fit full-covariance Gaussian mixtures to posterior medians in $\log_{10}M$, aligned spin $a_z$, and in-plane spin magnitude $a_\perp$. Event-grouped cross-validation selects $K=4$ components, yet the 3D density is bimodal, peaking at 9.2 and 32.1 $M_\odot$ with a deep valley at 14.5 $M_\odot$. 75% of low-mass-component BHs and 92% of massive-component BHs stay on their side of 14.5 $M_\odot$ in at least 90% of 200 joint posterior-draw catalogs. These catalogs confirm 12 cross-valley binaries pairing a massive primary with a low-mass companion. Above 14.5 $M_\odot$, three overlapping components divide a single massive peak without a valley: a massive core (55% of all BHs), a narrow near-zero-$a_z$ wing, and a broad-spin component. Refitting to 100 posterior-draw catalogs breaks this spin split, dropping mean massive-component Jaccard overlaps to 0.12-0.41, consistent with individual spin posteriors typically wider than component center spacing. Pairing labels into binaries yields 68 massive cross-component systems. In 67 of them, the heavier primary lies outside the massive core while the lighter companion stays inside it. This asymmetry is consistent with narrower primary $a_z$ posteriors under effective spin $χ_{\rm eff}$ and the higher mass scale of the broad-spin component. These results separate data-supported mass bimodality in GWTC-5.0 from massive-BH spin groupings and pairing asymmetries shaped by spin priors and measurement precision.</p>
+            <p class="card-summary-zh no-math">合并黑洞（BH）的质量和自旋编码了它们在孤立的双星演化和动力学组装中的形成历史。凭借数百种可用检测，经验聚类可以与分层总体建模一起提供数据的直接视图。我们分析了累积引力波瞬态目录 (GWTC-5.0) 中 281 个事件中 554 个高于 3 $M_\odot$ 的单独 BH。我们将全协方差高斯混合拟合到 $\log_{10}M$ 中的后中位数、对齐自旋 $a_z$ 和面内自旋幅度 $a_\perp$。事件分组交叉验证选择 $K=4$ 分量，但 3D 密度是双峰的，峰值位于 9.2 和 32.1 $M_\odot$，深谷位于 14.5 $M_\odot$。在 200 个联合后绘制目录中的至少 90% 中，75% 的小质量分量 BH 和 92% 的大质量分量 BH 保持在 14.5 $M_\odot$ 一侧。这些目录确认了 12 个跨谷双星，其中一个巨大的主星与一个低质量的伴星配对。在 14.5 $M_\odot$ 之上，三个重叠的组件将一个没有谷的巨大峰值分开：一个巨大的核心（占所有 BH 的 55%）、一个狭窄的接近于零的 $a_z$ 翼和一个宽自旋组件。重新拟合到 100 个后验绘制目录打破了这种自旋分裂，将平均大分量 Jaccard 重叠降低到 0.12-0.41，这与通常比分量中心间距更宽的单个自旋后验一致。将标签与二进制文件配对会产生 68 个大型跨组件系统。在其中 67 个恒星中，较重的主星位于巨大的核心之外，而较轻的伴星则位于其内部。这种不对称性与有效自旋 $χ_{\rm eff}$ 下较窄的初级 $a_z$ 后验和宽自旋分量的较高质量尺度一致。这些结果将 GWTC-5.0 中数据支持的质量双峰性与由自旋先验和测量精度形成的大规模 BH 自旋分组和配对不对称性分开。</p>
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-meta">
+            <span class="meta-rel">昨天</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-bj">12月31日 08:00（北京时间）</span>
+          </div>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.49827" target="_blank" rel="noopener noreferrer">摘要页 ↗</a>
+            <a class="btn-ghost" href="https://arxiv.org/pdf/2612.49827" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">04</span>
+            <span class="source-chip" title="arXiv 主分类">astro-ph.HE</span>
+            <span class="arxiv-id">2612.49793</span>
+          </div>
+          <h3 class="card-title">Semianalytic Modeling of Neutron Star Thermal X-Ray Pulse Profiles: Formulation, Validation, and Bayesian Inference</h3>
+          <p class="card-title-zh no-math">🌐 中子星热 X 射线脉冲轮廓的半解析建模：公式化、验证和贝叶斯推理</p>
+          <p class="card-authors">Yang, Xi 等</p>
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">Bayesian inference of neutron-star masses, radii, and surface magnetic geometries from thermal X-ray pulse profiles requires millions of forward evaluations. Combining an analytic oblate Schwarzschild photon-transfer model with a closed-form intensity parameterization for a passively cooling hydrogen atmosphere (NSX), we construct an explicit approximate analytical expression for the observed spec… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">Bayesian inference of neutron-star masses, radii, and surface magnetic geometries from thermal X-ray pulse profiles requires millions of forward evaluations. Combining an analytic oblate Schwarzschild photon-transfer model with a closed-form intensity parameterization for a passively cooling hydrogen atmosphere (NSX), we construct an explicit approximate analytical expression for the observed spectral flux from a point-like emitting region on a rotating neutron star. Integrating the local flux over the visible surface allows us to treat noncircular emitting regions with spatially varying temperatures. We apply this calculation to uniform-temperature circular hotspots and to polar caps heated by magnetospheric currents. Against numerical ray tracing with four-dimensional NSX table interpolation, the semianalytic model reproduces the 0.3-1.5 keV band-integrated pulse profiles to within 1%-1.4% (2.4%-3.3% in 2D energy-phase space), with residuals dominated by the atmosphere fit rather than photon transfer. Relative to tabulated photon transfer and tabulated atmosphere intensities, the single-core speed-ups are 1.22 for point spots and 1.87 and 1.93 for the two current-heated caps. As an application, we perform GPU-accelerated Bayesian inference on synthetic eXTP observations for both hotspot prescriptions, recovering the injected radii, testing sensitivity against a numerical injection, and examining the resulting geometric degeneracies.</p>
+            <p class="card-summary-zh no-math">根据热 X 射线脉冲轮廓对中子星质量、半径和表面磁几何形状进行贝叶斯推断需要数百万次前向评估。将解析扁形史瓦西光子转移模型与被动冷却氢大气（NSX）的封闭形式强度参数化相结合，我们为旋转中子星上点状发射区域观测到的光谱通量构建了显式近似解析表达式。对可见表面上的局部通量进行积分使我们能够处理具有空间变化温度的非圆形发射区域。我们将此计算应用于均匀温度圆形热点和磁层电流加热的极冠。与四维 NSX 表插值的数值射线追踪相比，半解析模型将 0.3-1.5 keV 带积分脉冲轮廓再现到 1%-1.4% 范围内（2D 能相空间中为 2.4%-3.3%），残差主要由大气拟合而不是光子传输决定。相对于列表中的光子传输和列表中的大气强度，点斑的单核加速比为 1.22，两个电流加热帽的单核加速比为 1.87 和 1.93。作为一个应用程序，我们对两个热点处方的合成 eXTP 观察结果执行 GPU 加速的贝叶斯推理，恢复注入半径，测试数值注入的灵敏度，并检查由此产生的几何简并性。</p>
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-meta">
+            <span class="meta-rel">昨天</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-bj">12月31日 08:00（北京时间）</span>
+          </div>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.49793" target="_blank" rel="noopener noreferrer">摘要页 ↗</a>
+            <a class="btn-ghost" href="https://arxiv.org/pdf/2612.49793" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">05</span>
+            <span class="source-chip" title="arXiv 主分类">astro-ph.HE</span>
+            <span class="arxiv-id">2612.49668</span>
+          </div>
+          <h3 class="card-title">Walecka meets Bethe--Weizsäcker: From infinity to nuclei and beyond</h3>
+          <p class="card-title-zh no-math">🌐 瓦莱卡遇见贝特——魏茨泽克：从无限到原子核及更远</p>
+          <p class="card-authors">Lopes, Luiz L.</p>
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">Starting from Walecka-type models of quantum hadrodynamics (QHD) within the mean-field approximation for infinite homogeneous nuclear matter, I estimate all five coefficients of the Bethe--Weizsäcker mass formula without introducing additional free parameters. Remarkably, not a single differential equation needs to be solved numerically throughout the entire nuclear matter calculation, which reduc… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">Starting from Walecka-type models of quantum hadrodynamics (QHD) within the mean-field approximation for infinite homogeneous nuclear matter, I estimate all five coefficients of the Bethe--Weizsäcker mass formula without introducing additional free parameters. Remarkably, not a single differential equation needs to be solved numerically throughout the entire nuclear matter calculation, which reduces to algebraic equations and numerical quadratures. The only additional ansatz regarding the spatial structure of nuclear matter is the density profile $n(z)$. Both the Heaviside and Woods--Saxon distributions are considered, with the diffuseness of the latter determined variationally. The introduction of a diffuse surface reduces the surface coefficient from 46--54 MeV to 19--21 MeV. For four QHD parametrizations, the predicted binding energies per nucleon of eleven benchmark nuclei exhibit mean absolute percentage deviations below 2% relative to the AME2020 data, after readjusting the scalar meson mass without altering any homogeneous matter properties. For the L3$ωρ$ parametrization, the analysis is extended to 250 nuclei, yielding mean deviations of only 0.62% and 0.59% for the constant and mass-dependent asymmetry coefficients, respectively. I further construct a unified neutron star equation of state (EOS) in which the same QHD parametrization describes nuclear clusters, the free neutron gas, and homogeneous matter in $β$ equilibrium. Comparison with CUTER v2 reveals remarkable agreement throughout the outer crust and relative differences of $\lesssim 0.5\%$ in all analyzed macroscopic neutron star properties, despite the considerable simplicity of the proposed formalism.</p>
+            <p class="card-summary-zh no-math">从无限均质核物质平均场近似内的瓦莱卡型量子粒子动力学 (QHD) 模型开始，我估计了 Bethe-Weizsäcker 质量公式的所有五个系数，而无需引入额外的自由参数。值得注意的是，在整个核物质计算过程中，不需要对任何一个微分方程进行数值求解，从而简化为代数方程和数值求积。关于核物质空间结构的唯一附加模拟是密度分布 $n(z)$。 Heaviside 分布和 Woods-Saxon 分布均被考虑，后者的扩散度是变分确定的。漫射表面的引入将表面系数从46--54 MeV降低到19--21 MeV。对于四个 QHD 参数化，在不改变任何均质物质性质的情况下重新调整标量介子质量后，11 个基准核的每个核子的预测结合能相对于 AME2020 数据表现出低于 2% 的平均绝对百分比偏差。对于 L3$ωρ$ 参数化，分析扩展到 250 个原子核，常数和质量相关不对称系数的平均偏差分别仅为 0.62% 和 0.59%。我进一步构建了一个统一的中子星状态方程 (EOS)，其中相同的 QHD 参数化描述了处于 $β$ 平衡的核团簇、自由中子气体和均质物质。与 CUTER v2 的比较揭示了整个外地壳的显着一致性以及在所有分析的宏观中子星特性中 $\lesssim 0.5\%$ 的相对差异，尽管所提出的形式主义相当简单。</p>
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-meta">
+            <span class="meta-rel">昨天</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-bj">12月31日 08:00（北京时间）</span>
+          </div>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.49668" target="_blank" rel="noopener noreferrer">摘要页 ↗</a>
+            <a class="btn-ghost" href="https://arxiv.org/pdf/2612.49668" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">06</span>
+            <span class="source-chip" title="arXiv 主分类">astro-ph.HE</span>
+            <span class="arxiv-id">2612.50173</span>
+          </div>
+          <h3 class="card-title">Multi-wavelength view of 3C 279 during the 2017-2018 EHT campaigns, including an unprecedented $γ$-ray flare</h3>
+          <p class="card-title-zh no-math">🌐 2017-2018 年 EHT 活动期间 3C 279 的多波长视图，包括前所未有的 $γ$ 射线耀斑</p>
+          <p class="card-authors">Aviano, Ermes</p>
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">The flat-spectrum radio quasar 3C 279 was observed by the Event Horizon Telescope (EHT) at 230 GHz in 2017 April and 2018 April with an angular resolution of about 20 $μ$as, as part of quasi-simultaneous multi-wavelength (MWL) campaigns from radio to very-high-energy (VHE) $γ$ rays. In 2017 the EHT resolved a multi-component inner jet that changed on daily timescales, while the source showed a rec… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">The flat-spectrum radio quasar 3C 279 was observed by the Event Horizon Telescope (EHT) at 230 GHz in 2017 April and 2018 April with an angular resolution of about 20 $μ$as, as part of quasi-simultaneous multi-wavelength (MWL) campaigns from radio to very-high-energy (VHE) $γ$ rays. In 2017 the EHT resolved a multi-component inner jet that changed on daily timescales, while the source showed a record UV-optical flare, strongly variable optical polarisation and enhanced GeV activity that faded during the EHT window, with a low X-ray state and no VHE detection. We describe the emission and its variability with the Turbulent Extreme Multi-Zone (TEMZ) model, in which turbulent plasma cells cross a standing conical shock in a partially helical magnetic field, and we discuss magnetic reconnection and a moving shock as alternative origins of the $γ$-ray activity. Preliminary 2018 results show an exceptionally bright $γ$-ray flare, which started about a week before the EHT observations and peaked shortly before them, without variability of comparable amplitude at lower frequencies.</p>
+            <p class="card-summary-zh no-math">事件视界望远镜 (EHT) 于 2017 年 4 月和 2018 年 4 月在 230 GHz 观测到平频谱射电类星体 3C 279，角分辨率约为 20 $μ$as，作为从射电到极高能 (VHE) $γ$ 射线的准同步多波长 (MWL) 活动的一部分。 2017年，EHT解析了每天时间尺度上变化的多组分内部射流，同时源显示出创纪录的紫外光耀斑、强烈可变的光学偏振和增强的GeV活动，这些活动在EHT窗口期间减弱，具有低X射线状态并且没有VHE检测。我们用湍流极端多区（TEMZ）模型描述了发射及其变化，其中湍流浆细胞在部分螺旋磁场中穿过直立圆锥形激波，并且我们讨论了磁重联和移动激波作为$γ$射线活动的替代起源。 2018 年的初步结果显示，异常明亮的 $γ$ 射线耀斑在 EHT 观测前一周左右开始，并在观测前不久达到峰值，在较低频率下没有可比振幅的变化。</p>
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-meta">
+            <span class="meta-rel">昨天</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-bj">12月31日 08:00（北京时间）</span>
+          </div>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://arxiv.org/abs/2612.50173" target="_blank" rel="noopener noreferrer">摘要页 ↗</a>
+            <a class="btn-ghost" href="https://arxiv.org/pdf/2612.50173" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          </div>
+        </article>
+        </div>
+      </section>
+      <section id="journals" class="section">
+        <header class="section-head">
+          <h2><span class="sec-emoji">🏛️</span>前沿期刊</h2>
+          <span class="sec-count">21 条 · 已正式发表</span>
+          <a href="#top" class="back-top" title="返回顶部">↑</a>
+        </header>
+        <div class="grid">
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">01</span>
+            <span class="source-chip" title="Nature 主刊">Nature 主刊</span>
+            
+            
+            <span class="journal-date">2026-12-23 00:00</span>
+          </div>
+          <h3 class="card-title">Squeaky sneakers and a big Schrödinger’s cat — the Nature Podcast highlights of 2026</h3>
+          <p class="card-title-zh no-math">🌐 吱吱作响的运动鞋和一只大薛定谔猫——2026 年自然播客亮点</p>
+          
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">Nature, Published online: 23 December 2026; doi:10.1038/d41586-026-03924-0The team select some of their standout stories from the past 12 months. <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">Nature, Published online: 23 December 2026; doi:10.1038/d41586-026-03924-0The team select some of their standout stories from the past 12 months.</p>
+            <p class="card-summary-zh no-math">《自然》，在线发表：2026 年 12 月 23 日； doi:10.1038/d41586-026-03924-0团队从过去 12 个月中选择了一些出色的故事。</p>
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://www.nature.com/articles/d41586-026-03924-0" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">02</span>
+            <span class="source-chip" title="Nature 主刊">Nature 主刊</span>
+            
+            
+            <span class="journal-date">2026-12-23 00:00</span>
+          </div>
+          <h3 class="card-title">Stabilizing low work function by basic phenoxides for organic photovoltaics</h3>
+          <p class="card-title-zh no-math">🌐 通过碱性酚盐稳定有机光伏的低功函数</p>
+          
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">Nature, Published online: 23 December 2026; doi:10.1038/s41586-026-11569-2Stabilizing low work function by basic phenoxides for organic photovoltaics <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">Nature, Published online: 23 December 2026; doi:10.1038/s41586-026-11569-2Stabilizing low work function by basic phenoxides for organic photovoltaics</p>
+            <p class="card-summary-zh no-math">《自然》，在线发表：2026 年 12 月 23 日； doi:10.1038/s41586-026-11569-2通过碱性酚盐稳定有机光伏的低功函数</p>
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://www.nature.com/articles/s41586-026-11569-2" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">03</span>
+            <span class="source-chip" title="Nature 主刊">Nature 主刊</span>
+            
+            
+            <span class="journal-date">2026-12-23 00:00</span>
+          </div>
+          <h3 class="card-title">Defective human somitogenesis in the absence of HOX genes</h3>
+          <p class="card-title-zh no-math">🌐 HOX基因缺失时人类体节发生缺陷</p>
+          
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">Nature, Published online: 23 December 2026; doi:10.1038/s41586-026-11564-7Defective human somitogenesis in the absence of HOX genes <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">Nature, Published online: 23 December 2026; doi:10.1038/s41586-026-11564-7Defective human somitogenesis in the absence of HOX genes</p>
+            <p class="card-summary-zh no-math">《自然》，在线发表：2026 年 12 月 23 日； doi:10.1038/s41586-026-11564-7缺乏 HOX 基因的人类体节发生缺陷</p>
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://www.nature.com/articles/s41586-026-11564-7" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">04</span>
+            <span class="source-chip" title="Nature 主刊">Nature 主刊</span>
+            
+            
+            <span class="journal-date">2026-12-23 00:00</span>
+          </div>
+          <h3 class="card-title">Ancient teeth in southern China are from an unresolved hominin lineage</h3>
+          <p class="card-title-zh no-math">🌐 中国南方的古代牙齿来自未解决的古人类谱系</p>
+          
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">Nature, Published online: 23 December 2026; doi:10.1038/d41586-026-03609-8Denisovan fossil teeth dating to at least 104,500–42,600 years ago have been found, and two more teeth from subtropical southern China could be from a previously unresolved archaic hominin lineage dating to more than 100,800 y… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">Nature, Published online: 23 December 2026; doi:10.1038/d41586-026-03609-8Denisovan fossil teeth dating to at least 104,500–42,600 years ago have been found, and two more teeth from subtropical southern China could be from a previously unresolved archaic hominin lineage dating to more than 100,800 years ago. The findings indicate that different hominin populations lived in East Asia during the Mid</p>
+            <p class="card-summary-zh no-math">《自然》，在线发表：2026 年 12 月 23 日； doi:10.1038/d41586-026-03609-8丹尼索瓦人的牙齿化石已被发现，其历史可追溯至至少 104,500-42,600 年前，另外两颗来自中国亚热带南部地区的牙齿可能来自先前尚未解决的古人类谱系，其历史可追溯至 100,800 多年前。研究结果表明，中世纪时期东亚生活着不同的古人类群体。</p>
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://www.nature.com/articles/d41586-026-03609-8" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">05</span>
+            <span class="source-chip" title="Nature 主刊">Nature 主刊</span>
+            
+            
+            <span class="journal-date">2026-12-23 00:00</span>
+          </div>
+          <h3 class="card-title">Robotic telesurgery brings surgical expertise across continents</h3>
+          <p class="card-title-zh no-math">🌐 机器人远程手术带来了跨越各大洲的外科专业知识</p>
+          
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">Nature, Published online: 23 December 2026; doi:10.1038/d41586-026-03946-8In a prospective clinical trial overseen by the US Food and Drug Administration, ten prostate surgeries were done in Angola by robots controlled remotely from the United States, with no reported complications during or after t… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">Nature, Published online: 23 December 2026; doi:10.1038/d41586-026-03946-8In a prospective clinical trial overseen by the US Food and Drug Administration, ten prostate surgeries were done in Angola by robots controlled remotely from the United States, with no reported complications during or after the procedure. These operations demonstrate the feasibility of transcontinental telesurgery and its p</p>
+            <p class="card-summary-zh no-math">《自然》，在线发表：2026 年 12 月 23 日； doi:10.1038/d41586-026-03946-8在美国食品和药物管理局监督的一项前瞻性临床试验中，安哥拉由美国远程控制的机器人进行了十例前列腺手术，手术期间或手术后没有报告并发症。这些手术证明了跨大陆远程手术的可行性及其应用</p>
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://www.nature.com/articles/d41586-026-03946-8" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">06</span>
+            <span class="source-chip" title="Nature 主刊">Nature 主刊</span>
+            
+            
+            <span class="journal-date">2026-12-23 00:00</span>
+          </div>
+          <h3 class="card-title">Improving our historical record</h3>
+          <p class="card-title-zh no-math">🌐 改善我们的历史记录</p>
+          
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">Nature, Published online: 23 December 2026; doi:10.1038/d41586-026-04093-wCausal relationships. <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">Nature, Published online: 23 December 2026; doi:10.1038/d41586-026-04093-wCausal relationships.</p>
+            <p class="card-summary-zh no-math">《自然》，在线发表：2026 年 12 月 23 日； doi:10.1038/d41586-026-04093-w 因果关系。</p>
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://www.nature.com/articles/d41586-026-04093-w" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">07</span>
+            <span class="source-chip" title="Nature Physics">Nature Physics</span>
+            
+            
+            <span class="journal-date">2026-12-29 00:00</span>
+          </div>
+          <h3 class="card-title">Kinetically induced bound states in a frustrated Rydberg tweezer array</h3>
+          <p class="card-title-zh no-math">🌐 受挫里德堡镊子阵列中的动力学诱导束缚态</p>
+          
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">Nature Physics, Published online: 29 December 2026; doi:10.1038/s41567-026-03494-yBinding usually arises from attraction, but kinetic motion offers another route. Experiments in a Rydberg quantum simulator realize mobile hole–magnon bound states formed by relieving kinetic frustration and show how d… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">Nature Physics, Published online: 29 December 2026; doi:10.1038/s41567-026-03494-yBinding usually arises from attraction, but kinetic motion offers another route. Experiments in a Rydberg quantum simulator realize mobile hole–magnon bound states formed by relieving kinetic frustration and show how dopants reshape magnetic order.</p>
+            <p class="card-summary-zh no-math">《自然物理学》，在线发布：2026 年 12 月 29 日； doi:10.1038/s41567-026-03494-y 结合通常由吸引力产生，但动力运动提供了另一种途径。里德堡量子模拟器中的实验实现了通过消除动力学挫败而形成的移动空穴-磁振子束缚态，并展示了掺杂剂如何重塑磁序。</p>
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://www.nature.com/articles/s41567-026-03494-y" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">08</span>
+            <span class="source-chip" title="Nature Physics">Nature Physics</span>
+            
+            
+            <span class="journal-date">2026-12-28 00:00</span>
+          </div>
+          <h3 class="card-title">Probing disorder-driven topological phase transitions using chiral edge modes</h3>
+          <p class="card-title-zh no-math">🌐 使用手性边缘模式探测无序驱动的拓扑相变</p>
+          
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">Nature Physics, Published online: 28 December 2026; doi:10.1038/s41567-026-03540-9Cold-atom probes of topological bands usually rely on translational symmetry, limiting studies with disorder. Now, chiral edge motion is used to map disorder-driven transitions between topological phases in a driven tw… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">Nature Physics, Published online: 28 December 2026; doi:10.1038/s41567-026-03540-9Cold-atom probes of topological bands usually rely on translational symmetry, limiting studies with disorder. Now, chiral edge motion is used to map disorder-driven transitions between topological phases in a driven two-dimensional optical lattice.</p>
+            <p class="card-summary-zh no-math">《自然物理学》，在线发布：2026 年 12 月 28 日； doi:10.1038/s41567-026-03540-9拓扑带的冷原子探针通常依赖于平移对称性，限制了无序研究。现在，手性边缘运动用于映射驱动二维光学晶格中拓扑相之间的无序驱动转变。</p>
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://www.nature.com/articles/s41567-026-03540-9" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">09</span>
+            <span class="source-chip" title="Nature Physics">Nature Physics</span>
+            
+            
+            <span class="journal-date">2026-12-28 00:00</span>
+          </div>
+          <h3 class="card-title">Exciton-polaron Umklapp scattering in Wigner crystals</h3>
+          <p class="card-title-zh no-math">🌐 维格纳晶体中的激子极化子 Umklapp 散射</p>
+          
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">Nature Physics, Published online: 28 December 2026; doi:10.1038/s41567-026-03534-7Excitonic signatures of electron Wigner crystals have been observed in monolayer transition metal dichalcogenides. Now, exciton-polaron dressing is shown to generate multiple Umklapp branches in an ultraclean monolayer… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">Nature Physics, Published online: 28 December 2026; doi:10.1038/s41567-026-03534-7Excitonic signatures of electron Wigner crystals have been observed in monolayer transition metal dichalcogenides. Now, exciton-polaron dressing is shown to generate multiple Umklapp branches in an ultraclean monolayer semiconductor.</p>
+            <p class="card-summary-zh no-math">《自然物理学》，在线发布：2026 年 12 月 28 日； doi:10.1038/s41567-026-03534-7在单层过渡金属二硫属化物中观察到电子维格纳晶体的激子特征。现在，激子极化子修整被证明可以在超净单层半导体中产生多个 Umklapp 分支。</p>
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://www.nature.com/articles/s41567-026-03534-7" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">10</span>
+            <span class="source-chip" title="Nature Communications">Nature Communications</span>
+            
+            
+            <span class="journal-date">2026-12-31 00:00</span>
+          </div>
+          <h3 class="card-title">Fine-tuning eat-me signal by phosphatidylserine unsaturation safeguards murine erythroid differentiation</h3>
+          <p class="card-title-zh no-math">🌐 通过磷脂酰丝氨酸不饱和度微调“吃我”信号可保障小鼠红系分化</p>
+          
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">Nature Communications, Published online: 31 December 2026; doi:10.1038/s41467-026-79973-wOmi and colleagues show that phosphatidylserine fatty acid composition tunes the strength of the eat-me signal on developing red blood cells, helping protect them from premature clearance by macrophages and supp… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">Nature Communications, Published online: 31 December 2026; doi:10.1038/s41467-026-79973-wOmi and colleagues show that phosphatidylserine fatty acid composition tunes the strength of the eat-me signal on developing red blood cells, helping protect them from premature clearance by macrophages and supporting their maturation.</p>
+            <p class="card-summary-zh no-math">《自然通讯》，在线发布：2026 年 12 月 31 日； doi:10.1038/s41467-026-79973-wOmi 及其同事表明，磷脂酰丝氨酸脂肪酸成分可以调节正在发育的红细胞的“吃我”信号的强度，帮助保护它们免于被巨噬细​​胞过早清除，并支持它们的成熟。</p>
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://www.nature.com/articles/s41467-026-79973-w" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">11</span>
+            <span class="source-chip" title="Nature Communications">Nature Communications</span>
+            
+            
+            <span class="journal-date">2026-12-30 00:00</span>
+          </div>
+          <h3 class="card-title">Observing stratospheric residence time from opposing transport timescales</h3>
+          <p class="card-title-zh no-math">🌐 从相反的传输时间尺度观察平流层停留时间</p>
+          
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">Nature Communications, Published online: 30 December 2026; doi:10.1038/s41467-026-80162-yThe time air has spent in the stratosphere is linked to the time it has left before exiting. This enables satellite-based estimates of residence times that could inform assessments of solar radiation management,… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">Nature Communications, Published online: 30 December 2026; doi:10.1038/s41467-026-80162-yThe time air has spent in the stratosphere is linked to the time it has left before exiting. This enables satellite-based estimates of residence times that could inform assessments of solar radiation management, volcanic eruptions, civil high-speed aircraft, rocket and satellite re-entry emission.</p>
+            <p class="card-summary-zh no-math">《自然通讯》，在线发布：2026 年 12 月 30 日； doi:10.1038/s41467-026-80162-y空气在平流层停留的时间与其离开前剩余的时间相关。这使得基于卫星的停留时间估计成为可能，从而为太阳辐射管理、火山爆发、民用高速飞机、火箭和卫星再入发射的评估提供信息。</p>
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://www.nature.com/articles/s41467-026-80162-y" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">12</span>
+            <span class="source-chip" title="Nature Communications">Nature Communications</span>
+            
+            
+            <span class="journal-date">2026-12-29 00:00</span>
+          </div>
+          <h3 class="card-title">Circadian clocks time targets of disease in human brain organoids</h3>
+          <p class="card-title-zh no-math">🌐 昼夜节律时钟是人脑类器官疾病的时间目标</p>
+          
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">Nature Communications, Published online: 29 December 2026; doi:10.1038/s41467-026-79793-yThe authors show that human brain cells and tissues contain autonomous circadian clocks, with daily rhythms in functional activity and many disease-linked molecules, providing a platform to study how biological… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">Nature Communications, Published online: 29 December 2026; doi:10.1038/s41467-026-79793-yThe authors show that human brain cells and tissues contain autonomous circadian clocks, with daily rhythms in functional activity and many disease-linked molecules, providing a platform to study how biological time shapes brain function and disease.</p>
+            <p class="card-summary-zh no-math">《自然通讯》，在线发布：2026 年 12 月 29 日； doi:10.1038/s41467-026-79793-y作者表明，人类脑细胞和组织含有自主生物钟，具有功能活动的日常节律和许多与疾病相关的分子，为研究生物时间如何影响大脑功能和疾病提供了一个平台。</p>
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://www.nature.com/articles/s41467-026-79793-y" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">13</span>
+            <span class="source-chip" title="Nature Communications">Nature Communications</span>
+            
+            
+            <span class="journal-date">2026-12-29 00:00</span>
+          </div>
+          <h3 class="card-title">Reconfigurable valley-locked waveguide modes in mass-modulated Dirac superlattices</h3>
+          <p class="card-title-zh no-math">🌐 质量调制狄拉克超晶格中的可重构锁谷波导模式</p>
+          
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">Nature Communications, Published online: 29 December 2026; doi:10.1038/s41467-026-80646-xValley-locked modes offer robust wave transport but are usually confined to fixed interfaces. Here, the authors show that in-plane Dirac-mass modulation reconfigures acoustic modes between opposite boundaries an… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">Nature Communications, Published online: 29 December 2026; doi:10.1038/s41467-026-80646-xValley-locked modes offer robust wave transport but are usually confined to fixed interfaces. Here, the authors show that in-plane Dirac-mass modulation reconfigures acoustic modes between opposite boundaries and extended bulk-like states, enabling spatial transfer and routing.</p>
+            <p class="card-summary-zh no-math">《自然通讯》，在线发布：2026 年 12 月 29 日； doi:10.1038/s41467-026-80646-x谷锁定模式提供强大的波传输，但通常仅限于固定接口。在这里，作者表明，面内狄拉克质量调制重新配置了相对边界和扩展的块状状态之间的声学​​模式，从而实现了空间传输和路由。</p>
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://www.nature.com/articles/s41467-026-80646-x" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">14</span>
+            <span class="source-chip" title="Nature Communications">Nature Communications</span>
+            
+            
+            <span class="journal-date">2026-12-28 00:00</span>
+          </div>
+          <h3 class="card-title">Photoactivated chemical sensing payload for drone-enabled remote environmental monitoring</h3>
+          <p class="card-title-zh no-math">🌐 用于无人机远程环境监测的光敏化学传感有效载荷</p>
+          
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">Nature Communications, Published online: 28 December 2026; doi:10.1038/s41467-026-80450-7The authors develop a photoactivated 3D ZnO@ZnS gas-sensing payload that enables low-power, selective NO2 detection and wireless drone-based monitoring in remote environments. <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">Nature Communications, Published online: 28 December 2026; doi:10.1038/s41467-026-80450-7The authors develop a photoactivated 3D ZnO@ZnS gas-sensing payload that enables low-power, selective NO2 detection and wireless drone-based monitoring in remote environments.</p>
+            <p class="card-summary-zh no-math">《自然通讯》，在线发布：2026 年 12 月 28 日； doi:10.1038/s41467-026-80450-7作者开发了一种光激活的 3D ZnO@ZnS 气体传感有效载荷，可在远程环境中实现低功耗、选择性 NO2 检测和基于无线无人机的监测。</p>
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://www.nature.com/articles/s41467-026-80450-7" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">15</span>
+            <span class="source-chip" title="Nature Communications">Nature Communications</span>
+            
+            
+            <span class="journal-date">2026-12-28 00:00</span>
+          </div>
+          <h3 class="card-title">Infrared spectroscopy of the CN and CD stretches of substituted polycyclic aromatic hydrocarbons</h3>
+          <p class="card-title-zh no-math">🌐 取代多环芳烃的 CN 和 CD 段的红外光谱</p>
+          
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">Nature Communications, Published online: 28 December 2026; doi:10.1038/s41467-026-80206-3Cyano-substituted and deuterated polycyclic aromatic hydrocarbons have been detected in space, but separating their infrared signatures is challenging. Here the authors, using infrared absorption experiments and… <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">Nature Communications, Published online: 28 December 2026; doi:10.1038/s41467-026-80206-3Cyano-substituted and deuterated polycyclic aromatic hydrocarbons have been detected in space, but separating their infrared signatures is challenging. Here the authors, using infrared absorption experiments and computations, report a spectral separation between the CN and the aromatic CD stretch vibrations th</p>
+            <p class="card-summary-zh no-math">《自然通讯》，在线发布：2026 年 12 月 28 日； doi:10.1038/s41467-026-80206-3已在太空中检测到氰基取代和氘代多环芳烃，但分离它们的红外特征具有挑战性。在这里，作者利用红外吸收实验和计算，报告了 CN 和芳香族 CD 伸缩振动之间的光谱分离</p>
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://www.nature.com/articles/s41467-026-80206-3" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">16</span>
+            <span class="source-chip" title="Science">Science</span>
+            
+            
+            <span class="journal-date">2026-12-30 03:15</span>
+          </div>
+          <h3 class="card-title">NSF must pause closing social sciences unit, judge orders</h3>
+          <p class="card-title-zh no-math">🌐 法官命令 NSF 必须暂停关闭社会科学部门</p>
+          
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">The Social, Behavioral and Economic Sciences Directorate, which funds the majority of social science research in the U.S., has been gutted following a White House budget proposal <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">The Social, Behavioral and Economic Sciences Directorate, which funds the majority of social science research in the U.S., has been gutted following a White House budget proposal</p>
+            <p class="card-summary-zh no-math">为美国大部分社会科学研究提供资金的社会、行为和经济科学理事会在白宫预算提案后遭到削弱</p>
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://www.science.org/content/article/nsf-must-pause-closing-social-sciences-unit-judge-orders" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">17</span>
+            <span class="source-chip" title="Science">Science</span>
+            
+            
+            <span class="journal-date">2026-12-30 02:45</span>
+          </div>
+          <h3 class="card-title">Honest errors or fraud? AI audits of scientific papers raise host of questions</h3>
+          <p class="card-title-zh no-math">🌐 诚实的错误还是欺诈？人工智能对科学论文的审核提出了许多问题</p>
+          
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">Deluge of ambiguous study errors found by AI could overwhelm the ability of humans to follow up <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">Deluge of ambiguous study errors found by AI could overwhelm the ability of humans to follow up</p>
+            <p class="card-summary-zh no-math">人工智能发现的大量模棱两可的研究错误可能会压倒人类的跟进能力</p>
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://www.science.org/content/article/honest-errors-or-fraud-ai-audits-scientific-papers-raise-host-questions" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">18</span>
+            <span class="source-chip" title="Science">Science</span>
+            
+            
+            <span class="journal-date">2026-12-29 11:35</span>
+          </div>
+          <h3 class="card-title">Our best News photography of 2026</h3>
+          <p class="card-title-zh no-math">🌐 2026 年最佳新闻摄影</p>
+          
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">Science’s Digital Media team selects some of its favorite visuals that helped tell compelling stories <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">Science’s Digital Media team selects some of its favorite visuals that helped tell compelling stories</p>
+            <p class="card-summary-zh no-math">Science 的数字媒体团队选择了一些他们最喜欢的视觉效果，帮助讲述引人入胜的故事</p>
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://www.science.org/content/article/our-best-news-photography-2026" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">19</span>
+            <span class="source-chip" title="Science">Science</span>
+            
+            
+            <span class="journal-date">2026-12-29 01:27</span>
+          </div>
+          <h3 class="card-title">Lab animals may have bad psychedelic trips that confound hallucinogen studies</h3>
+          <p class="card-title-zh no-math">🌐 实验动物可能会经历糟糕的迷幻之旅，从而混淆致幻剂研究</p>
+          
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">Concerns about “set and setting” should guide testing of the drugs in nonhuman species, some researchers argue <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">Concerns about “set and setting” should guide testing of the drugs in nonhuman species, some researchers argue</p>
+            <p class="card-summary-zh no-math">一些研究人员认为，对“设定和设定”的担忧应该指导非人类物种的药物测试</p>
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://www.science.org/content/article/lab-animals-may-have-bad-psychedelic-trips-confound-hallucinogen-studies" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">20</span>
+            <span class="source-chip" title="Science">Science</span>
+            
+            
+            <span class="journal-date">2026-12-28 01:20</span>
+          </div>
+          <h3 class="card-title">Springer Nature websites offline for days after cyberattack</h3>
+          <p class="card-title-zh no-math">🌐 施普林格自然网站在网络攻击后离线数天</p>
+          
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">Minimal information offered about protracted outage raises questions and frustration <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">Minimal information offered about protracted outage raises questions and frustration</p>
+            <p class="card-summary-zh no-math">提供的有关长期停电的信息极少，引发了疑问和沮丧</p>
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://www.science.org/content/article/springer-nature-websites-offline-days-after-cyberattack" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="seq">21</span>
+            <span class="source-chip" title="Science">Science</span>
+            
+            
+            <span class="journal-date">2026-12-28 01:00</span>
+          </div>
+          <h3 class="card-title">El Niño brings severe drought to the Amazon, sparking thousands of fires</h3>
+          <p class="card-title-zh no-math">🌐 厄尔尼诺现象给亚马逊地区带来严重干旱，引发数千起火灾</p>
+          
+          <p class="card-summary-short no-math" onclick="toggleCard(this)">As major lakes dry up, scientists worry about the region’s ecosystems <span class="more-hint">…展开全文 ▾</span></p>
+          <div class="card-summary-full">
+            <p class="card-summary-en">As major lakes dry up, scientists worry about the region’s ecosystems</p>
+            <p class="card-summary-zh no-math">随着主要湖泊干涸，科学家对该地区的生态系统感到担忧</p>
+          </div>
+          <button class="expand-btn" type="button" aria-expanded="false" onclick="toggleCard(this)">展开全文 ▾</button>
+          <div class="card-foot">
+            <a class="btn-primary" href="https://www.science.org/content/article/el-nino-brings-severe-drought-amazon-sparking-thousands-fires" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+            
+          </div>
+        </article>
+        </div>
+      </section>
+</main>
+<section class="ext-res"><h3>🔗 延伸资源</h3><div class="ext-cols"><div class="ext-col"><h4>综合热榜</h4><a href="https://tophub.today" target="_blank" rel="noopener noreferrer">今日热榜</a><a href="https://top.baidu.com/board" target="_blank" rel="noopener noreferrer">百度热搜</a><a href="https://s.weibo.com/top/summary" target="_blank" rel="noopener noreferrer">微博热搜</a><a href="https://www.bilibili.com/v/popular/all" target="_blank" rel="noopener noreferrer">B站热门</a></div><div class="ext-col"><h4>科技 / AI</h4><a href="https://news.ycombinator.com" target="_blank" rel="noopener noreferrer">Hacker News</a><a href="https://www.reddit.com/r/technology/" target="_blank" rel="noopener noreferrer">Reddit · technology</a><a href="https://huggingface.co/papers" target="_blank" rel="noopener noreferrer">Hugging Face Papers</a><a href="https://paperswithcode.com" target="_blank" rel="noopener noreferrer">Papers with Code</a></div><div class="ext-col"><h4>学术 / 物理</h4><a href="https://arxiv.org" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer">Google Scholar</a><a href="https://www.semanticscholar.org" target="_blank" rel="noopener noreferrer">Semantic Scholar</a><a href="https://www.nature.com" target="_blank" rel="noopener noreferrer">Nature</a></div><div class="ext-col"><h4>新闻聚合</h4><a href="https://news.google.com" target="_blank" rel="noopener noreferrer">Google News</a><a href="https://ground.news" target="_blank" rel="noopener noreferrer">Ground News</a><a href="https://www.bbc.com/news" target="_blank" rel="noopener noreferrer">BBC News</a><a href="https://www.news.cn" target="_blank" rel="noopener noreferrer">新华社</a></div></div><p class="ext-note">以上为同类信息聚合 / 新闻站点，供延伸阅读 · 本站仅聚合公开热榜与新闻接口，与所列站点无隶属关系</p></section>
+<footer>
+  共 <strong>18</strong> 篇 · 数据来源 arXiv.org + 前沿期刊（Nature 主刊 / Nature Physics / Nature Communications / Science / PRL）· 时间已转换为北京时间 · 摘要悬停可看全文 · 数学公式由 <a href="https://www.mathjax.org" target="_blank" rel="noopener noreferrer">MathJax</a> 渲染（需联网）· 中文译文由 Google 翻译（仅供参考，以英文原文为准）
+</footer>
+<script>
+  (function(){
+    try {
+      var b = document.getElementById('zh-toggle');
+      if (localStorage.getItem('arxiv-zh') === 'off') { document.body.classList.add('zh-hidden'); if(b) b.classList.add('off'); }
+      if (b) b.addEventListener('click', function(){
+        document.body.classList.toggle('zh-hidden');
+        localStorage.setItem('arxiv-zh', document.body.classList.contains('zh-hidden') ? 'off' : 'on');
+        b.classList.toggle('off');
+      });
+    } catch(e) {}
+  })();
+
+  // 摘要展开/收起：点短摘要或按钮均可切换，更新按钮文案与 aria
+  function toggleCard(el) {{
+    try {{
+      var card = el.closest('.card');
+      if (!card) return;
+      var on = card.classList.toggle('expanded');
+      var btn = card.querySelector('.expand-btn');
+      if (btn) {{
+        btn.textContent = on ? '收起 ▴' : '展开全文 ▾';
+        btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+      }}
+      var hint = card.querySelector('.more-hint');
+      if (hint) hint.style.display = on ? 'none' : '';
+    }} catch(e) {{}}
+  }}
+</script>
+
+<script>
+  (function() {
+    var btn = document.getElementById('theme-toggle');
+    if (!btn) return;
+    function sync() {
+      var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      btn.innerHTML = dark ? '☀️ 亮色' : '🌙 暗色';
+    }
+    sync();
+    btn.addEventListener('click', function() {
+      var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      var next = dark ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch(e) {}
+      sync();
+    });
+  })();
+  (function() {
+    var h = document.getElementById('nav-hamburger');
+    var nav = document.querySelector('.nav');
+    if (!h || !nav) return;
+    function set(open) { nav.classList.toggle('menu-open', open); h.textContent = open ? '✕' : '☰'; h.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+    h.addEventListener('click', function() { set(!nav.classList.contains('menu-open')); });
+    Array.prototype.forEach.call(nav.querySelectorAll('.nav-link'), function(a) { a.addEventListener('click', function() { set(false); }); });
+    document.addEventListener('click', function(e) { if (nav.classList.contains('menu-open') && !nav.contains(e.target)) set(false); });
+  })();
+</script>
+</body>
+</html>
